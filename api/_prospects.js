@@ -1108,7 +1108,9 @@ P.spiceblake = {
         { id: 'sbe0', img: sbk('smoky'), title: 'The Smoky Collab · Spice × Bola Bali', line: 'Smoked pork ribs and urutan hotdogs, one night only', date: y + '-11-20', time: '16:00', time2: '22:00', venue: 'Spice by Blake', btn: 'wa', hl: true,
           details: 'For one evening only, Spice by Blake joins forces with Bola Bali for a flavour-packed celebration of fire, smoke and seriously good food: juicy smoky pork ribs, urutan hotdogs and bold flavours made for getting your hands a little messy.', notes: 'Come hungry and bring your favourite people.' },
         { id: 'sbe1', img: mz('wo-25'), title: '25 Years of Mozaic', line: 'Chef Blake and five guest chefs, eight courses', date: y + '-12-05', time: '18:00', time2: '23:00', venue: 'Mozaic', btn: 'book', url: MZ_BOOK,
-          details: "Chef Blake Thornley and five of Bali's most distinguished chefs cook an eight-course legacy menu at Mozaic, Ubud. IDR 1,800,000++ per person.", notes: 'Reservations are essential.' }
+          details: "Chef Blake Thornley and five of Bali's most distinguished chefs cook an eight-course legacy menu at Mozaic, Ubud. IDR 1,800,000++ per person.", notes: 'Reservations are essential.' },
+        { id: 'sbe2', img: sbk('xmas'), title: "Feed Me, It's Christmas", line: '24 & 25 Dec · 4 courses, 8 dishes to share · Rp 588k++', date: y + '-12-24', time: '18:00', venue: 'Spice by Blake', btn: 'wa', hl: true,
+          details: 'The Festive Edition of our signature Feed Me menu: 4 courses, 8 dishes shared at the table. Start with a glass of sparkling and let our kitchen take care of the rest. On 24 and 25 December, from 6pm. IDR 588K++ per person, welcome sparkling included.', notes: 'Book your table on WhatsApp.' }
       ],
       gallery: ['hero', 'room', 'kitchen', 'counter', 'bar', 'stairs', 'boat', 'blake', 'grill', 'chefs', 'table', 'feast', 'share', 'skewers', 'ribs', 'curry', 'rolls', 'rice', 'fritters', 'prawns', 'salad', 'chicken', 'dessert', 'cocktails', 'spices', 'boatdish', 'plate']
         .map((n, i) => ({ id: 'sbg' + i, img: sbk(n), venue: 'Spice by Blake' })),

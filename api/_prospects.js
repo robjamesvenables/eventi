@@ -585,8 +585,8 @@ P.luma = {
       gallery: ['street', 'room', 'table', 'lamb', 'lounge', 'g-burrata', 'g-prawns', 'g-steak', 'chefs', 'g-arches', 'g-pasta', 'g-oysters', 'terrace', 'wine', 'g-chocolate', 'g-bar', 'g-entrance', 'g-night']
         .map((n, i) => ({ id: 'lg' + i, img: lm(n), venue: ['lounge', 'wine', 'g-bar', 'g-oysters', 'g-night'].indexOf(n) >= 0 ? 'Bar Luma' : 'Luma' })),
       places: {
-        'luma': { img: lm('terrace'), area: 'Batu Bolong, Canggu', ig: 'luma.bali', menus: [{ name: 'Food', pages: [1, 2].map(i => ({ img: '/demo-guest/p-luma-menu-food-' + i + '.jpg' })) }, { name: 'Wine', pages: [1, 2, 3].map(i => ({ img: '/demo-guest/p-luma-menu-wine-' + i + '.jpg' })) }, { name: 'Cocktails', pages: Array.from({ length: 3 }, (_, i) => ({ img: '/demo-guest/p-luma-menu-cocktails-' + (i + 1) + '.jpg' })) }] },
-        'bar luma': { img: lm('g-bar'), area: 'Terrace bar', ig: 'luma.bali' }
+        'luma': { img: lm('terrace'), area: 'Batu Bolong, Canggu', ig: 'luma.bali', menus: [{ name: 'Food', pages: [1, 2].map(i => ({ img: '/demo-guest/p-luma-menu-food-' + i + '.jpg' })) }, { name: 'Wine', pages: [1, 2, 3].map(i => ({ img: '/demo-guest/p-luma-menu-wine-' + i + '.jpg' })) }, { name: 'Cocktails', pages: Array.from({ length: 2 }, (_, i) => ({ img: '/demo-guest/p-luma-menu-cocktails-' + (i + 1) + '.jpg' })) }] },
+        'bar luma': { img: lm('g-bar'), area: 'Terrace bar', ig: 'luma.bali', menus: [{ name: 'Cocktails', pages: [1, 2].map(i => ({ img: '/demo-guest/p-luma-menu-cocktails-' + i + '.jpg' })) }, { name: 'Wine', pages: [1, 2, 3].map(i => ({ img: '/demo-guest/p-luma-menu-wine-' + i + '.jpg' })) }] }
       }
     };
   }

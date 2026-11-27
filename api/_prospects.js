@@ -892,7 +892,10 @@ P.southeast = {
   contact: { wa: SE_WA, phone: '+62 852 1600 0383', email: 'info@southeastbrewing.co' },
   acts: [
     { title: 'Pizza Day', line: 'Any pizza Rp 100k', every: [3], start: '12:00', end: '23:30', venue: 'South + East', ic: 'star' },
-    { title: 'Sunday Roast', line: 'Slow-roast, Yorkshire pudding and gravy', every: [0], start: '12:00', end: '23:30', venue: 'South + East', ic: 'star' }
+    { title: 'Sunday Roast', line: 'Slow-roast, Yorkshire pudding and gravy', every: [0], start: '12:00', end: '23:30', venue: 'South + East', ic: 'star' },
+    { title: "Rock'n Friday", line: 'Live band on stage', every: [5], start: '19:00', end: '21:00', venue: 'South + East', ic: 'music' },
+    { title: 'Sunset Disco Saturday', line: 'DJ until 10pm', every: [6], start: '18:00', end: '22:00', venue: 'South + East', ic: 'party' },
+    { title: 'Sunset String Sunday', line: 'Acoustic strings at sunset', every: [0], start: '18:00', end: '20:00', venue: 'South + East', ic: 'music' }
   ],
   content: today => {
     const y = year(today);
@@ -909,14 +912,17 @@ P.southeast = {
       ],
       deals: [
         { id: 'sed1', img: se('pizzaday'), title: 'Pizza Day · any pizza Rp 100k', when: 'Wednesdays', venue: 'South + East' },
-        { id: 'sed2', img: se('beer'), title: 'Beer flights · 3 for Rp 120k, 6 for Rp 200k', when: 'Every day', venue: 'South + East' },
+        { id: 'sed2', img: se('beer'), title: 'Beer flights · 3 for Rp 120k, 6 for Rp 220k', when: 'Every day', venue: 'South + East' },
         { id: 'sed3', img: se('cans'), title: 'Happy hour on the starred taps', when: 'Ask at the bar', venue: 'South + East' },
+        { id: 'sed5', img: se('spicy'), title: 'Friday pasta · Rp 150k for 2', when: 'Fridays', venue: 'South + East' },
+        { id: 'sed6', img: se('cocktails'), title: 'Signature cocktail · Rp 100k', when: 'Saturdays, 7 to 9pm', venue: 'South + East' },
+        { id: 'sed7', img: se('bwdrink'), title: 'Sangria · Rp 100k glass, Rp 300k jug', when: 'Sundays', venue: 'South + East' },
         { id: 'sed4', img: se('cheers'), title: 'Members: a free pint on your birthday week', when: 'Any day', venue: 'South + East', btn: 'wa' }
       ],
       events: [
         { id: 'see1', img: se('lamb'), title: 'Sunday Roast', line: 'Slow-roast, Yorkshire pudding and gravy', date: nextDow(today, 0), time: '12:00', time2: '23:30', venue: 'South + East', btn: 'wa', hl: true,
           details: 'Our Sunday Roast South + East: slow-roast with roast potatoes, seasonal vegetables and a Yorkshire pudding, with brown gravy.', notes: 'Members: book your table on WhatsApp.' },
-        { id: 'see5', img: se('marapu'), title: 'Live band: Marapu', line: '5 Years of Craft · early bird free-flow Rp 400k', date: y + '-12-05', time: '19:00', time2: '21:00', venue: 'South + East', btn: 'wa', hl: true,
+        { id: 'see5', img: se('marapu'), title: 'Live band: Marapu', line: '5 Years of Craft · free-flow beer Rp 400k, 10+ craft styles', date: y + '-12-05', time: '19:00', time2: '21:00', venue: 'South + East', btn: 'wa', hl: true,
           details: 'Marapu live at South + East to celebrate 5 Years of Craft. Early bird free-flow ticket Rp 400k, 7-9pm.', notes: 'Message us on WhatsApp for tickets.' },
         { id: 'see6', img: se('tattoo'), title: 'IOI Flash Tattoo', line: 'Tattoo + beer Rp 250k · limited spots', date: y + '-12-05', venue: 'South + East', btn: 'wa',
           details: 'IOI Flash Tattoo at South + East for 5 Years of Craft. A flash tattoo and a beer for Rp 250k. Limited spots.', notes: 'Book your tattoo on WhatsApp.' },

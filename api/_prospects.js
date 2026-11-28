@@ -594,8 +594,8 @@ const bc = n => '/demo-guest/p-brunch-' + n + '.jpg';
 const BC_WA = '6281138312910';
 P.brunch = {
   brand: 'Brunch Club', logo: '/demo-guest/p-brunch-logo.png', first: 'Helen', tier: 'member', visits: 8, since: 2025, favourite: 'Brunch Club Berawa',
-  perks: ['15% off food and drinks', "Members' happy hour, 5-7pm, Monday to Friday", 'Priority booking and the best tables', '2-for-1 cocktails on Tuesdays', 'Kids eat free on Sundays', '10% off gift vouchers'],   // Robbie 22 Nov: perks that work at the bill - no birthday / welcome drinks
-  perkIcons: ['pct', 'cocktail', 'star', 'glass', 'smile', 'gift'],
+  perks: ['15% off food and drinks', 'Skip the queue: priority seating at weekends', 'Free coffee refill with any brunch', '2-for-1 brunch cocktails, Monday to Friday', 'Kids eat free on Sundays', '10% off gift vouchers'],   // Robbie 28 Nov: tailored for Helen - all work at the bill
+  perkIcons: ['pct', 'star', 'coffee', 'cocktail', 'smile', 'gift'],
   reward: { target: 10, text: 'Brunch for two, porncakes included' },
   venues: [
     { name: 'Brunch Club Berawa', area: 'Berawa, Canggu', opens: '08:00', closes: '18:00', wa: BC_WA, phone: '+62 811 3831 2910' },

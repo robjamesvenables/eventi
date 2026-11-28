@@ -23968,7 +23968,7 @@ window.msScanOpen = async function(opts){
     tick();
   }catch(e){ console.warn(e); if(txt) txt.textContent = 'Camera not available - type the code below'; }
 };
-window.msTyped = function(){ const c = msCode(document.getElementById('ms-typed').value); if(c.length < 4){ toast('Type the code printed on the keyring'); return; } msScanClose(); if(MS.onCode){ const f = MS.onCode; MS.onCode = null; return f(c); } if(!mcScanRoute(c)) msHandleCode(c); };
+window.msTyped = function(){ const c = msCode(document.getElementById('ms-typed').value); if(c.length < 4){ toast('Type the code printed on the keyring'); return; } msScanClose(); if(MS.onCode){ const f = MS.onCode; MS.onCode = null; return f(c); } if(!mcScanRoute(c)){ MS.typed = true; msHandleCode(c); } };
 // Nothing to scan: go to the 4-digit pad. The scanner stays on screen until the pad is up (no flash of the page behind),
 // and Back on the pad brings the scanner back.
 window.msNo4 = function(){
@@ -24114,6 +24114,7 @@ window.fdCheck = function(){ const i = document.getElementById('fd-code'); const
 
 // A keyring code from the camera, a typed code, or the /k/CODE link
 async function msHandleCode(code){
+  const typed = !!MS.typed; MS.typed = false;
   if(!code) return;
   if(!MS.loaded) await msLoad();
   if(code === mcVenueCode()) return mcVenueScanned();   // every keyring at this venue has this QR: ask for their 4 digits
@@ -24124,6 +24125,16 @@ async function msHandleCode(code){
     if(!m){ await msLoad(); m = MS.members.find(x => x.id === data.member_id); }
     if(!m){ toast('That member was removed - sign them up again'); return msSignUp(code, true); }
     return msArrive(m.id);
+  }
+  // Robbie 27 Nov: a TYPED code nobody has is almost always a typo (e.g. a code from a WhatsApp) - never jump straight to New member.
+  // Scanned keyrings are unchanged: a new keyring from the box still goes straight to sign-up.
+  if(typed && !data){
+    const again = () => { const k = MS.mode; msScanOpen({ title: k === 'pay' ? 'Paying' : k === 'check' ? 'Check card' : 'Scan a member', hint: 'Scan their keyring, card or app', no4: true }); };
+    // Wait until the scanner's own Back has landed, or that Back closes this pop-up the moment it opens
+    const show = () => { if(mvBackSkip) return setTimeout(show, 30); appConfirmShow({ title: 'Code not found', msg: 'No member has the code ' + code + '. Check it and type it again.', label: 'Type it again', onOk: afterBack(again), cancelLabel: "It's a new keyring", onCancel: afterBack(() => msSignUp(code, false)) }); };
+    // Closing the pop-up steps Back once; open the next screen only after that Back lands, or it closes the new screen too
+    function afterBack(f){ return () => { const go = () => { removeEventListener('popstate', go); clearTimeout(t); setTimeout(f, 0); }; const t = setTimeout(go, 600); addEventListener('popstate', go); }; }
+    return void setTimeout(show, 0);
   }
   msSignUp(code, !!data);
 }

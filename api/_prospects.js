@@ -528,7 +528,7 @@ P.masonry = {
         'masonry canggu': { img: ms('room'), area: 'Batu Bolong, Canggu', ig: 'masonry.bali', menus: [{ name: 'Lunch', pages: ['lunch', 'dessert'].map(MS_MENU) }, { name: 'Dinner', pages: ['dinner', 'dessert'].map(MS_MENU) }, { name: 'Drinks', pages: ['drinks'].map(MS_MENU) }] },
         'masonry uluwatu': { img: ms('u-cabbage'), area: 'Uluwatu', ig: 'masonry.bali', menus: [{ name: 'Lunch', pages: ['lunch', 'dessert'].map(MS_MENU_U) }, { name: 'Dinner', pages: ['dinner', 'dessert'].map(MS_MENU_U) }, { name: 'Drinks', pages: ['drinks'].map(MS_MENU_U) }] },
         'masonry japan': { img: ms('japan-wide'), area: 'Niseko, Japan', ig: 'masonry.japan', soon: true },
-        'bar vera': { img: ms('v-front'), area: 'Pererenan', ig: 'bar.vera.bali', other: true, logo: '/demo-guest/p-vera-logo.png', acc: '#B5603A', menus: [{ name: 'Lunch', pages: ['lunch-1', 'lunch-2'].map(BV_MENU) }, { name: 'Dinner', pages: ['food-1'].map(BV_MENU) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2'].map(BV_MENU) }, { name: 'Brunch', pages: ['lunch-3', 'lunch-4'].map(BV_MENU) }] }   // from Bar Vera's PDFs (Robbie sent the files)
+        'bar vera': { img: '/demo-guest/p-vera-bar.jpg', area: 'Pererenan', ig: 'bar.vera.bali', other: true, logo: '/demo-guest/p-vera-logo.png', acc: '#B5603A', menus: [{ name: 'Lunch', pages: ['lunch-1', 'lunch-2'].map(BV_MENU) }, { name: 'Dinner', pages: ['food-1'].map(BV_MENU) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2'].map(BV_MENU) }, { name: 'Brunch', pages: ['lunch-3', 'lunch-4'].map(BV_MENU) }] }   // from Bar Vera's PDFs (Robbie sent the files)
       }
     };
   }

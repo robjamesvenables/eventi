@@ -23794,7 +23794,7 @@ window.msFlow = async function(id, r){
   if(!o){ o = document.createElement('div'); o.id = 'ms-flow'; document.body.appendChild(o); }
   const ic = { x:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
     tick: c => `<svg width="62%" height="62%" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>` };
-  let ask = false, at = 0, amt = '', rq = '', given = false, saved = (r && r.autoSaved) || null, busy = false, undone = false;
+  let ask = false, rwq = '', at = 0, amt = '', rq = '', given = false, saved = (r && r.autoSaved) || null, busy = false, undone = false;
   const close = () => { o.style.display = 'none'; mvBackDone('msflow'); msRender(); if(typeof fdRender === 'function' && document.getElementById('fd-res')) fdRender(); };
   const modeTag = () => pend && cardOn && mode ? `<em class="mf-md">${mode === 'check' ? '🔍 CHECK CARD' : '💳 PAYING'}</em>` : '';
   const top = (lab, noMd) => `<div class="mf-top"><span class="mf-pl">${e(lab)}${noMd ? '' : modeTag()}</span><div class="mf-dots">${steps.map((_, i) => `<b class="${i <= at ? 'on' : ''}"></b>`).join('')}</div><button class="mf-x" data-a="x" title="Close">${ic.x}</button></div>`;
@@ -23811,7 +23811,7 @@ window.msFlow = async function(id, r){
     if(c.t > 20) return `<div class="mf-stc"><div class="mf-k" style="color:#9A7B45">${e(first.toUpperCase())}'S CARD</div><p>${Math.min(c.n, c.t)} of ${c.t} visits</p></div>`;
     const dots = Array.from({ length:c.t }, (_, i) => i < c.n - 1 ? '<b class="on">✓</b>' : i === c.n - 1 ? `<b class="new">${i === c.t - 1 ? '🎁' : '✓'}</b>` : i === c.t - 1 ? '<b class="gift">🎁</b>' : `<b>${i + 1}</b>`).join('');
     const lw = s => s.charAt(0).toLowerCase() + s.slice(1);
-    const msg = c.n >= c.t ? `Tell ${e(first)}: "Next visit, ${e(lw(c.text))} is on us!"` : `${c.t - c.n} more visit${c.t - c.n === 1 ? '' : 's'} to ${e(lw(c.text))}`;
+    const msg = c.n > c.t ? `${e(c.text)} is still waiting for ${e(first)}` : c.n >= c.t ? `Tell ${e(first)}: "Next visit, ${e(lw(c.text))} is on us!"` : `${c.t - c.n} more visit${c.t - c.n === 1 ? '' : 's'} to ${e(lw(c.text))}`;
     return `<div class="mf-stc"><div class="mf-k" style="color:#9A7B45">${e(first.toUpperCase())}'S CARD</div><div class="mf-st" style="${stCols(c.t)}">${dots}</div><p>${msg}</p></div>`;
   };
   const askBox = () => {   // "Add a visit for X?" - the next star pulses (Robbie 24 Nov)
@@ -23823,6 +23823,10 @@ window.msFlow = async function(id, r){
     return `<div class="mf-ask"><div class="mf-askb">${st(46).replace('CC','#C9A227')}<h3>Add a visit for ${e(first)}?</h3><p>${c && nx <= c.t ? `This will be visit ${nx} of ${c.t}` : `This will be visit ${nx}`}</p>${row}
       <div class="mf-asr"><button class="n" data-a="askNo">✕ No</button><button class="y" data-a="countYes">✓ Yes, add</button></div></div></div>`;
   };
+  // Reward ready but not given yet, and they're paying again: ask first, so it's never forgotten (Robbie QA 27 Nov)
+  const rwqBox = () => { const txt = ((msPage() || {}).reward || {}).text || 'Their reward';
+    return `<div class="mf-ask"><div class="mf-askb"><div style="font-size:52px;line-height:1">🎁</div><h3>${e(first)}'s reward is waiting</h3><p>${e(txt)}</p><p style="margin-top:6px">Give it now?</p>
+      <div class="mf-asr"><button class="n" data-a="rwLater">Next time</button><button class="y" data-a="rwGive">✓ Given</button></div></div></div>`; };
   let draw = () => {
     if(rq){ o.className = 'w'; o.innerHTML = top(first) + msRqHtml(m, rq) + `<button class="mf-go" data-a="rqBack">Back</button>`; msRqDraw(rq); return; }
     const k = steps[at]; let cls = 'g', h = '', foot = '';
@@ -23869,9 +23873,10 @@ window.msFlow = async function(id, r){
       foot = `<button class="mf-go mf-yes" data-a="save">Yes, save ✓</button><button class="mf-undo" data-a="back">← No, go back</button>`;
     } else if(k === 'done'){
       cls = 'g';
-      const c = msCardState(m), full = c && c.n >= c.t, added = saved && saved.kind === 'added', already = saved && saved.kind === 'already';
+      const c = msCardState(m), over = c && c.n > c.t, full = c && c.n >= c.t && !over, added = saved && saved.kind === 'added', already = saved && saved.kind === 'already';
+      // over = the reward from an earlier visit still isn't given: this visit still counts (it carries over), never "visit 10" again (Robbie QA 27 Nov)
       const head = added ? 'Bill added' : already ? 'Already counted' : full ? 'Card full!' : 'Visit counted';
-      const sub = added ? `Added to ${e(first)}'s visit today` : already ? `${e(first)}'s visit here today was already counted. Nothing added.` : full ? `That was visit ${c.t}` : c ? `${e(first)} is on ${c.n} of ${c.t}` : `${e(first)} has ${nVis()} visit${nVis() === 1 ? '' : 's'}`;
+      const sub = added ? `Added to ${e(first)}'s visit today` : already ? `${e(first)}'s visit here today was already counted. Nothing added.` : full ? `That was visit ${c.t}` : over ? `🎁 ${e(first)}'s reward is still waiting - give it next visit` : c ? `${e(first)} is on ${c.n} of ${c.t}` : `${e(first)} has ${nVis()} visit${nVis() === 1 ? '' : 's'}`;
       h = top(first) + `<div class="mf-mid">${full && !added && !already ? '<div style="font-size:84px;line-height:1">🎁</div>' : `<div class="mf-tick" style="width:clamp(96px,28vw,120px);height:clamp(96px,28vw,120px)">${ic.tick('#10B981')}</div>`}
         <div class="mf-big" style="font-size:clamp(30px,9vw,40px)">${head}</div><div class="mf-sub" style="margin-top:-6px">${sub}</div>
         ${added || already ? '' : card()}
@@ -23879,7 +23884,7 @@ window.msFlow = async function(id, r){
       foot = `<button class="mf-go" data-a="x">Done ✓</button>`;
     }
     o.className = cls;
-    o.innerHTML = h + foot + (ask ? askBox() : '');
+    o.innerHTML = h + foot + (rwq && rwq !== 'seen' ? rwqBox() : ask ? askBox() : '');
   };
   o.onclick = async ev => {
     const b = ev.target.closest('button'); if(!b || busy) return;
@@ -23889,6 +23894,13 @@ window.msFlow = async function(id, r){
     if(a === 'just'){ close(); if(cardOn) toast('Check card - nothing counted'); return; }
     if(a === 'payAfter'){ steps = ['in','gets','bill','check','done']; mode = 'pay'; at = steps.indexOf('bill'); return draw(); }
     if(a === 'no'){ close(); return toast(first + ': no visit counted'); }
+    if((a === 'count' || (a === 'next' && steps[at] === 'gets' && steps.includes('bill'))) && msRewardReady(m) && !given && !rwq){ rwq = a; return draw(); }
+    if(a === 'rwGive' || a === 'rwLater'){
+      const go = rwq; rwq = 'seen';
+      if(a === 'rwGive'){ busy = true; b.disabled = true; const ok = await msRewardSave(m.id); busy = false; if(!ok){ b.disabled = false; rwq = go; return; } given = true; }
+      if(go === 'count'){ ask = true; return draw(); }
+      at++; return draw();
+    }
     if(a === 'next'){ at++; return draw(); }
     if(a === 'prof'){ close(); return setTimeout(() => msOpenMember(m.id, pend ? undefined : r), 60); }
     if(a === 'rq'){ busy = true; b.disabled = true; const c = await msEnsureCode(m.id); busy = false; b.disabled = false; if(!c) return; rq = c; return draw(); }

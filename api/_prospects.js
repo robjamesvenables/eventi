@@ -426,6 +426,64 @@ P.sundari = {
   }
 };
 
+// Lilates (Pilates, 7 studios: 3 in Bali, 4 in Central Java) - founder Lila Ratih; photos from their website and Instagram, offers in their own style (30 Nov)
+const li = n => '/demo-guest/p-lil-' + n + '.jpg';
+const LIL_WA = '6281398868966';
+P.lilates = {
+  brand: 'Lilates', logo: '/demo-guest/p-lil-logo.png', icon: '/demo-guest/p-lil-icon', first: 'Sarah', tier: 'member', visits: 6, since: 2025, favourite: 'Lilates Kerobokan',
+  perks: ['10% off class packs', '15% off your first private session', 'Refer a friend: you both get a free group class', 'Book 48 hours before everyone else', 'Use your pack at any Lilates studio', 'Free grip socks with your first pack'],
+  perkIcons: ['pct', 'star', 'who', 'cal', 'pin', 'gift'],
+  reward: { target: 10, text: 'A free group class' },
+  venues: [
+    { name: 'Lilates Kerobokan', area: 'Kerobokan, Canggu', opens: '07:00', closes: '20:00', wa: LIL_WA, phone: '+62 813 9886 8966', email: 'canggu@lilates.com' },
+    { name: 'Lilates Pererenan', area: 'Pererenan', opens: '07:00', closes: '20:00', wa: '6281322772269', phone: '+62 813 2277 2269' },
+    { name: 'Lilates Renon', area: 'Renon, Denpasar', opens: '07:00', closes: '20:00', wa: '6282339210522', phone: '+62 823 3921 0522', email: 'renon@lilates.com' },
+    { name: 'Lilates Studio Sumbing', area: 'Semarang', wa: '6281225999935', phone: '+62 812 2599 9935' },
+    { name: 'Lilates Semarang Thamrin', area: 'Semarang', wa: '6285329002399', phone: '+62 853 2900 2399' },
+    { name: 'Lilates Semarang Puri', area: 'Semarang', wa: '6282138031226', phone: '+62 821 3803 1226' },
+    { name: 'Lilates Purwokerto', area: 'Purwokerto', wa: '6281236889777', phone: '+62 812 3688 9777' }
+  ],
+  contact: { wa: LIL_WA, phone: '+62 813 2277 2206', email: 'marketing@lilates.com', ig: 'lilatesofficial' },
+  acts: [],
+  content: today => {
+    const y = year(today);
+    return {
+      theme: { top: '#201F24', acc: '#F3787A', dark: true }, motion: true, oneHome: true, video: '/demo-guest/p-lil-film.mp4', others: { title: 'Our other studios' },
+      gift: { on: true, title: 'Give the gift of movement', line: 'A class pack for someone you love. Tell us the amount and who it is for.', to: LIL_WA, amounts: [1500000, 3000000, 5000000], max: 10000000 },
+      slides: [
+        { id: 'li1', venue: 'Lilates Kerobokan', img: li('space'), title: 'Every movement tells a story', line: 'Reformer, Cadillac and more, in a calm space', btn: 'wa' },
+        { id: 'li2', venue: 'Lilates Kerobokan', img: li('group'), title: 'Group reformer classes', line: 'Small groups, full attention', btn: 'wa' },
+        { id: 'li3', venue: 'Lilates Kerobokan', img: li('personal'), title: 'One-on-one sessions', line: 'For injuries, posture or your first time', btn: 'wa' },
+        { id: 'li4', venue: 'Lilates Kerobokan', img: li('cadillac'), title: 'Room to explore', line: 'Stretch, strengthen and move with intention', btn: 'wa' },
+        { id: 'li5', venue: 'Lilates Kerobokan', img: li('lila'), title: 'Founded by Lila Ratih in 2010', line: 'Every instructor trained in the Lilates Academy' },
+        { id: 'li6', venue: 'Lilates Renon', img: li('renon'), title: 'Lilates Renon', line: 'Our warm, wood-accented studio in Denpasar', btn: 'wa' }
+      ],
+      deals: [
+        { id: 'ld1', venue: 'Lilates Kerobokan', img: li('group'), title: 'Group class Rp 180k (normally 345k)', when: 'This month · members', btn: 'wa' },
+        { id: 'ld2', venue: 'Lilates Kerobokan', img: li('personal'), title: 'Personal session Rp 450k (normally 650k)', when: 'This month · members', btn: 'wa' },
+        { id: 'ld3', venue: 'Lilates Pererenan', img: li('stretch'), title: '20% off a membership subscription', when: 'Until the end of the month', btn: 'wa' },
+        { id: 'ld4', venue: 'Lilates Renon', img: li('renon2'), title: 'Duo session: bring a friend', when: 'Every day · book ahead', btn: 'wa' }
+      ],
+      events: [
+        { id: 'le1', venue: 'Lilates Kerobokan', img: li('lila'), title: 'Masterclass with Lila', line: 'A special session with our founder', date: addDays(today, 9), time: '08:00', time2: '09:30', btn: 'wa', hl: true,
+          details: 'A small-group class taught by Lila herself. Members book first.' },
+        { id: 'le2', venue: 'Lilates Kerobokan', img: li('mat'), title: 'Christmas gift class packs', line: 'The gift of movement', date: y + '-12-24', btn: 'wa',
+          details: 'Class packs for friends and family, ready to send on WhatsApp.' }
+      ],
+      gallery: ['space', 'group', 'personal', 'cadillac', 'lila', 'team', 'mat', 'stretch', 'renon', 'renon2', 'renon3', 'pererenan', 'founder'].map((n, i) => ({ id: 'lg' + i, img: li(n), venue: 'Lilates Kerobokan' })),
+      places: {
+        'lilates kerobokan': { ig: 'lilatesofficial', img: li('space'), area: 'Kerobokan, Canggu' },
+        'lilates pererenan': { ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan' },
+        'lilates renon': { ig: 'lilatesrenon', img: li('renon'), area: 'Renon, Denpasar' },
+        'lilates studio sumbing': { img: li('sumbing'), area: 'Semarang · Central Java', other: true, acc: '#6F8F86', logo: '/demo-guest/p-lil-badge.png' },
+        'lilates semarang thamrin': { img: li('renon3'), area: 'Semarang · Central Java', other: true, acc: '#8C6E5A', logo: '/demo-guest/p-lil-badge.png' },
+        'lilates semarang puri': { img: li('renon2'), area: 'Semarang · Central Java', other: true, acc: '#7A7F9A', logo: '/demo-guest/p-lil-badge.png' },
+        'lilates purwokerto': { img: li('stretch'), area: 'Purwokerto · Central Java', other: true, acc: '#A3836A', logo: '/demo-guest/p-lil-badge.png' }
+      }
+    };
+  }
+};
+
 // Sangsaka (modern Indonesian, Kerobokan/Seminyak) - photos from their own posts, logo from their keyring; perks, deals and dates made up for the demo
 const sg = n => '/demo-guest/p-sangsaka-' + n + '.jpg';
 const SNG_WA = '6281236959895';
@@ -1197,9 +1255,9 @@ P.ulu = {
   }
 };
 
-const CODES = { U4LUCH: 'ulu', S2NSET: 'sunset', S3NJAB: 'senja', K8SNGA: 'sangsaka', B6PADL: 'bpa', S8HLTR: 'shelter', T7RNSB: 'trans', '5NKGZJ': 'trans', S4DK7R: 'sundari', M3SNRY: 'masonry', L5UMAB: 'luma', B7RNCH: 'brunch', L7LASQ: 'lolas', K2DETA: 'kudeta', S9LTLK: 'kudeta', S3EAST: 'southeast', M6MSAN: 'mamasan', M8ZAIC: 'mozaic', S6PBLK: 'spiceblake', T6RSBY: 'transsby' };   // L5UMAB = Luma keyring: its own Luma demo (different owners from Sangsaka)   // 5NKGZJ = the printed sample card, shown as Trans for the GM demo
+const CODES = { U4LUCH: 'ulu', S2NSET: 'sunset', S3NJAB: 'senja', K8SNGA: 'sangsaka', B6PADL: 'bpa', S8HLTR: 'shelter', T7RNSB: 'trans', '5NKGZJ': 'trans', S4DK7R: 'sundari', M3SNRY: 'masonry', L5UMAB: 'luma', B7RNCH: 'brunch', L7LASQ: 'lolas', K2DETA: 'kudeta', S9LTLK: 'kudeta', S3EAST: 'southeast', M6MSAN: 'mamasan', M8ZAIC: 'mozaic', S6PBLK: 'spiceblake', T6RSBY: 'transsby', L1LATS: 'lilates' };   // L5UMAB = Luma keyring: its own Luma demo (different owners from Sangsaka)   // 5NKGZJ = the printed sample card, shown as Trans for the GM demo
 // Mavis Club network: each of the guest's other venues as a logo tile (their colour, logo, how long they've been a member there)
-const KEY_CODE = { ulu: 'U4LUCH', sunset: 'S2NSET', senja: 'S3NJAB', sangsaka: 'K8SNGA', bpa: 'B6PADL', shelter: 'S8HLTR', trans: 'T7RNSB', sundari: 'S4DK7R', masonry: 'M3SNRY', luma: 'L5UMAB', brunch: 'B7RNCH', lolas: 'L7LASQ', kudeta: 'K2DETA', southeast: 'S3EAST', mamasan: 'M6MSAN', mozaic: 'M8ZAIC', spiceblake: 'S6PBLK', transsby: 'T6RSBY' };
+const KEY_CODE = { ulu: 'U4LUCH', sunset: 'S2NSET', senja: 'S3NJAB', sangsaka: 'K8SNGA', bpa: 'B6PADL', shelter: 'S8HLTR', trans: 'T7RNSB', sundari: 'S4DK7R', masonry: 'M3SNRY', luma: 'L5UMAB', brunch: 'B7RNCH', lolas: 'L7LASQ', kudeta: 'K2DETA', southeast: 'S3EAST', mamasan: 'M6MSAN', mozaic: 'M8ZAIC', spiceblake: 'S6PBLK', transsby: 'T6RSBY', lilates: 'L1LATS' };
 const club = (list, who) => list.map(c => { const v = P[c.key]; if (!v) return null; const t = (v.content('2026-01-01').theme) || {};
   return { name: v.brand, logo: v.logo, top: t.top || '#0F1E2E', area: (v.venues[0] || {}).area || '', since: c.since || '', visits: c.visits || 0,
     href: '/k/' + KEY_CODE[c.key] + '?n=' + encodeURIComponent(String(who || '').split(' ')[0]) }; }).filter(Boolean);

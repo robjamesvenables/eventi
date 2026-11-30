@@ -470,7 +470,7 @@ P.lilates = {
         { id: 'le2', venue: 'Lilates Kerobokan', img: li('mat'), title: 'Christmas gift class packs', line: 'The gift of movement', date: y + '-12-24', btn: 'wa',
           details: 'Class packs for friends and family, ready to send on WhatsApp.' }
       ],
-      gallery: ['space', 'group', 'personal', 'cadillac', 'lila', 'team', 'mat', 'stretch', 'renon', 'renon2', 'renon3', 'pererenan', 'founder'].map((n, i) => ({ id: 'lg' + i, img: li(n), venue: 'Lilates Kerobokan' })),
+      gallery: ['space', 'group', 'personal', 'cadillac', 'lila', 'team', 'mat', 'stretch', 'renon', 'renon2', 'renon3', 'pererenan'].map((n, i) => ({ id: 'lg' + i, img: li(n), venue: 'Lilates Kerobokan' })),
       places: {
         'lilates kerobokan': { ig: 'lilatesofficial', img: li('space'), area: 'Kerobokan, Canggu' },
         'lilates pererenan': { ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan' },

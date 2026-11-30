@@ -475,10 +475,10 @@ P.lilates = {
         'lilates kerobokan': { ig: 'lilatesofficial', img: li('space'), area: 'Kerobokan, Canggu' },
         'lilates pererenan': { ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan' },
         'lilates renon': { ig: 'lilatesrenon', img: li('renon'), area: 'Renon, Denpasar' },
-        'lilates studio sumbing': { img: li('sumbing'), area: 'Semarang · Central Java', other: true, acc: '#6F8F86', logo: '/demo-guest/p-lil-badge.png' },
-        'lilates semarang thamrin': { img: li('renon3'), area: 'Semarang · Central Java', other: true, acc: '#8C6E5A', logo: '/demo-guest/p-lil-badge.png' },
-        'lilates semarang puri': { img: li('renon2'), area: 'Semarang · Central Java', other: true, acc: '#7A7F9A', logo: '/demo-guest/p-lil-badge.png' },
-        'lilates purwokerto': { img: li('stretch'), area: 'Purwokerto · Central Java', other: true, acc: '#A3836A', logo: '/demo-guest/p-lil-badge.png' }
+        'lilates studio sumbing': { img: li('sumbing'), area: 'Semarang · Central Java', other: true, acc: '#6F8F86', badge: 'Semarang' },
+        'lilates semarang thamrin': { img: li('renon3'), area: 'Semarang · Central Java', other: true, acc: '#8C6E5A', badge: 'Semarang' },
+        'lilates semarang puri': { img: li('renon2'), area: 'Semarang · Central Java', other: true, acc: '#7A7F9A', badge: 'Semarang' },
+        'lilates purwokerto': { img: li('stretch'), area: 'Purwokerto · Central Java', other: true, acc: '#A3836A', badge: 'Purwokerto' }
       }
     };
   }

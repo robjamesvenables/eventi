@@ -59,7 +59,7 @@ const P = {
           'shelter pererenan': { img: sh('room'), area: 'Pererenan', ig: 'shelter.pererenan', menus: [
             { name: 'Lunch', pages: [{ img: '/demo-guest/p-shelter-menu-lunch-1.jpg' }, { img: '/demo-guest/p-shelter-menu-lunch-mains.jpg' }, { img: '/demo-guest/p-shelter-menu-lunch-2.jpg' }] }, { name: 'Dinner', pages: [{ img: '/demo-guest/p-shelter-menu-dinner-1.jpg' }, { img: '/demo-guest/p-shelter-menu-dinner-2.jpg' }, { img: '/demo-guest/p-shelter-menu-dinner-dessert.jpg' }] }, { name: 'Drinks', url: 'https://www.shelterbali.com/drink-menu' }] },
           'shelter uluwatu': { img: sh('coals'), area: 'Uluwatu', soon: true },
-          'nalu gelato': { img: '/demo-guest/p-nalu-front.jpg', area: 'Gelato · Canggu', ig: 'nalu_gelato', other: true, menus: [{ name: 'Gelato & coffee', pages: [{ img: '/demo-guest/p-nalu-menu.jpg' }] }] }   // menu retyped from the board in the shop
+          'nalu gelato': { img: '/demo-guest/p-nalu-front.jpg', area: 'Gelato · Canggu', ig: 'nalu_gelato', other: true, logo: '/demo-guest/p-nalu-logo.png', acc: '#603B20', menus: [{ name: 'Gelato & coffee', pages: [{ img: '/demo-guest/p-nalu-menu.jpg' }] }] }   // menu retyped from the board in the shop
         }
       };
     }
@@ -190,7 +190,7 @@ P.transsby = {
       slides: [],   // Robbie 19 Nov: this hotel is event-led, so the Highlights are all events (each with See more)
       deals: [   // afternoon tea is already in What's on; stays and dinners are Highlights - nothing repeated
         { id: 'sd1', img: sb3('gift-lunch'), title: 'Christmas Gift Exchange Lunch', when: 'Buy 1 get 1 free · 1–30 Dec', venue: 'Grand Restaurant' },
-        { id: 'sd2', img: sb3('hampers'), title: 'Festive hampers · 20% off until 10 Dec', when: 'From IDR 688,000++', venue: 'The Lounge' },
+        { id: 'sd2', img: sb3('hampers'), title: 'Festive hamper, 20% off', when: 'Until 10 Dec · IDR 688k++', venue: 'Grand Restaurant' },
         { id: 'sd3', perk: '10% off', img: sb3('takehome'), title: 'A Feast to Take Home', when: 'From IDR 388,000++', venue: 'Grand Restaurant' }
       ],
       events: [
@@ -281,19 +281,21 @@ P.bpa = {
     { icon: 'swap', title: 'How an Americana works', text: 'Sign up alone, we mix the teams. Play short games with different partners. Great for meeting people.' }
   ] },
   brand: 'Bali Padel Academy', logo: '/demo-guest/p-bpa-logo.png', icon: '/demo-guest/p-bpa-icon', first: 'Eric', tier: 'member', visits: 7, since: 2024, favourite: 'Padel Courts',
-  perks: ['15% off food and drinks at the restaurant', '15% off in the pro shop', 'Free racket hire', '10% off all coaching, private and group', "Members' happy hour, 5-7pm, Monday to Friday"],
+  perks: ['15% off food and drinks at Bandeja', '15% off in the pro shop', 'Free racket hire', '10% off all coaching, private and group', "Members' happy hour, 5-7pm, Monday to Friday"],
   perkIcons: ['pct', 'bag', 'tag', 'who', 'cocktail'],   // Robbie 22 Nov: no court-booking perks (Playtomic runs bookings)
   reward: { target: 10, text: 'A free NOX ball tube and smoothie' },
   venues: [
     { name: 'Padel Courts', opens: '06:30', closes: '23:00', book: PT },
-    { name: 'Restaurant', opens: '07:00', closes: '22:00' },
-    { name: 'Pro Shop', opens: '08:00', closes: '21:00' },
+    { name: 'Bandeja', opens: '07:00', closes: '22:00', ig: 'bandeja.restaurant.bali' },
+    { name: 'BPA Pro Shop', opens: '08:00', closes: '21:00' },
     { name: 'Infinity Pool', opens: '07:00', closes: '20:00' },
     { name: 'Kids Area', opens: '08:00', closes: '19:00' },
     { name: 'Recovery Area', opens: '07:00', closes: '21:00' }
   ].map(v => Object.assign({ area: 'Canggu', map: BPA_MAP }, v)),
   contact: { map: BPA_MAP, ig: 'balipadelacademy' },
   acts: [
+    { title: 'Morning Club', line: '20% off courts and Bandeja breakfast · free recovery area', every: [0, 1, 2, 3, 4, 5, 6], start: '06:30', end: '08:30', venue: 'Padel Courts' },
+    { title: 'Ricefield Run & Walk', line: 'BPA x SELF+ · all levels · free to join', every: [3, 5], start: '07:00', end: '08:00', venue: 'Padel Courts' },
     { title: 'Silver Men Americana', line: '', every: [1], start: '13:00', end: '15:00', venue: 'Padel Courts' },
     { title: 'Ladies Silver Americana', line: 'Fixed teams', every: [1], start: '15:00', end: '17:00', venue: 'Padel Courts' },
     { title: 'Beginners Americana', line: '', every: [1], start: '17:00', end: '19:00', venue: 'Padel Courts' },
@@ -316,18 +318,26 @@ P.bpa = {
   content: today => {
     const y = year(today);
     return {
+      placesTitle: 'Inside BPA',
       theme: { top: '#B7CBB0', acc: '#111111', pg: '#F4F6F2' }, motion: true, video: '/demo-guest/p-bpa-film-v2.mp4', videoTall: true,
       slides: [
+        { id: 'bs6', img: bp('morning'), title: 'Morning Club · selamat pagi', line: '6:30 - 8:30am: 20% off courts and breakfast at Bandeja', venue: 'Padel Courts' },
         { id: 'bs0', img: bp('events'), title: 'NOX Cup · tournament night', line: 'Finals under the lights', venue: 'Padel Courts', ev: 'be1' },
         { id: 'bs1', img: bp('courts'), title: '7 panoramic courts', line: 'Book in one tap', venue: 'Padel Courts', btn: 'book', url: PT },
         { id: 'bs5', img: bp('lounge'), title: 'New or playing solo?', line: 'Our front desk will find you a game', venue: 'Padel Courts' },
         { id: 'bs2', img: bp('pool'), title: 'Cool down in the infinity pool', line: 'Free for members after your game', venue: 'Infinity Pool' },
-        { id: 'bs3', img: bp('nox'), title: 'Powered by NOX', line: 'Try the new rackets in our pro shop', venue: 'Pro Shop' },
+        { id: 'bs7', img: bp('shop-bandeja-tee'), title: 'New in: the Bandeja tee', line: 'Barong Green · at the BPA Pro Shop', venue: 'BPA Pro Shop' },
+        { id: 'bs8', img: bp('coaches-post'), title: 'Play with our coaches', line: 'Arturo, Marc, Albina, David and Aleix', venue: 'Padel Courts', btn: 'book', url: PT },
+        { id: 'bs3', img: bp('nox'), title: 'Powered by NOX', line: 'Try the new rackets in our pro shop', venue: 'BPA Pro Shop' },
         { id: 'bs4', img: bp('rec-icebath'), title: 'Sauna & ice bath', line: 'Recover after your game, over the rice fields', venue: 'Recovery Area' }
       ],
       deals: [
-        { id: 'bd1', img: bp('lounge'), title: 'Smoothie hour · 2 for 1', when: 'Mon - Fri · 5 - 7pm', venue: 'Restaurant' },
-        { id: 'bd2', img: bp('nox'), title: 'NOX rackets · members 15% off', when: 'This week', venue: 'Pro Shop' },
+        { id: 'bd8', img: bp('bj-hygo'), title: 'Hygo fruity electrolytes · only at Bandeja', when: 'Every day', venue: 'Bandeja' },
+        { id: 'bd5', img: bp('morning-benefits'), title: 'Morning Club · 20% off breakfast', when: 'Every day · 6:30 - 8:30am', venue: 'Bandeja' },
+        { id: 'bd6', img: bp('shop-stickers'), title: 'Free BPA stickers with every purchase', when: 'Every day', venue: 'BPA Pro Shop' },
+        { id: 'bd7', img: bp('shop-shoe-at10-turquoise'), title: 'New NOX shoes · members 15% off', when: 'This month', venue: 'BPA Pro Shop' },
+        { id: 'bd1', img: bp('bj-granita'), title: 'Smoothie hour · 2 for 1', when: 'Mon - Fri · 5 - 7pm', venue: 'Bandeja' },
+        { id: 'bd2', img: bp('nox'), title: 'NOX rackets · members 15% off', when: 'This week', venue: 'BPA Pro Shop' },
         { id: 'bd3', img: bp('pool'), title: 'Kids play free while you play', when: 'Every day', venue: 'Kids Area' },
         { id: 'bd4', img: bp('rec-sauna'), title: 'Members: free sauna after any lesson', when: 'Every day', venue: 'Recovery Area' }
       ],
@@ -337,12 +347,18 @@ P.bpa = {
         { id: 'be2', img: bp('courts'), title: 'Members Americana night', line: 'Mixed levels · drinks after', date: addDays(today, 5), time: '18:00', time2: '21:00', venue: 'Padel Courts', btn: 'book', url: PT }
       ],
       gallery: ['building', 'courts', 'lounge', 'events', 'pool', 'nox'].map((n, i) => ({ id: 'bg' + i, img: bp(n), venue: '' }))
-        .concat(['rec-view', 'rec-sauna', 'rec-icebath'].map((n, i) => ({ id: 'br' + i, img: bp(n), venue: 'Recovery Area' }))),
+        .concat(['rec-view', 'rec-sauna', 'rec-icebath'].map((n, i) => ({ id: 'br' + i, img: bp(n), venue: 'Recovery Area' })))
+        .concat(['play1', 'play2', 'play3', 'play4', 'people1', 'people2', 'winners'].map((n, i) => ({ id: 'bp' + i, img: bp(n), venue: 'Padel Courts' })))
+        .concat(['spread', 'poke', 'salmon-breakfast', 'sandwich', 'quinoa', 'chicken-bowl', 'curry', 'schnitzel', 'pesto', 'kaiserschmarrn', 'satay', 'chef', 'coffee', 'aperol', 'granita', 'matcha', 'bread', 'hygo'].map((n, i) => ({ id: 'bj' + i, img: bp('bj-' + n), venue: 'Bandeja' }))),
       gift: { on: true, title: 'Give someone padel', line: 'A coaching session, clinic or starter pack. Tell us the amount and who it is for. Use it on coaching, courts or the pro shop - pay the difference if it is more.', to: '6281717107000', amounts: [1500000, 3000000, 5000000], max: 5000000 },
       places: {
         'padel courts': { img: bp('courts'), area: '7 panoramic courts · NOX Stadium', ig: 'balipadelacademy', menus: [{ name: 'Lessons & prices', pages: [{ img: '/demo-guest/p-bpa-lessons.jpg' }] }] },
-        'restaurant': { img: bp('events'), area: 'All-day food, coffee and smoothies', ig: 'balipadelacademy' },
-        'pro shop': { img: bp('nox'), area: 'NOX rackets, balls and gear' },
+        'bandeja': { img: bp('bj-spread'), logo: bp('bandeja-logo'), area: 'Restaurant · Canggu', ig: 'bandeja.restaurant.bali', other: true, menus: [{ name: 'Morning Club', pages: [{ img: bp('morning-benefits') }] }] },
+        'bpa pro shop': { img: bp('shop-bandeja-tee'), area: 'BPA clothing, NOX rackets and gear · also on Tokopedia and Shopee', ig: 'balipadelacademy', menus: [{ name: 'New in', pages: [{ img: bp('shop-bandeja-tee') }, { img: bp('shop-tee-retro') }, { img: bp('shop-weekend-pink') }, { img: bp('shop-weekend-beige') }, { img: bp('shop-stickers') }] },
+          { name: 'T-shirts', pages: [{ img: bp('shop-tee-phoenix-black') }, { img: bp('shop-tee-phoenix-orange') }, { img: bp('shop-tee-7am7pm') }, { img: bp('shop-tee-bandeja-brown') }, { img: bp('shop-tee-bandeja-cream') }, { img: bp('shop-tee-crop-green') }, { img: bp('shop-tee-crop-black') }, { img: bp('shop-tee-noxcup-black') }, { img: bp('shop-tee-blue') }, { img: bp('shop-tee-red') }] },
+          { name: 'Shoes', pages: [{ img: bp('shop-shoe-at10-turquoise') }, { img: bp('shop-shoe-ml10-blue') }, { img: bp('shop-shoe-at10-lux') }, { img: bp('shop-shoe-nerbo-white') }, { img: bp('shop-shoe-at10-purple') }] },
+          { name: 'Rackets', pages: [{ img: bp('shop-racket-vk10') }] },
+          { name: 'Shop online', pages: [{ img: bp('shop-online') }] }] },
         'infinity pool': { img: bp('pool'), area: 'Swim after your game' },
         'kids area': { img: bp('building'), area: 'Kids academy · ages 5 - 14', menus: [{ name: 'Kids academy', pages: [{ img: '/demo-guest/p-bpa-lessons.jpg' }] }] },
         'recovery area': { img: bp('rec-view'), area: 'Sauna and ice bath over the rice fields' }
@@ -405,7 +421,7 @@ P.sundari = {
       gallery: ['bath', 'cave', 'corridor', 'massage', 'pods', 'couples', 'reception', 'shop', 'room', 'daybed', 'lounge2', 'pedi', 'basins', 'couple', 'jade', 'feet', 'hands2', 'scrub', 'hero', 'lounge', 'balinese', 'bamboo', 'kaya', 'reflex', 'facial', 'hands'].map((n, i) => ({ id: 'ug' + i, img: su(n), venue: 'Sundari Wellness' }))
         .concat(['pool', 'windows', 'bed', 'aerial', 'yoga', 'hammock', 'cultural', 'roof', 'proposal', 'view', 'wellness', 'front'].map((n, i) => ({ id: 'sug' + i, img: '/demo-guest/p-suenyo-' + n + '.jpg', venue: 'Suenyo Eco Retreat' })))
         .concat(['poolnight', 'chef', 'living', 'massage', 'dining', 'sauna', 'rooftop', 'proposal', 'bedroom', 'birthday', 'bath', 'pool'].map((n, i) => ({ id: 'nvg' + i, img: '/demo-guest/p-navaho-' + n + '.jpg', venue: 'Villa Navaho' }))),
-      places: { 'villa navaho': { img: '/demo-guest/p-navaho-pool.jpg', area: 'Private wellness villa · Bumbak', other: true, acc: '#A85439' }, 'suenyo eco retreat': { img: '/demo-guest/p-suenyo-pool.jpg', area: 'Eco retreat · Tabanan', other: true, acc: '#23909F', menus: [{ name: 'Food', pages: ['food-1', 'food-2'].map(n => ({ img: '/demo-guest/p-suenyo-menu-' + n + '.jpg' })) }, { name: 'Drinks', pages: [{ img: '/demo-guest/p-suenyo-menu-drinks.jpg' }] }] }, 'sundari wellness': { img: su('reception'), area: 'Seminyak', ig: 'sundari.wellness', menus: [{ name: 'Treatments', pages: [1, 2, 3, 4, 5, 6].map(n => ({ img: '/demo-guest/p-sun-menu-' + n + '.jpg' })) }] } }
+      places: { 'villa navaho': { img: '/demo-guest/p-navaho-pool.jpg', area: 'Private wellness villa · Bumbak', other: true, acc: '#A85439', logo: '/demo-guest/p-navaho-logo.png' }, 'suenyo eco retreat': { img: '/demo-guest/p-suenyo-house.jpg', area: 'Eco retreat · Tabanan', other: true, acc: '#23909F', logo: '/demo-guest/p-suenyo-logo.png', menus: [{ name: 'Food', pages: ['food-1', 'food-2'].map(n => ({ img: '/demo-guest/p-suenyo-menu-' + n + '.jpg' })) }, { name: 'Drinks', pages: [{ img: '/demo-guest/p-suenyo-menu-drinks.jpg' }] }] }, 'sundari wellness': { img: su('reception'), area: 'Seminyak', ig: 'sundari.wellness', menus: [{ name: 'Treatments', pages: [1, 2, 3, 4, 5, 6].map(n => ({ img: '/demo-guest/p-sun-menu-' + n + '.jpg' })) }] } }
     };
   }
 };
@@ -424,8 +440,7 @@ P.sangsaka = {
   reward: { target: 10, text: "Chef's sharing menu for two" },
   venues: [
     { name: 'Sangsaka', area: 'Kerobokan', opens: '17:30', closes: '23:00', wa: SNG_WA, phone: '+62 812 3695 9895', email: 'info@sangsakabali.com', map: SNG_MAP, review: SNG_MAP, book: SNG_BOOK },
-    { name: 'DI ATAS', area: 'Rooftop bar upstairs', opens: '19:00', closes: '01:00', wa: SNG_WA, phone: '+62 812 3695 9895', map: SNG_MAP },
-    { name: 'Luma', area: 'Batu Bolong, Canggu', opens: '12:00', closes: '23:00', wa: '6281139414999', phone: '+62 811 3941 4999' }
+    { name: 'DI ATAS', area: 'Rooftop bar upstairs', opens: '19:00', closes: '01:00', wa: SNG_WA, phone: '+62 812 3695 9895', map: SNG_MAP }
   ],
   contact: { wa: SNG_WA, phone: '+62 812 3695 9895', email: 'info@sangsakabali.com', map: SNG_MAP, ig: 'sangsakabali' },
   acts: [
@@ -442,15 +457,13 @@ P.sangsaka = {
         { id: 'ss3', img: sg('mural2'), title: 'Dinner under the Barong', line: 'Wood-fired plates to share', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
         { id: 'ss4', img: sg('chef'), title: 'From our kitchen to your table', line: 'Indonesian flavours, cooked our way', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
         { id: 'ss5', img: sg('terrace'), title: 'Dinner on the terrace', line: 'Under the lanterns, from 5:30pm', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
-        { id: 'ss6', img: sg('room'), title: 'Tables for 2 to 50', line: 'Private dining room for up to 18', venue: 'Sangsaka', btn: 'wa' },
-        { id: 'ss7', img: '/demo-guest/p-luma-room.jpg', title: 'Our sister restaurant, Luma', line: 'Mediterranean, with island flavours', venue: 'Luma', btn: 'wa' }
+        { id: 'ss6', img: sg('room'), title: 'Tables for 2 to 50', line: 'Private dining room for up to 18', venue: 'Sangsaka', btn: 'wa' }
       ],
       deals: [
         { id: 'sd1', img: sg('bordeaux'), title: 'Members: 2 for 1 Jaffa Negroni at DI ATAS', when: 'Daily · 7–9pm', venue: 'DI ATAS' },
         { id: 'sd2', img: sg('dumpling'), title: 'Dumpling night · a free plate for the table', when: 'Tuesdays', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
         { id: 'sd3', img: sg('beef'), title: 'Wood-fired sharing menu · Rp 650k', when: 'Sun–Thu · from 5:30pm', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
-        { id: 'sd4', img: sg('wine'), title: 'Members: 15% off any bottle', when: 'Every night', venue: 'Sangsaka' },
-        { id: 'sd5', img: '/demo-guest/p-luma-wine.jpg', title: 'Happy hour at Luma · Aperol Spritz 70k', when: 'Daily · 4–7pm', venue: 'Luma' }
+        { id: 'sd4', img: sg('wine'), title: 'Members: 15% off any bottle', when: 'Every night', venue: 'Sangsaka' }
       ],
       events: [
         { id: 'se1', img: sg('anise'), title: 'Spice Route dinner', line: 'Six courses, one night only', date: addDays(today, 8), time: '18:30', time2: '23:00', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK, hl: true,
@@ -461,12 +474,10 @@ P.sangsaka = {
         { id: 'se4', img: sg('diners'), title: "New Year's Eve", line: 'Dinner downstairs, party upstairs', date: y + '-12-31', time: '18:00', time2: '01:00', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK }
       ],
       gallery: ['diners', 'crab', 'barong', 'beef', 'terrace', 'dumpling', 'chef', 'plates', 'mural', 'scallop', 'banquette', 'pork', 'team', 'egg', 'room', 'squid', 'fried', 'wine', 'table', 'bordeaux', 'anise']
-        .map((n, i) => ({ id: 'sg' + i, img: sg(n), venue: n === 'bordeaux' || n === 'table' ? 'DI ATAS' : 'Sangsaka' }))
-        .concat(['room', 'table', 'lamb', 'chefs', 'wine'].map((n, i) => ({ id: 'sl' + i, img: '/demo-guest/p-luma-' + n + '.jpg', venue: 'Luma' }))),
+        .map((n, i) => ({ id: 'sg' + i, img: sg(n), venue: n === 'bordeaux' || n === 'table' ? 'DI ATAS' : 'Sangsaka' })),
       places: {
         'sangsaka': { img: sg('mural2'), area: 'Kerobokan', ig: 'sangsakabali', menus: [{ name: 'Food', pages: ['food-1', 'food-2', 'food-3'].map(SNG_MENU) }, { name: 'Wine', pages: ['wine-1', 'wine-2', 'wine-3'].map(SNG_MENU) }] },
-        'di atas': { img: sg('bordeaux'), area: 'Rooftop bar upstairs', ig: 'sangsakabali', menus: [{ name: 'Cocktails', pages: ['cocktails'].map(SNG_MENU) }, { name: 'Wine', pages: ['wine-1', 'wine-2', 'wine-3'].map(SNG_MENU) }] },
-        'luma': { img: '/demo-guest/p-luma-terrace.jpg', area: 'Batu Bolong, Canggu', ig: 'luma.bali', other: true, logo: '/demo-guest/p-luma-logo.png' }
+        'di atas': { img: sg('bordeaux'), area: 'Rooftop bar upstairs', ig: 'sangsakabali', menus: [{ name: 'Cocktails', pages: ['cocktails'].map(SNG_MENU) }, { name: 'Wine', pages: ['wine-1', 'wine-2', 'wine-3'].map(SNG_MENU) }] }
       }
     };
   }
@@ -539,7 +550,7 @@ P.masonry = {
         'masonry canggu': { img: ms('room'), area: 'Batu Bolong, Canggu', ig: 'masonry.bali', menus: [{ name: 'Lunch', pages: ['lunch', 'dessert'].map(MS_MENU) }, { name: 'Dinner', pages: ['dinner', 'dessert'].map(MS_MENU) }, { name: 'Drinks', pages: ['drinks'].map(MS_MENU) }] },
         'masonry uluwatu': { img: ms('u-cabbage'), area: 'Uluwatu', ig: 'masonry.bali', menus: [{ name: 'Lunch', pages: ['lunch', 'dessert'].map(MS_MENU_U) }, { name: 'Dinner', pages: ['dinner', 'dessert'].map(MS_MENU_U) }, { name: 'Drinks', pages: ['drinks'].map(MS_MENU_U) }] },
         'masonry japan': { img: ms('japan-wide'), area: 'Niseko, Japan', ig: 'masonry.japan', soon: true },
-        'bar vera': { img: ms('v-front'), area: 'Pererenan', ig: 'bar.vera.bali', other: true, menus: [{ name: 'Lunch', pages: ['lunch-1', 'lunch-2'].map(BV_MENU) }, { name: 'Dinner', pages: ['food-1'].map(BV_MENU) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2'].map(BV_MENU) }, { name: 'Brunch', pages: ['lunch-3', 'lunch-4'].map(BV_MENU) }] }   // from Bar Vera's PDFs (Robbie sent the files)
+        'bar vera': { img: '/demo-guest/p-vera-bar.jpg', area: 'Pererenan', ig: 'bar.vera.bali', other: true, logo: '/demo-guest/p-vera-logo.png', acc: '#B5603A', menus: [{ name: 'Lunch', pages: ['lunch-1', 'lunch-2'].map(BV_MENU) }, { name: 'Dinner', pages: ['food-1'].map(BV_MENU) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2'].map(BV_MENU) }, { name: 'Brunch', pages: ['lunch-3', 'lunch-4'].map(BV_MENU) }] }   // from Bar Vera's PDFs (Robbie sent the files)
       }
     };
   }
@@ -591,8 +602,8 @@ P.luma = {
       gallery: ['street', 'room', 'table', 'lamb', 'lounge', 'g-burrata', 'g-prawns', 'g-steak', 'chefs', 'g-arches', 'g-pasta', 'g-oysters', 'terrace', 'wine', 'g-chocolate', 'g-bar', 'g-entrance', 'g-night']
         .map((n, i) => ({ id: 'lg' + i, img: lm(n), venue: ['lounge', 'wine', 'g-bar', 'g-oysters', 'g-night'].indexOf(n) >= 0 ? 'Bar Luma' : 'Luma' })),
       places: {
-        'luma': { img: lm('terrace'), area: 'Batu Bolong, Canggu', ig: 'luma.bali', menus: [{ name: 'Food', pages: [1, 2].map(i => ({ img: '/demo-guest/p-luma-menu-food-' + i + '.jpg' })) }, { name: 'Wine', pages: [1, 2, 3].map(i => ({ img: '/demo-guest/p-luma-menu-wine-' + i + '.jpg' })) }, { name: 'Cocktails', pages: Array.from({ length: 3 }, (_, i) => ({ img: '/demo-guest/p-luma-menu-cocktails-' + (i + 1) + '.jpg' })) }] },
-        'bar luma': { img: lm('g-bar'), area: 'Terrace bar', ig: 'luma.bali' }
+        'luma': { img: lm('terrace'), area: 'Batu Bolong, Canggu', ig: 'luma.bali', menus: [{ name: 'Food', pages: [1, 2].map(i => ({ img: '/demo-guest/p-luma-menu-food-' + i + '.jpg' })) }, { name: 'Wine', pages: [1, 2, 3].map(i => ({ img: '/demo-guest/p-luma-menu-wine-' + i + '.jpg' })) }, { name: 'Cocktails', pages: Array.from({ length: 2 }, (_, i) => ({ img: '/demo-guest/p-luma-menu-cocktails-' + (i + 1) + '.jpg' })) }] },
+        'bar luma': { img: lm('g-bar'), area: 'Terrace bar', ig: 'luma.bali', menus: [{ name: 'Cocktails', pages: [1, 2].map(i => ({ img: '/demo-guest/p-luma-menu-cocktails-' + i + '.jpg' })) }, { name: 'Wine', pages: [1, 2, 3].map(i => ({ img: '/demo-guest/p-luma-menu-wine-' + i + '.jpg' })) }] }
       }
     };
   }
@@ -605,8 +616,8 @@ const bc = n => '/demo-guest/p-brunch-' + n + '.jpg';
 const BC_WA = '6281138312910';
 P.brunch = {
   brand: 'Brunch Club', logo: '/demo-guest/p-brunch-logo.png', first: 'Helen', tier: 'member', visits: 8, since: 2025, favourite: 'Brunch Club Berawa',
-  perks: ['15% off food and drinks', "Members' happy hour, 5-7pm, Monday to Friday", 'Priority booking and the best tables', '2-for-1 cocktails on Tuesdays', 'Kids eat free on Sundays', '10% off gift vouchers'],   // Robbie 22 Nov: perks that work at the bill - no birthday / welcome drinks
-  perkIcons: ['pct', 'cocktail', 'star', 'glass', 'smile', 'gift'],
+  perks: ['15% off food and drinks', 'Skip the queue: priority seating at weekends', 'Free coffee refill with any brunch', '2-for-1 brunch cocktails, Monday to Friday', 'Kids eat free on Sundays', '10% off gift vouchers'],   // Robbie 28 Nov: tailored for Helen - all work at the bill
+  perkIcons: ['pct', 'star', 'coffee', 'cocktail', 'smile', 'gift'],
   reward: { target: 10, text: 'Brunch for two, porncakes included' },
   venues: [
     { name: 'Brunch Club Berawa', area: 'Berawa, Canggu', opens: '08:00', closes: '18:00', wa: BC_WA, phone: '+62 811 3831 2910' },
@@ -649,7 +660,7 @@ P.brunch = {
         'brunch club berawa': { ig: 'brunch_club_bali', img: bc('waffle'), area: 'Berawa, Canggu', menus: BC_MENU },
         'brunch club pererenan': { ig: 'brunch_club_bali', img: bc('avo'), area: 'Pererenan', menus: BC_MENU },
         'brunch club legian': { ig: 'brunch_club_bali', img: bc('halloumi'), area: 'Legian', menus: BC_MENU },
-        'lemongrass': { img: '/demo-guest/p-lemongrass-front.jpg', area: 'Thai · Legian', ig: 'lemongrass_bali', other: true, menus: [{ name: 'Menu', url: 'https://wearelemongrass.com/starters/' }] }
+        'lemongrass': { img: '/demo-guest/p-lemongrass-front2.jpg', area: 'Thai · Legian', ig: 'lemongrass_bali', other: true, acc: '#C8AB81', logo: '/demo-guest/p-lemongrass-logo.png', menus: [{ name: 'Menu', url: 'https://wearelemongrass.com/starters/' }] }
       }
     };
   }
@@ -706,7 +717,7 @@ P.lolas = {
       places: {
         "lola's canggu": { img: lo('taco'), area: 'Jl. Subak, Canggu', ig: 'lolasbali', menus: LO_MENUS },
         "lola's uluwatu": { img: lo('chicken'), area: 'Jl. Labuansait, Uluwatu', ig: 'lolasbali', menus: LO_MENUS },
-        "lolita's uluwatu": { img: '/demo-guest/p-lolita-tamale.jpg', area: 'Above the Race Tracks wave', ig: 'lolitasbali', other: true, menus: [{ name: 'Food', pages: ['food-1', 'food-2', 'tacos-1', 'tacos-2'].map(n => ({ img: '/demo-guest/p-lolita-menu2-' + n + '.jpg' })) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2', 'drinks2-1', 'drinks2-2'].map(n => ({ img: '/demo-guest/p-lolita-menu2-' + n + '.jpg' })) }] }
+        "lolita's uluwatu": { img: '/demo-guest/p-lolita-sunset.jpg', area: 'Above the Race Tracks wave', ig: 'lolitasbali', other: true, acc: '#AC4A31', logo: '/demo-guest/p-lolita-logo.png', menus: [{ name: 'Food', pages: ['food-1', 'food-2', 'tacos-1', 'tacos-2'].map(n => ({ img: '/demo-guest/p-lolita-menu2-' + n + '.jpg' })) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2', 'drinks2-1', 'drinks2-2'].map(n => ({ img: '/demo-guest/p-lolita-menu2-' + n + '.jpg' })) }] }
       }
     };
   }
@@ -761,7 +772,7 @@ P.kudeta = {
         .map((img, i) => ({ id: 'kdg' + i, img, venue: /saltlick/.test(img) ? 'Saltlick' : 'Ku De Ta' })),
       places: {
         'ku de ta': { img: kd('cheers'), area: 'Seminyak beach', ig: 'kudetabali', menus: [{ name: 'Food & drinks', url: 'https://kudeta.com/menu/' }] },   // their menu page (PDFs can't be captured - they scroll in a viewer)
-        'saltlick': { logo: '/demo-guest/p-saltlick-logo.jpg', img: sl('terrace'), area: 'Steakhouse · upstairs', ig: 'saltlickbali', other: true, acc: '#D6D1C8', menus: [['Food', 'food', 16], ['Drinks', 'drinks', 12], ['Wine', 'wine', 14]].map(([name, f, k]) => ({ name, pages: Array.from({ length: k }, (_, i) => ({ img: '/demo-guest/p-saltlick-menu-' + f + '-' + (i + 1) + '.jpg' })) })) }
+        'saltlick': { logo: '/demo-guest/p-saltlick-logo.jpg', img: '/demo-guest/p-saltlick-room.jpg', area: 'Steakhouse · upstairs', ig: 'saltlickbali', other: true, acc: '#D6D1C8', menus: [['Food', 'food', 16], ['Drinks', 'drinks', 12], ['Wine', 'wine', 14]].map(([name, f, k]) => ({ name, pages: Array.from({ length: k }, (_, i) => ({ img: '/demo-guest/p-saltlick-menu-' + f + '-' + (i + 1) + '.jpg' })) })) }
       }
     };
   }
@@ -790,7 +801,7 @@ P.senja = {
   content: today => {
     const y = year(today);
     return {
-      theme: { top: '#0F0D0B', acc: '#F0894A', dark: true }, motion: true, film: 'Tk2VLUUiHsc', filmStart: 0,
+      theme: { top: '#141210', acc: '#CDA86B', pg: '#F5F1EA' }, motion: true, film: 'Tk2VLUUiHsc', filmStart: 0,
       gift: { on: true, title: 'A sunset, on you', line: 'Give someone a day at Senja. Tell us the amount and who it is for.', to: SJ_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
         { id: 'sj1', img: sj('pool'), title: 'Your day by the pool', line: 'Sunbeds, palms and the ocean', venue: 'Senja Seminyak', btn: 'wa' },
@@ -848,7 +859,7 @@ P.sunset = {
   content: today => {
     const y = year(today);
     return {
-      theme: { top: '#0B1129', acc: '#CDA86B', dark: true, dkbg: '#0B1129' }, motion: true, oneHome: true, video: '/demo-guest/p-sunset-film-v2.mp4', videoTall: true,
+      theme: { top: '#0B1129', acc: '#CDA86B', dark: true, dkbg: '#0B1129' }, motion: true, oneHome: true, video: '/demo-guest/p-sunset-film-v3.mp4', videoTall: true,
       gift: { on: true, title: 'A sunset, on you', line: 'Give someone a day on Seminyak beach. Tell us the amount and who it is for.', to: SB_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
         { id: 'sb1', img: sb('hut'), title: 'Your spot on Seminyak beach', line: 'Good music, open skies, great food', venue: 'Sunset Beach', btn: 'wa' },
@@ -878,7 +889,7 @@ P.sunset = {
       places: { 'sunset beach': { img: sb('palms'), area: 'Seminyak beach', ig: 'sunsetbeachbali', menus: [
         { name: 'Food', pages: SB_MENU('bc-food', 4) }, { name: 'Drinks', pages: SB_MENU('grill-drinks', 6) },   // the Beach Club drinks capture was too small to read; the Grill drinks list is sharper and covers the same
         { name: 'The Grill', pages: SB_MENU('grill-food', 4) }, { name: 'Lunch deals', pages: SB_MENU('lunch', 2) }] },
-        'mrs sippy': { img: ms2('aerial'), area: 'Pool club · Seminyak', ig: 'mrssippybali', other: true, acc: '#3FB6BD', menus: [{ name: 'Food', pages: ['food-1', 'food-2'].flatMap(SIPPY_MENU) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2'].flatMap(SIPPY_MENU) }] } }
+        'mrs sippy': { img: ms2('aerial'), area: 'Pool club · Seminyak', ig: 'mrssippybali', other: true, logo: '/demo-guest/p-sippy-logo.png', acc: '#3FB6BD', menus: [{ name: 'Food', pages: ['food-1', 'food-2'].flatMap(SIPPY_MENU) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2'].flatMap(SIPPY_MENU) }] } }
     };
   }
 };
@@ -898,7 +909,10 @@ P.southeast = {
   contact: { wa: SE_WA, phone: '+62 852 1600 0383', email: 'info@southeastbrewing.co' },
   acts: [
     { title: 'Pizza Day', line: 'Any pizza Rp 100k', every: [3], start: '12:00', end: '23:30', venue: 'South + East', ic: 'star' },
-    { title: 'Sunday Roast', line: 'Slow-roast, Yorkshire pudding and gravy', every: [0], start: '12:00', end: '23:30', venue: 'South + East', ic: 'star' }
+    { title: 'Sunday Roast', line: 'Slow-roast, Yorkshire pudding and gravy', every: [0], start: '12:00', end: '23:30', venue: 'South + East', ic: 'star' },
+    { title: "Rock'n Friday", line: 'Live band on stage', every: [5], start: '19:00', end: '21:00', venue: 'South + East', ic: 'music' },
+    { title: 'Sunset Disco Saturday', line: 'DJ until 10pm', every: [6], start: '18:00', end: '22:00', venue: 'South + East', ic: 'party' },
+    { title: 'Sunset String Sunday', line: 'Acoustic strings at sunset', every: [0], start: '18:00', end: '20:00', venue: 'South + East', ic: 'music' }
   ],
   content: today => {
     const y = year(today);
@@ -915,13 +929,20 @@ P.southeast = {
       ],
       deals: [
         { id: 'sed1', img: se('pizzaday'), title: 'Pizza Day · any pizza Rp 100k', when: 'Wednesdays', venue: 'South + East' },
-        { id: 'sed2', img: se('beer'), title: 'Beer flights · 3 for Rp 120k, 6 for Rp 200k', when: 'Every day', venue: 'South + East' },
+        { id: 'sed2', img: se('beer'), title: 'Beer flights · 3 for Rp 120k, 6 for Rp 220k', when: 'Every day', venue: 'South + East' },
         { id: 'sed3', img: se('cans'), title: 'Happy hour on the starred taps', when: 'Ask at the bar', venue: 'South + East' },
+        { id: 'sed5', img: se('spicy'), title: 'Friday pasta · Rp 150k for 2', when: 'Fridays', venue: 'South + East' },
+        { id: 'sed6', img: se('cocktails'), title: 'Signature cocktail · Rp 100k', when: 'Saturdays, 7 to 9pm', venue: 'South + East' },
+        { id: 'sed7', img: se('bwdrink'), title: 'Sangria · Rp 100k glass, Rp 300k jug', when: 'Sundays', venue: 'South + East' },
         { id: 'sed4', img: se('cheers'), title: 'Members: a free pint on your birthday week', when: 'Any day', venue: 'South + East', btn: 'wa' }
       ],
       events: [
         { id: 'see1', img: se('lamb'), title: 'Sunday Roast', line: 'Slow-roast, Yorkshire pudding and gravy', date: nextDow(today, 0), time: '12:00', time2: '23:30', venue: 'South + East', btn: 'wa', hl: true,
           details: 'Our Sunday Roast South + East: slow-roast with roast potatoes, seasonal vegetables and a Yorkshire pudding, with brown gravy.', notes: 'Members: book your table on WhatsApp.' },
+        { id: 'see5', img: se('marapu'), title: 'Live band: Marapu', line: '5 Years of Craft · free-flow beer Rp 400k, 10+ craft styles', date: y + '-12-05', time: '19:00', time2: '21:00', venue: 'South + East', btn: 'wa', hl: true,
+          details: 'Marapu live at South + East to celebrate 5 Years of Craft. Early bird free-flow ticket Rp 400k, 7-9pm.', notes: 'Message us on WhatsApp for tickets.' },
+        { id: 'see6', img: se('tattoo'), title: 'IOI Flash Tattoo', line: 'Tattoo + beer Rp 250k · limited spots', date: y + '-12-05', venue: 'South + East', btn: 'wa',
+          details: 'IOI Flash Tattoo at South + East for 5 Years of Craft. A flash tattoo and a beer for Rp 250k. Limited spots.', notes: 'Book your tattoo on WhatsApp.' },
         { id: 'see3', img: se('lads'), title: "New Year's Eve at South + East", line: 'Craft beer, DJs and the countdown', date: y + '-12-31', time: '18:00', time2: '01:00', venue: 'South + East', btn: 'wa' }
       ],
       gallery: ['front', 'rhinos', 'cheers', 'crew', 'lads', 'laugh', 'band', 'dj', 'dj2', 'beer', 'cans', 'cocktails', 'mary', 'burger', 'pizza', 'chicken', 'ribs', 'porkbelly', 'lamb', 'brekkie', 'avo', 'friedchicken', 'croquettes', 'wings']
@@ -997,11 +1018,11 @@ P.mamasan = {
       places: { 'mama san': { img: mm('chandelier'), area: 'Southeast Asian · Seminyak', ig: 'mamasanbali', menus: [
         { name: 'Lunch', pages: Array.from({ length: 12 }, (_, i) => ({ img: '/demo-guest/p-mms-menu-lunchv3-' + (i + 1) + '.jpg' })) }, { name: 'Dinner', pages: Array.from({ length: 12 }, (_, i) => ({ img: '/demo-guest/p-mms-menu-dinnerv3-' + (i + 1) + '.jpg' })) },
         { name: 'Drinks', pages: Array.from({ length: 6 }, (_, i) => ({ img: '/demo-guest/p-mms-menu-drinksv3-' + (i + 1) + '.jpg' })) }, { name: 'Wine', pages: Array.from({ length: 7 }, (_, i) => ({ img: '/demo-guest/p-mms-menu-winev3-' + (i + 1) + '.jpg' })) }] },
-        'hujan locale': { img: '/demo-guest/p-hl-front.jpg', area: 'Indonesian · Ubud', ig: 'hujan_locale', other: true, logo: '/demo-guest/p-hl-logo.png', acc: '#C8714F',
+        'hujan locale': { img: '/demo-guest/p-hujan-room.jpg', area: 'Indonesian · Ubud', ig: 'hujan_locale', other: true, logo: '/demo-guest/p-hl-logo.png', acc: '#C8714F',
           menus: [['Lunch', 'lunch', 10], ['Dinner', 'dinner', 8], ['Drinks', 'drinks', 5], ['Wine', 'wine', 3]].map(([name, f, k]) => ({ name, pages: Array.from({ length: k }, (_, i) => ({ img: '/demo-guest/p-hl-menu-' + f + '-' + (i + 1) + '.jpg' })) })) },   // menus from Hujan Locale's own pages (Ctrl+P PDFs), re-set as text
         'honey & smoke': { img: '/demo-guest/p-hs-front.jpg', area: 'Bistro grill & jazz supper club · Ubud', ig: 'honeyandsmoke.co', other: true, logo: '/demo-guest/p-hs-logo.png', acc: '#D6C8AA',
           menus: [['Lunch', 'lunch', 9], ['Dinner', 'dinner', 9], ['Drinks', 'drinks', 6], ['Wine', 'wine', 6]].map(([name, f, k]) => ({ name, pages: Array.from({ length: k }, (_, i) => ({ img: '/demo-guest/p-hs-menu-' + f + '-' + (i + 1) + '.jpg' })) })) },
-        'billy ho': { img: '/demo-guest/p-bh-front.jpg', area: 'Modern Japanese · Canggu', ig: 'billyho.co', other: true, logo: '/demo-guest/p-bh-logo.png', acc: '#B5694F',
+        'billy ho': { img: '/demo-guest/p-billyho-bar.jpg', area: 'Modern Japanese · Canggu', ig: 'billyho.co', other: true, logo: '/demo-guest/p-bh-logo.png', acc: '#B5694F',
           menus: [{ name: 'Lunch', url: 'https://billyho.co/menus/lunch-menu/' }, { name: 'Dinner', url: 'https://billyho.co/menus/dinner-menu/' }, { name: 'Drinks', url: 'https://billyho.co/menus/drinks-menu/' }, { name: 'Wine', url: 'https://billyho.co/menus/wine-list/' }] } }
     };
   }
@@ -1104,7 +1125,9 @@ P.spiceblake = {
         { id: 'sbe0', img: sbk('smoky'), title: 'The Smoky Collab · Spice × Bola Bali', line: 'Smoked pork ribs and urutan hotdogs, one night only', date: y + '-11-20', time: '16:00', time2: '22:00', venue: 'Spice by Blake', btn: 'wa', hl: true,
           details: 'For one evening only, Spice by Blake joins forces with Bola Bali for a flavour-packed celebration of fire, smoke and seriously good food: juicy smoky pork ribs, urutan hotdogs and bold flavours made for getting your hands a little messy.', notes: 'Come hungry and bring your favourite people.' },
         { id: 'sbe1', img: mz('wo-25'), title: '25 Years of Mozaic', line: 'Chef Blake and five guest chefs, eight courses', date: y + '-12-05', time: '18:00', time2: '23:00', venue: 'Mozaic', btn: 'book', url: MZ_BOOK,
-          details: "Chef Blake Thornley and five of Bali's most distinguished chefs cook an eight-course legacy menu at Mozaic, Ubud. IDR 1,800,000++ per person.", notes: 'Reservations are essential.' }
+          details: "Chef Blake Thornley and five of Bali's most distinguished chefs cook an eight-course legacy menu at Mozaic, Ubud. IDR 1,800,000++ per person.", notes: 'Reservations are essential.' },
+        { id: 'sbe2', img: sbk('xmas'), title: "Feed Me, It's Christmas", line: '24 & 25 Dec · 4 courses, 8 dishes to share · Rp 588k++', date: y + '-12-24', time: '18:00', venue: 'Spice by Blake', btn: 'wa', hl: true,
+          details: 'The Festive Edition of our signature Feed Me menu: 4 courses, 8 dishes shared at the table. Start with a glass of sparkling and let our kitchen take care of the rest. On 24 and 25 December, from 6pm. IDR 588K++ per person, welcome sparkling included.', notes: 'Book your table on WhatsApp.' }
       ],
       gallery: ['hero', 'room', 'kitchen', 'counter', 'bar', 'stairs', 'boat', 'blake', 'grill', 'chefs', 'table', 'feast', 'share', 'skewers', 'ribs', 'curry', 'rolls', 'rice', 'fritters', 'prawns', 'salad', 'chicken', 'dessert', 'cocktails', 'spices', 'boatdish', 'plate']
         .map((n, i) => ({ id: 'sbg' + i, img: sbk(n), venue: 'Spice by Blake' })),

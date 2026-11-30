@@ -448,7 +448,7 @@ P.lilates = {
   content: today => {
     const y = year(today);
     return {
-      theme: { top: '#201F24', acc: '#F3787A', dark: true }, motion: true, oneHome: true, video: '/demo-guest/p-lil-film.mp4', others: { title: 'Our other studios' },
+      theme: { top: '#201F24', acc: '#F2EADD', dark: true, dkbg: '#201F24' }, motion: true, oneHome: true, video: '/demo-guest/p-lil-film.mp4', others: { title: 'Our other studios' },
       gift: { on: true, title: 'Give the gift of movement', line: 'A class pack for someone you love. Tell us the amount and who it is for.', to: LIL_WA, amounts: [1500000, 3000000, 5000000], max: 10000000 },
       slides: [
         { id: 'li1', venue: 'Lilates Kerobokan', img: li('space'), title: 'Every movement tells a story', line: 'Reformer, Cadillac and more, in a calm space', btn: 'wa' },

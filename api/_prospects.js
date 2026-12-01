@@ -240,7 +240,7 @@ P.transsby = {
         'wet relaxation areas': { img: sb4('wet'), area: 'Steam · sauna · jacuzzi', about: "A steam room, sauna and jacuzzi to slow down, release tension and reset your senses.", tags: ["Steam room", "Sauna", "Jacuzzi"] },
         'fitness & movement zone': { img: sb4('gym'), area: 'Strength · Pilates · yoga', about: "A complete space for strength training, Pilates, yoga and mobility, with views over the city.", tags: ["Strength", "Pilates", "Yoga", "Mobility"] },
         'beauty salon': { img: sb4('salon'), area: 'Hair, beauty and nails', about: "With Irwan Team Hair Design, Jakarta's pioneering salon, known for signature hair artistry, colouring, treatments, beauty and nails.", tags: ["Hair", "Colouring", "Beauty", "Nails"], aboutBtn: "Book an appointment" },
-        'kids club': { img: sb4('kids'), area: 'Play zone for little ones', about: "Creativity and adventure in every moment, with a soft play castle, ball pit and games.", tags: ["Soft play", "Ball pit", "Games"] }
+        'kids club': { img: sb4('kids'), pos: 'center 72%', area: 'Play zone for little ones', about: "Creativity and adventure in every moment, with a soft play castle, ball pit and games.", tags: ["Soft play", "Ball pit", "Games"] }
       }
     };
   }

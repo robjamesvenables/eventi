@@ -7816,12 +7816,12 @@ window.addEventListener('popstate', function(e){
 // Phone back button closes whatever is open on top (big QR, a task, a meeting, a photo...)
 // instead of doing nothing. Open: mvBackOpen(id, closeFn). Closed by a tap: mvBackDone(id).
 const mvBackStack = [];
-let mvBackSkip = 0;
+let mvBackSkip = 0, mvBackOpens = 0;
 // If a back() from the last overlay is still on its way (e.g. scanner closes, check-in opens straight after),
 // wait for it before adding the new entry - otherwise the new entry is eaten and Done later leaves the app.
 window.mvBackOpen = function(id, closeFn){
   if(mvBackStack.some(x => x.id === id)) return;
-  const it = { id, closeFn, pushed:false }; mvBackStack.push(it);
+  const it = { id, closeFn, pushed:false }; mvBackStack.push(it); if(id.indexOf('auto') !== 0) mvBackOpens++;
   const push = () => {
     if(!mvBackStack.includes(it)) return;
     if(mvBackSkip) return setTimeout(push, 30);
@@ -7843,6 +7843,27 @@ new MutationObserver(() => {
   if(open && !inStack) mvBackOpen('ebsheet', () => document.querySelectorAll('body > .eb-sheet').forEach(x => x.remove()));
   else if(!open && inStack) mvBackDone('ebsheet');
 }).observe(document.body || document.documentElement, { childList:true });
+// Any other full-screen pop-up added to the page (help, invite, photo viewer, chat, requests...): Back closes it too,
+// by tapping its own X (or its dark backdrop) so its normal tidy-up runs. Pop-ups that call mvBackOpen themselves are skipped.
+(function(){
+  let seen = 0, n = 0;
+  const big = el => { if(!(el instanceof HTMLElement) || el.dataset.mvb || el.classList.contains('eb-sheet') || el.classList.contains('mvs-bg')) return false;
+    const cs = getComputedStyle(el); if(cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect(); return r.width >= innerWidth * .9 && r.height >= innerHeight * .9; };
+  const shut = el => { if(!el.isConnected) return;
+    const x = el.querySelector('[class$="-x"], [class*="-x "], .req-x, [aria-label="Close"], [data-close]');
+    if(x) x.click(); else { el.dispatchEvent(new MouseEvent('mousedown', { bubbles:true })); el.click(); }
+    if(el.isConnected && getComputedStyle(el).display !== 'none') el.remove(); };
+  const gone = el => !el.isConnected || getComputedStyle(el).display === 'none';
+  const check = () => mvBackStack.filter(x => x.el && gone(x.el)).forEach(x => mvBackDone(x.id));
+  new MutationObserver(muts => {
+    const own = mvBackOpens !== seen; seen = mvBackOpens;
+    muts.forEach(m => m.addedNodes.forEach(el => { if(!big(el)) return; el.dataset.mvb = '1'; if(own) return;
+      const id = 'auto' + (++n); mvBackOpen(id, () => shut(el)); const it = mvBackStack.find(x => x.id === id); if(it) it.el = el; }));
+    check();
+  }).observe(document.body || document.documentElement, { childList:true });
+  setInterval(() => { if(mvBackStack.some(x => x.el)) check(); }, 400);   // pop-ups that hide instead of leaving the page
+})();
 window.addEventListener('popstate', function(e){
   if(mvBackSkip){ mvBackSkip--; return; }
   const top = mvBackStack[mvBackStack.length - 1];
@@ -7921,6 +7942,7 @@ function mvCard(html){
   let o = document.getElementById('mv-soon-ov');
   if(!o){ o = document.createElement('div'); o.id = 'mv-soon-ov'; o.addEventListener('click', e => { if(e.target === o) o.style.display = 'none'; }); document.body.appendChild(o); }
   o.innerHTML = '<div class="mv-soon-card">' + html + '</div>'; o.style.display = 'flex';
+  mvBackOpen('mvcard', () => { o.style.display = 'none'; }); const it = mvBackStack.find(x => x.id === 'mvcard'); if(it) it.el = o;   // Back closes it; hiding it tidies history
 }
 window.mvSoon = function(k){
   const x = MV_SOON[k]; if(!x) return;

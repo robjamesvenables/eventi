@@ -712,7 +712,7 @@ P.brunch = {
         { id: 'bce2', img: bc('daiquiri'), title: 'Christmas Day brunch', line: 'Bottomless and festive', date: y + '-12-25', time: '09:00', time2: '15:00', btn: 'wa' },
         { id: 'bce3', img: bc('brekkie'), title: "New Year's Day recovery brunch", line: 'Big brekkies, all day', date: (y + 1) + '-01-01', time: '09:00', time2: '16:00', btn: 'wa' }
       ],
-      gallery: ['banner', 'brekkie', 'lobster', 'dubai', 'waffle', 'avo', 'caramel', 'salmon', 'halloumi', 'shake', 'daiquiri', 'espresso', 'buns', 'burger', 'allday']
+      gallery: ['banner', 'fullbrekkie', 'dubai', 'croissant', 'caramel', 'club', 'porkbenny', 'bowl', 'lobster', 'waffle', 'avo', 'salmon', 'halloumi', 'shake', 'daiquiri']
         .map((n, i) => ({ id: 'bcg' + i, img: bc(n) })),
       places: {
         'brunch club berawa': { ig: 'brunch_club_bali', img: bc('dubai'), pos: 'center 56%', area: 'Berawa, Canggu', menus: BC_MENU },

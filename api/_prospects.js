@@ -704,16 +704,20 @@ P.brunch = {
       deals: [
         { id: 'bcd1', img: bc('daiquiri'), title: 'Bottomless brunch · free-flow drinks', when: 'Sat–Sun · 10am–2pm', venue: 'Brunch Club Berawa', btn: 'wa' },
         { id: 'bcd2', img: bc('shake'), title: 'Members: a free shake with any porncakes', when: 'Weekdays', btn: 'wa' },
-        { id: 'bcd3', img: bc('espresso'), title: 'Espresso martini 2 for 1', when: 'Daily · 2–4pm' }
+        { id: 'bcd3', img: bc('espresso'), title: 'Espresso martini 2 for 1', when: 'Daily · 2–4pm' },
+        { id: 'bcd4', img: '/demo-guest/p-lemongrass-mango.jpg', title: 'Members: a free dessert with any main', when: 'Daily · at Lemongrass', venue: 'Lemongrass', btn: 'wa' }
       ],
       events: [
         { id: 'bce1', img: bc('caramel'), title: 'New menu tasting', line: 'Try the new dishes first', date: nextDow(today, 6), time: '10:00', time2: '13:00', venue: 'Brunch Club Berawa', btn: 'wa', hl: true,
           details: 'Members get first taste of the new menu, with a free coffee.', notes: 'Members only.' },
         { id: 'bce2', img: bc('daiquiri'), title: 'Christmas Day brunch', line: 'Bottomless and festive', date: y + '-12-25', time: '09:00', time2: '15:00', btn: 'wa' },
-        { id: 'bce3', img: bc('brekkie'), title: "New Year's Day recovery brunch", line: 'Big brekkies, all day', date: (y + 1) + '-01-01', time: '09:00', time2: '16:00', btn: 'wa' }
+        { id: 'bce3', img: bc('brekkie'), title: "New Year's Day recovery brunch", line: 'Big brekkies, all day', date: (y + 1) + '-01-01', time: '09:00', time2: '16:00', btn: 'wa' },
+        { id: 'bce4', img: '/demo-guest/p-lemongrass-ribs-lobster.jpg', title: 'Thai feast night', line: 'Sharing plates for the table', date: nextDow(today, 5), time: '18:00', time2: '22:00', venue: 'Lemongrass', btn: 'wa',
+          details: 'A set Thai feast to share: starters, curries and dessert.', notes: 'Book ahead on WhatsApp.' }
       ],
       gallery: ['banner', 'fullbrekkie', 'dubai', 'croissant', 'caramel', 'club', 'porkbenny', 'bowl', 'lobster', 'waffle', 'avo', 'salmon', 'halloumi', 'shake', 'daiquiri']
-        .map((n, i) => ({ id: 'bcg' + i, img: bc(n) })),
+        .map((n, i) => ({ id: 'bcg' + i, img: bc(n) }))
+        .concat(['prawns', 'ribs-lobster', 'front', 'mango', 'burgers', 'ribs'].map((n, i) => ({ id: 'bclg' + i, img: '/demo-guest/p-lemongrass-' + n + '.jpg', venue: 'Lemongrass' }))),   // Lemongrass's own photos (Rp 2.5m other venue: own deals, events, photos)
       places: {
         'brunch club berawa': { ig: 'brunch_club_bali', img: bc('dubai'), pos: 'center 56%', area: 'Berawa, Canggu', menus: BC_MENU },
         'brunch club pererenan': { addr: true, ig: 'brunch_club_bali', img: bc('frenchtoast'), pos: 'center 57%', area: 'Pererenan', menus: BC_MENU },

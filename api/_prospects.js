@@ -685,7 +685,9 @@ P.brunch = {
   ],
   contact: { wa: BC_WA, phone: '+62 811 3831 2910' },
   acts: [
-    { title: 'Bottomless brunch', line: 'Free-flow drinks with any brunch', every: [0, 6], start: '10:00', end: '14:00', venue: 'Brunch Club Berawa', ic: 'cocktail' }
+    { title: 'Bottomless brunch', line: 'Free-flow drinks with any brunch', every: [0, 6], start: '10:00', end: '14:00', venue: 'Brunch Club Berawa', ic: 'cocktail' },
+    { title: 'Happy hour', line: 'Thai cocktails and cold beers', every: [0, 1, 2, 3, 4, 5, 6], start: '16:00', end: '18:00', venue: 'Lemongrass', ic: 'drinks' },
+    { title: 'Curry night', line: 'Green, red and massaman curries', every: [3], start: '18:00', end: '22:00', venue: 'Lemongrass', ic: 'food' }
   ],
   content: today => {
     const y = year(today);
@@ -699,7 +701,10 @@ P.brunch = {
         { id: 'bc4', img: bc('dubai'), title: 'Dubai chocolate French toast', line: 'Pistachio, caramel, crunch', btn: 'wa' },
         { id: 'bc5', img: bc('espresso'), title: 'Brunch cocktails', line: 'Espresso martinis from 10am', btn: 'wa' },
         { id: 'bc6', img: '/demo-guest/p-lemongrass-prawns.jpg', title: 'Lemongrass · Thai since 2002', line: 'Our Thai kitchen on Jalan Melasti', venue: 'Lemongrass', btn: 'wa' },
-        { id: 'bc7', img: '/demo-guest/p-lemongrass-ribs.jpg', title: 'Sticky ribs at Lemongrass', line: 'Open until 11pm', venue: 'Lemongrass', btn: 'wa' }
+        { id: 'bc7', img: '/demo-guest/p-lemongrass-ribs.jpg', title: 'Sticky ribs at Lemongrass', line: 'Open until 11pm', venue: 'Lemongrass', btn: 'wa' },
+        { id: 'bc8', img: '/demo-guest/p-lemongrass-padthai-table.jpg', title: 'Pad Thai, always a favourite', line: 'Simple, full of flavour', venue: 'Lemongrass', btn: 'wa' },
+        { id: 'bc9', img: '/demo-guest/p-lemongrass-tomyum.jpg', title: 'Tom yum and Thai classics', line: 'Cooked the Thai way since 2002', venue: 'Lemongrass', btn: 'wa' },
+        { id: 'bc10', img: '/demo-guest/p-lemongrass-stickyrice.jpg', title: 'Mango sticky rice', line: 'Save room for dessert', venue: 'Lemongrass', btn: 'wa' }
       ],
       deals: [
         { id: 'bcd1', img: bc('daiquiri'), title: 'Bottomless brunch · free-flow drinks', when: 'Sat–Sun · 10am–2pm', venue: 'Brunch Club Berawa', btn: 'wa' },

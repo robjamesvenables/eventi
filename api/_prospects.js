@@ -430,7 +430,7 @@ P.sundari = {
 const li = n => '/demo-guest/p-lil-' + n + '.jpg';
 const LIL_WA = '6281398868966';
 P.lilates = {
-  brand: 'Lilates', logo: '/demo-guest/p-lil-logo.png', icon: '/demo-guest/p-lil-icon', first: 'Sarah', tier: 'member', visits: 6, since: 2025, favourite: 'Lilates Kerobokan',
+  brand: 'Lilates', logo: '/demo-guest/p-lil-logo.png', icon: '/demo-guest/p-lil-icon', first: 'Lila', tier: 'member', visits: 6, since: 2025, favourite: 'Lilates Kerobokan',
   perks: ['10% off class packs', '15% off your first private session', 'Refer a friend: you both get a free group class', 'Book 48 hours before everyone else', 'Use your pack at any Lilates studio', 'Free grip socks with your first pack'],
   perkIcons: ['pct', 'star', 'who', 'cal', 'pin', 'gift'],
   reward: { target: 10, text: 'A free group class' },

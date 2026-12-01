@@ -227,8 +227,7 @@ P.transsby = {
         ...[['pool-cabanas', '28th Sky Beach Club'], ['lounge', 'The Lounge'], ['lounge-stair', 'The Lounge'], ['lounge-bar', 'The Lounge'], ['grand-chandelier', 'Grand Restaurant'],
           ['spa', 'The Spa'], ['wet', 'Wet Relaxation Areas'], ['gym', 'Fitness & Movement Zone'], ['salon', 'Beauty Salon'], ['kids', 'Kids Club'],
           ['room-king', ''], ['room-view2', ''], ['suite-living', ''], ['suite-view', ''], ['suite-dining', ''], ['bath-marble', ''],
-          ['ballroom-wedding', ''], ['iconic-ballroom', ''], ['boardroom', '']].map(([n, v]) => ({ img: sb4(n), venue: v })),
-        { img: sb2('skylounge'), venue: 'The 27th Sky Lounge & Bistro' }
+          ['ballroom-wedding', ''], ['iconic-ballroom', '']].map(([n, v]) => ({ img: sb4(n), venue: v }))
       ].map((g, i) => ({ id: 'sg' + i, ...g })),
       places: {
         'the trans resort bali': { img: tr('pool'), area: 'The 18th Rooftop · Pool villas', other: true, badge: 'Bali', app: 'T7RNSB' },

@@ -4789,6 +4789,7 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
 .chat-voice-note audio{width:220px;height:34px}
 #chat-recording-bar{display:none;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid #FECACA;background:#FEF2F2;color:#DC2626;font-size:12px;font-weight:700}
 
+.fd-howto{display:block;margin:14px auto 0;background:none;border:0;color:#64748B;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <script>
@@ -5090,6 +5091,10 @@ html:has(#menuDetailOverlay[style*="flex"]),html:has(#menuDetailOverlay[style*="
     <button class="sb-link mv-mem-only" id="mvm-guest" onclick="toggleSidebar(false); nav('membership'); setTimeout(gpOpen, 120)">
       <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8 9.2 12z"/><path d="M9.2 12C6.7 12 5 13.8 5 16c0 1.5-1 2.6-2.5 3 1.2 1.3 2.9 2 4.9 2 3 0 5.4-2.3 5.4-5.2"/></svg>
       Design your page
+    </button>
+    <button class="sb-link mv-mem-only" id="mvm-training" onclick="toggleSidebar(false); mvTraining()">
+      <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg>
+      Training
     </button>
     <button class="sb-link mv-mem-only mv-noedit" hidden id="mvm-email" onclick="toggleSidebar(false); nav('membership'); setTimeout(msExportOpen, 400)">
       <svg class="sb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
@@ -8226,6 +8231,11 @@ function setCurrentUserFromEmail(email){
 let appPlan = 'full';
 const MEM_PAGES = ['membership', 'frontdesk', 'admin', 'account', 'profile'];
 // Front Desk role: only ever the Front desk scan screen (owners keep everything)
+// Training (Robbie 1 Dec): the setup guide inside the app. Front desk staff get the front desk part only; everyone else the whole guide.
+function mvTraining(){
+  const url = 'https://getmavis.vercel.app/guide/' + (fdOnly() ? '?only=fd' : '');
+  window.open(url, '_blank', 'noopener');
+}
 function fdOnly(){ return !!(myProfile && myProfile.role === 'frontdesk' && !myProfile.is_owner); }
 async function appLoadPlan(){
   appPlan = 'full';
@@ -24079,7 +24089,7 @@ function fdRender(){
         <button class="fd-s n" type="button" onclick="msSetMode(null);mcNew()">${ic('badge', '#fff', 30)}<b>New member</b></button>
         <button class="fd-s s" type="button" onclick="fdSearch(true)">${ic('search', '#0F1E2E', 30)}<b>Search</b></button>
       </div>
-      <button class="fd-qr" type="button" onclick="fdShowQr()"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg><span><b>Show QR to guest</b><small>No keyring? They scan this to open their card</small></span></button></div>`;
+      <button class="fd-qr" type="button" onclick="fdShowQr()"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h7v-4"/></svg><span><b>Show QR to guest</b><small>No keyring? They scan this to open their card</small></span></button><button type="button" class="fd-howto" onclick="mvTraining()">How to use this screen</button></div>`;
   }
   const i = document.getElementById('fd-q');
   if(i){ i.oninput = () => { FD.q = i.value; fdResults(); }; i.onkeydown = ev => { if(ev.key === 'Enter'){ ev.preventDefault(); i.blur(); } };   /* Go on the keyboard: close it so every match shows */ if(FD.view === 'search' && !FD.q) setTimeout(() => i.focus(), 60); }

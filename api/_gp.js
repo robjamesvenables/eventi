@@ -158,7 +158,7 @@ function build(c, ctx){
       if (!pages.length && m.type !== 'pdf' && (m.path || /\.(jpe?g|png|webp)$/i.test(m.img || ''))) { const one = img(m); if (one) pages.push(one); }
       const url = pages.length ? '' : m.path ? img(m) : httpsOk(m.url) ? String(m.url).trim() : (/^\/demo-guest\/[a-z0-9._-]+$/i.test(m.img || '') ? m.img : '');
       return { name: str(m.name, 30) || 'Menu', pages, url }; }).filter(m => m.pages.length || m.url);
-    return { name: v.name, area: str(p.area || v.area || '', 30), img: img(p), ig: igName(p.ig), menus, about: str(p.about, 200).trim(), tags: (Array.isArray(p.tags) ? p.tags : []).map(t => str(t, 20).trim()).filter(Boolean).slice(0, 4), aboutBtn: str(p.aboutBtn, 24).trim(), aboutUrl: httpsOk(p.aboutUrl) ? String(p.aboutUrl).trim() : '', soon: p.soon === true, other: p.other === true, badge: p.other === true ? str(p.badge, 12).trim() : '', app: p.other === true && /^[A-Z0-9]{6}$/.test(String(p.app || '')) ? String(p.app) : '', acc: /^#[0-9a-f]{6}$/i.test(p.acc || '') ? p.acc : '', logo: img({ path: p.logoPath, img: p.logo }), ...crop(p.crop) }; });   // acc: an other venue's own brand colour on its page (buttons etc.)   // other: shown under Our other venues (a full place, a different brand)
+    return { name: v.name, area: str(p.area || v.area || '', 30), img: img(p), ig: igName(p.ig), menus, about: str(p.about, 200).trim(), tags: (Array.isArray(p.tags) ? p.tags : []).map(t => str(t, 20).trim()).filter(Boolean).slice(0, 4), aboutBtn: str(p.aboutBtn, 24).trim(), aboutUrl: httpsOk(p.aboutUrl) ? String(p.aboutUrl).trim() : '', soon: p.soon === true, other: p.other === true, addr: p.other !== true && p.addr === true, badge: p.other === true ? str(p.badge, 12).trim() : '', app: p.other === true && /^[A-Z0-9]{6}$/.test(String(p.app || '')) ? String(p.app) : '', acc: /^#[0-9a-f]{6}$/i.test(p.acc || '') ? p.acc : '', logo: img({ path: p.logoPath, img: p.logo }), ...crop(p.crop) }; });   // acc: an other venue's own brand colour on its page (buttons etc.)   // other: shown under Our other venues (a full place, a different brand)
   // Colours (Guest page > Colours)
   const hex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '';
   const th = c.theme || {}, theme = { top: hex(th.top), acc: hex(th.acc), pg: hex(th.pg), dark: th.dark === true, dkbg: th.dark === true ? hex(th.dkbg) : '' };   // dkbg: dark mode in the brand's own dark (navy...) instead of black
@@ -196,9 +196,11 @@ function build(c, ctx){
         festive: o.festive && httpsOk(String(o.festive.url || '').trim()) ? { label: str(o.festive.label, 30).trim(), title: str(o.festive.title, 60).trim(), line: str(o.festive.line, 90).trim(), img: img(o.festive), url: String(o.festive.url).trim(), cta: str(o.festive.cta, 40).trim() } : null }; }).filter(o => o.name);
     if (list.length) others = { bold: ov.bold === true, title: str(ov.title, 40).trim(), list };
   }
-  const placesTitle = str(c.placesTitle, 26).trim();   // 'Explore ' + up to 18 letters
+  const placesTitle = str(c.placesTitle, 26).trim();
+  const insideOn = c.insideOn === false ? false : c.insideOn === true ? true : null;   // Inside row switched off in the back office (null = not chosen yet)
+  const pickTitle = str(c.pickTitle, 26).trim();   // 'Explore ' + up to 18 letters
   const oh = c.others && typeof c.others === 'object' ? c.others : {}, othersTitle = str(oh.title, 40).trim(), othersBold = oh.bold === true;   // heading and stand-out box for Our other venues   // their own heading over Our places (empty = standard)
-  return { order, slides, deals, events, gallery, places, placesTitle, othersTitle, othersBold, theme, gift, others, motion: true,   // highlights always show on the main page now - each one also on the places it's ticked for (Robbie 25 Nov)
+  return { order, slides, deals, events, gallery, places, placesTitle, insideOn, pickTitle, othersTitle, othersBold, theme, gift, others, motion: true,   // highlights always show on the main page now - each one also on the places it's ticked for (Robbie 25 Nov)
     oneHome: c.oneHome !== false, film, filmStart, filmTall: !!film && filmTall && !(tp.kind === 'yt'), video, videoPoster, videoTall };
 }
 

@@ -2464,6 +2464,9 @@ body:not(.mv-demo) #ms-demoqr-btn{display:none!important}
 .gp-tadd{border:2px dashed;border-radius:14px;padding:9px 14px;font:800 14px Inter,sans-serif;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left}.gp-tadd small{font-size:11.5px;font-weight:600;margin-top:1px}
 .gp-tadd.ve.full{cursor:default;border-style:solid;border-color:#E2E8F0;color:#64748B;background:#F8FAFC}.gp-tadd.one{border-color:#94A3B8;color:#334155}.gp-tadd.ex{border-color:#F59E0B;color:#B45309}.gp-tadd.ve{border-color:#6366F1;color:#4338CA}
 .gp-tnew{display:flex;gap:8px;align-items:center;border:2px solid;border-radius:14px;padding:6px;background:#fff}.gp-tnew.ex{border-color:#F59E0B}.gp-tnew.ve{border-color:#6366F1}
+.gp-tab.pk{border-color:#5EEAD4;background:#F0FDFA}.gp-tab.pk small{color:#0F766E}.gp-tab.on.pk{background:#0D9488;border-color:#0D9488}.gp-tadd.pk{border-color:#14B8A6;color:#0F766E}.gp-tnew.pk{border-color:#14B8A6}
+.gp-tl .gp-insw{display:inline-block;vertical-align:middle;margin-left:8px;width:36px;height:20px;border-radius:99px;border:0;background:#CBD5E1;position:relative;cursor:pointer;padding:0}.gp-tl .gp-insw:after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}.gp-tl .gp-insw.on{background:#0D9488}.gp-tl .gp-insw.on:after{left:19px}
+.gp-toff{font-size:13px;color:#94A3B8;font-style:italic}
 .gp-tnew input{font:600 15px Inter,sans-serif;padding:9px 10px;border:1.5px solid #CBD5E1;border-radius:10px;width:190px}.gp-tnew button{border:0;border-radius:10px;padding:10px 14px;font:800 13.5px Inter,sans-serif;cursor:pointer}.gp-tnew .no{background:#F1F5F9;color:#334155}.gp-tnew .go{background:#0F1E2E;color:#fff}
 .gp-vs.k-explore{border-color:#FCD34D}.gp-vs.k-venue{border-color:#C7D2FE}.gp-shared{font-weight:800;color:#64748B;font-size:13.5px}
 .gp-livebig{padding:12px 22px!important;font-size:16px!important;font-weight:900!important;letter-spacing:.3px;box-shadow:0 0 0 4px rgba(20,184,166,.28)}
@@ -25852,7 +25855,7 @@ function gpPlacesHtml(){
       return `<div class="gp-it${GPE.vjust === v.name ? ' gp-vjust' : ''}">${src ? `<img class="th" src="${gpEsc(src)}" alt="">` : '<div class="th" style="display:flex;align-items:center;justify-content:center;color:#94A3B8">' + gpIc(GPI.cam, 20) + '</div>'}
         <div class="x"><b>${gpEsc(v.name)}</b><small>${n < gpVKeys().length ? `<span class="gp-vleft">${n} of ${gpVKeys().length} done</span>` + (area ? ' · ' + gpEsc(area) : '') : gpEsc(area || 'Ready')}${isOth(v) ? ' · <span class="gp-voth">Our other venues</span>' : ''}</small></div>
         <button class="gp-ib" title="Change" aria-label="Change ${gpEsc(v.name)}" onclick="gpVenueOpen('${gpEsc(v.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'"))}')">${gpIc(GPI.edit)}</button></div>`; }).join('')}
-    ${one ? '' : gpSecTitleRow('places')}${oth ? gpSecTitleRow('others') : ''}</div></div>`;
+    ${one || !gpInsideOn() || !gpPlaceLists().explore.length ? '' : gpSecTitleRow('places')}${gpPlaceLists().pick.length ? gpSecTitleRow('pick') : ''}${oth ? gpSecTitleRow('others') : ''}</div></div>`;
 }
 // How much of a venue is filled in: photo, area + hours, how guests book, menus
 function gpNewIsOther(){ const pl = GPE.c.places || {}, all = (msPage().venues || []).filter(v => v && v.name), o = all.filter(v => (pl[v.name.toLowerCase()] || {}).other).length; return all.length - o === 1 && o > 0; }
@@ -25888,7 +25891,7 @@ function gpVenueSetupHtml(name){
   const esc1 = gpEsc(name.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
   const kind = GPE.tab === name ? gpTabKind(name) : '';
   return `<div class="gp-sec gp-vs${kind ? ' k-' + kind : ''}"><div class="gp-vhd">${kind ? '' : `<button type="button" class="gp-vback" onclick="gpVenueBack()">${gpIc(GPI.back, 15)}Back</button>`}
-      <b>${gpEsc(name)}</b><small>${kind === 'venue' ? 'Other venue · one full page · ' : kind === 'explore' ? gpInWord() + ' ' + gpEsc((gpPlaceLists().main || {}).name || 'your venue') + ' · ' : ''}${n} of ${tot} done · guests see it as you go</small><div class="gp-vbar"><i style="width:${Math.round(n / tot * 100)}%"></i></div></div>
+      <b>${gpEsc(name)}</b><small>${kind === 'venue' ? 'Other venue · one full page · ' : kind === 'explore' ? (gpIsAddr(name) ? 'Pick your ' : 'Inside ') + gpEsc(gpBrandName(gpPlaceLists())) + ' · ' : ''}${n} of ${tot} done · guests see it as you go</small><div class="gp-vbar"><i style="width:${Math.round(n / tot * 100)}%"></i></div></div>
     <div class="gp-body">${GP_VSTEPS.filter(x => gpVKeys().includes(x[0])).map(row).join('')}
       ${n === tot ? `<div class="gp-vready">${gpEsc(name)} is ready ${ck}</div>` : ''}
       <input type="file" id="gp-vs-file" accept="image/*" hidden onchange="gpVenuePhoto(this)">
@@ -25904,23 +25907,25 @@ function gpPlaceLists(){
   const hid = (Array.isArray(msPage().hidden) ? msPage().hidden : []).map(x => String(x).toLowerCase());   // switched off by Mavis in My clients: kept, not shown (Robbie 26 Nov)
   const pl = GPE.c.places || {}, all = (msPage().venues || []).filter(v => v && v.name && !hid.includes(v.name.toLowerCase())), oth = v => !!(pl[v.name.toLowerCase()] || {}).other;
   const own = all.filter(v => !oth(v));
-  return { main: own[0] || null, explore: own.slice(1), venues: all.filter(oth) };
+  const adr = v => !!(pl[v.name.toLowerCase()] || {}).addr;
+  return { main: own[0] || null, explore: own.slice(1).filter(v => !adr(v)), pick: own.slice(1).filter(adr), venues: all.filter(oth) };
 }
-function gpTabKind(name){ const L = gpPlaceLists(); if(!name) return 'main'; if(L.venues.some(v => v.name === name)) return 'venue'; if(L.explore.some(v => v.name === name)) return 'explore'; return 'main'; }
+function gpTabKind(name){ const L = gpPlaceLists(); if(!name) return 'main'; if(L.venues.some(v => v.name === name)) return 'venue'; if(L.explore.some(v => v.name === name) || L.pick.some(v => v.name === name)) return 'explore'; return 'main'; }   // an address is edited just like an inside place
 function gpTabVenue(){ return GPE.tab && gpTabKind(GPE.tab) !== 'main' ? GPE.tab : ''; }   // on an Explore or Venue tab, new things belong to that place
 function gpTabsHtml(){
   const L = gpPlaceLists(), cur = GPE.tab || '', mgr = msIsSetup();
   const q = n => gpEsc(String(n).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
   const tab = (name, label, cls, small) => `<button type="button" class="gp-tab ${cls}${cur === name ? ' on' : ''}" onclick="gpTab('${q(name)}')"><b>${gpEsc(label)}</b><small>${small}</small></button>`;
-  const addBox = k => GPE.tadd === k ? `<div class="gp-tnew ${k === 'venue' ? 've' : 'ex'}"><input id="gp-tnn" maxlength="30" placeholder="${k === 'venue' ? 'Other venue, e.g. Billy Ho' : 'e.g. The Lounge'}" autocomplete="off" oninput="gpVenueTyping(this.value)" onkeydown="if(event.key==='Enter')gpTabAdd();if(event.key==='Escape')gpTabAddCancel()"><button type="button" class="no" onclick="gpTabAddCancel()">Cancel</button><button type="button" class="go" onclick="gpTabAdd()">Add</button></div>`
+  const addBox = k => GPE.tadd === k ? `<div class="gp-tnew ${k === 'venue' ? 've' : k === 'pick' ? 'pk' : 'ex'}"><input id="gp-tnn" maxlength="30" placeholder="${k === 'venue' ? 'Other venue, e.g. Billy Ho' : k === 'pick' ? 'e.g. ' + gpEsc(L.main ? L.main.name : 'Brunch Club') + ' Uluwatu' : 'e.g. The Lounge'}" autocomplete="off" oninput="gpVenueTyping(this.value)" onkeydown="if(event.key==='Enter')gpTabAdd();if(event.key==='Escape')gpTabAddCancel()"><button type="button" class="no" onclick="gpTabAddCancel()">Cancel</button><button type="button" class="go" onclick="gpTabAdd()">Add</button></div>`
     : mgr && k === 'venue' && GPE.paid && L.venues.length >= GPE.paid - 1 ? `<div class="gp-tadd ve full">Want another venue?<small>Message us - we'll set it up</small></div>`   // paid for N venues = main + N-1 others (Robbie 25 Nov)
-    : mgr ? `<button type="button" class="gp-tadd ${k === 'venue' ? 've' : 'ex'}" onclick="gpTabAddOpen('${k}')">${k === 'venue' ? '+ Other venue<small>One full page</small>' : (gpInWord() === 'Pick your' ? '+ Add a place<small>Another ' + gpEsc(L.main ? L.main.name : 'of yours') + ' - included</small>' : '+ Add inside<small>A part of ' + gpEsc(L.main ? L.main.name : 'your venue') + ' - included</small>')}</button>` : '';
+    : mgr ? `<button type="button" class="gp-tadd ${k === 'venue' ? 've' : k === 'pick' ? 'pk' : 'ex'}" onclick="gpTabAddOpen('${k}')">${k === 'venue' ? '+ Other venue<small>One full page</small>' : (k === 'pick' ? '+ Add an address<small>Same name, another address - included</small>' : '+ Add inside<small>A part of ' + gpEsc(gpBrandName(L)) + ' - included</small>')}</button>` : '';
   if(!L.main) return mgr ? `<div class="gp-tabs"><div class="gp-trow"><span class="gp-tl">MAIN</span>${GPE.tadd ? addBox('explore') : (appPlan === 'membership' && myCompany && myCompany.name ? `<button type="button" class="gp-tadd one" onclick="gpMainAdd()">+ Start ${gpEsc(myCompany.name)}<small>Your main venue - set by Mavis</small></button>` : `<button type="button" class="gp-tadd one" onclick="gpTabAddOpen('explore')">+ Add your venue<small>Its name, e.g. Mama San</small></button>`)}</div></div>` : '';
   if(!L.explore.length && !L.venues.length && !GPE.tshow && !GPE.tadd)   // one venue: keep it quiet until they want more (Robbie 25 Nov)
     return `<div class="gp-tabs"><div class="gp-trow"><span class="gp-tl">MAIN</span>${tab('', L.main.name, 'main', 'Main view')}${mgr ? `<button type="button" class="gp-tadd one" onclick="GPE.tshow=true;gpRender()">+ Add a place<small>Another area or venue</small></button>` : ''}</div></div>`;
   return `<div class="gp-tabs">
     <div class="gp-trow"><span class="gp-tl">MAIN</span>${tab('', L.main ? L.main.name : 'Main', 'main', 'Main view')}</div>
-    ${L.main ? `<div class="gp-trow"><span class="gp-tl">${gpInWord().toUpperCase()} ${gpEsc(L.main.name.toUpperCase())}</span>${L.explore.map(v => tab(v.name, v.name, 'ex', gpInWord() + ' ' + gpEsc(L.main.name))).join('')}${addBox('explore')}</div>
+    ${L.main ? `<div class="gp-trow"><span class="gp-tl">INSIDE ${gpEsc(gpBrandName(L).toUpperCase())}${mgr ? `<button type="button" class="gp-insw${gpInsideOn() ? ' on' : ''}" role="switch" aria-checked="${gpInsideOn()}" aria-label="Show Inside to guests" onclick="gpInsideToggle()"></button>` : ''}</span>${gpInsideOn() ? L.explore.map(v => tab(v.name, v.name, 'ex', 'Inside ' + gpEsc(gpBrandName(L)))).join('') + addBox('explore') : `<span class="gp-toff">Off · switch on for areas inside, like a restaurant, spa or kids club${L.explore.length ? ' (' + L.explore.length + ' kept, hidden from guests)' : ''}</span>`}</div>
+    <div class="gp-trow"><span class="gp-tl">PICK YOUR ${gpEsc(gpBrandName(L).toUpperCase())}</span>${L.pick.map(v => tab(v.name, v.name, 'pk', 'Same name, other address')).join('')}${addBox('pick')}</div>
     <div class="gp-trow"><span class="gp-tl">OTHER VENUES</span>${L.venues.map(v => tab(v.name, v.name, 've', 'Other venue')).join('')}${addBox('venue')}</div>` : ''}</div>`;
 }
 window.gpTab = function(name){
@@ -25952,7 +25957,7 @@ window.gpTabAdd = async function(){
   if(!(await gpVenuesSave(list))){ if(go){ go.disabled = false; go.textContent = 'Add'; } return; }
   GPE.c.places = GPE.c.places || {};
   const key = nm.toLowerCase(), it = Object.assign({}, GPE.c.places[key] || {});
-  if(k === 'venue') it.other = true; else delete it.other;
+  if(k === 'venue'){ it.other = true; delete it.addr; } else { delete it.other; if(k === 'pick') it.addr = true; else delete it.addr; }
   GPE.c.places[key] = it; await gpSave(false);
   GPE.tadd = ''; toast(nm + ' added - now build its page');
   gpTab(gpTabKind(nm) === 'main' ? '' : nm); gpPreviewReload();
@@ -26090,34 +26095,29 @@ const GP_PLACES_MAX = 16;   // the name after Inside: 'Inside ' + 16 = 23, one l
 const gpExploreDefault = () => { const n = String((typeof myCompany !== 'undefined' && myCompany && myCompany.name) || '').trim(); return n && n.length <= GP_PLACES_MAX ? 'Inside ' + n : 'Inside'; };
 const GP_SECT = { get places(){ return [gpExploreDefault(), 'e.g. Masonry']; }, others: ['Our other venues', 'e.g. Also by us, Our sister bars'] };
 function gpSecTitleRow(k){
-  const cur = k === 'places' ? (GPE.c.placesTitle || '') : ((GPE.c.others || {}).title || '');
-  return `<div class="gp-it"><div class="x"><b>${k === 'places' ? 'Heading over your places' : 'Heading over your other venues'}</b><small>Guests see: ${cur ? gpEsc(cur) : GP_SECT[k][0]}</small></div>
+  const cur = k === 'places' ? (GPE.c.placesTitle || '') : k === 'pick' ? (GPE.c.pickTitle || gpPickDefault()) : ((GPE.c.others || {}).title || '');
+  return `<div class="gp-it"><div class="x"><b>${k === 'places' ? 'Heading over the places inside' : k === 'pick' ? 'Heading over your other addresses' : 'Heading over your other venues'}</b><small>Guests see: ${cur ? gpEsc(cur) : GP_SECT[k][0]}</small></div>
     <button class="gp-ib" title="Change" aria-label="Change the heading" onclick="gpSecTitle('${k}')">${gpIc(GPI.edit)}</button></div>`;
 }
-// Which word the places use: "Inside" (areas in one place) or "Pick your" (same name, different addresses)
-const gpInWord = () => /^pick your/i.test((typeof GPE !== 'undefined' && GPE.c && GPE.c.placesTitle) || '') ? 'Pick your' : 'Inside';
+// Pick your <name> (Robbie 1 Dec): same name, another address. Inside <name>: areas in one place, switched off until they need it.
+const gpPickDefault = () => { const n = String((typeof myCompany !== 'undefined' && myCompany && myCompany.name) || '').trim(); return n && n.length <= 13 ? 'Pick your ' + n : 'Pick your spot'; };
+const gpBrandName = L => String((typeof myCompany !== 'undefined' && myCompany && myCompany.name) || (L && L.main && L.main.name) || 'your venue');   // row titles use the company's name, not the first place's
+const gpIsAddr = name => !!((GPE.c.places || {})[String(name || '').toLowerCase()] || {}).addr;
+const gpInsideOn = () => GPE.c.insideOn === true || (GPE.c.insideOn !== false && gpPlaceLists().explore.length > 0);
+window.gpInsideToggle = async function(){ GPE.c.insideOn = !gpInsideOn(); gpRender(); await gpSave(GPE.c.insideOn ? 'Inside switched on' : 'Inside switched off - guests no longer see it'); gpPreviewReload(); };
 window.gpSecTitle = function(k){
   const cur = k === 'places' ? (GPE.c.placesTitle || '') : ((GPE.c.others || {}).title || '');
-  if(k === 'places'){   // Two kinds (Robbie 1 Dec): "Inside <name>" = areas in one place (hotel, gym) · "Pick your <name>" = same name, different addresses
-    let mode = /^pick your/i.test(cur) ? 'pick' : 'inside';
-    const MAX = { inside: GP_PLACES_MAX, pick: 13 }, PRE = { inside: 'Inside', pick: 'Pick your' };
-    const name = String(cur || gpExploreDefault()).replace(/^(Explore|Inside|Pick your)\s*/i, '').replace(/^spot$/i, '');
-    appModalShow({ title: 'Heading guests see', sub: 'Pick the one that fits, then the name. Too long? Shorten it, or leave it empty.',
-      fields: [ { label: 'Name', prefix: PRE[mode], placeholder: GP_SECT.places[1], value: gpEsc(name.slice(0, MAX[mode])), optional: true, maxlength: MAX[mode] } ],
+  if(k === 'places' || k === 'pick'){   // Inside / Pick your are fixed; they type only the name after it (pre-filled with theirs when it fits)
+    const pick = k === 'pick', W = pick ? 'Pick your' : 'Inside', MAX = pick ? 13 : GP_PLACES_MAX;
+    const cur2 = pick ? (GPE.c.pickTitle || '') : cur;
+    const name = String(cur2 || (pick ? gpPickDefault() : gpExploreDefault())).replace(/^(Explore|Inside|Pick your)\s*/i, '').replace(/^spot$/i, '');
+    appModalShow({ title: 'Heading guests see', sub: 'Up to ' + MAX + ' letters so it fits on one line. Name too long? Shorten it, or leave it empty.',
+      fields: [ { label: 'Heading', prefix: W, placeholder: GP_SECT.places[1], value: gpEsc(name.slice(0, MAX)), optional: true, maxlength: MAX } ],
       async onOk([t]){
-        t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, MAX[mode]);
-        GPE.c.placesTitle = mode === 'pick' ? 'Pick your ' + (t || 'spot') : (t ? 'Inside ' + t : 'Inside');
+        t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, MAX);
+        if(pick) GPE.c.pickTitle = 'Pick your ' + (t || 'spot'); else GPE.c.placesTitle = t ? 'Inside ' + t : 'Inside';
         gpRender(); await gpSave('Heading saved');
       } });
-    const fc = document.getElementById('appModalFields'), inp = document.getElementById('appModalField_0'), pre = inp && inp.previousElementSibling;
-    const card = (m, t, d) => `<button type="button" data-m="${m}" class="appModalExtra gp-hk" style="display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #E2E8F0;border-radius:14px;padding:11px 13px;margin-bottom:9px;cursor:pointer;font-family:Inter,sans-serif"><i style="width:18px;height:18px;border-radius:50%;border:2px solid #CBD5E1;flex:none;margin-top:2px;box-sizing:border-box"></i><span><b style="display:block;font-size:14.5px;color:#0F1E2E">${t}</b><small style="color:#64748B;font-size:12.5px">${d}</small></span></button>`;
-    const box = document.createElement('div'); box.className = 'appModalExtra'; box.style.marginBottom = '6px';
-    box.innerHTML = card('inside', 'Inside…', 'Areas in one place · restaurants, gym, spa, kids club') + card('pick', 'Pick your…', 'Same name, different addresses · e.g. 3 cafes');
-    fc.insertBefore(box, fc.firstChild);
-    const paint = () => { box.querySelectorAll('.gp-hk').forEach(b => { const on = b.dataset.m === mode; b.style.borderColor = on ? '#0D9488' : '#E2E8F0'; b.style.background = on ? '#F0FDFA' : '#fff'; b.querySelector('i').style.border = on ? '6px solid #0D9488' : '2px solid #CBD5E1'; });
-      if(pre) pre.textContent = PRE[mode]; if(inp){ inp.maxLength = MAX[mode]; if(inp.value.length > MAX[mode]) inp.value = inp.value.slice(0, MAX[mode]); } };
-    box.querySelectorAll('.gp-hk').forEach(b => b.onclick = () => { mode = b.dataset.m; paint(); });
-    paint();
     return;
   }
   appModalShow({ title: 'Heading guests see', sub: 'Leave it empty to show "' + GP_SECT[k][0] + '".',

@@ -25,7 +25,7 @@ const P = {
     ],
     content: today => {
       const y = year(today);
-      return { placesTitle: 'Pick your Shelter',
+      return { 
         theme: { top: '#141414', acc: '#4A6358', dark: true }, video: '/demo-guest/p-shelter-film-v2.mp4', videoTall: true,
         slides: [
           { id: 'ps0', img: sh('entrance'), title: 'Welcome back to Shelter', line: 'Your table under the trees', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
@@ -58,7 +58,7 @@ const P = {
         places: {
           'shelter pererenan': { img: sh('room'), area: 'Pererenan', ig: 'shelter.pererenan', menus: [
             { name: 'Lunch', pages: [{ img: '/demo-guest/p-shelter-menu-lunch-1.jpg' }, { img: '/demo-guest/p-shelter-menu-lunch-mains.jpg' }, { img: '/demo-guest/p-shelter-menu-lunch-2.jpg' }] }, { name: 'Dinner', pages: [{ img: '/demo-guest/p-shelter-menu-dinner-1.jpg' }, { img: '/demo-guest/p-shelter-menu-dinner-2.jpg' }, { img: '/demo-guest/p-shelter-menu-dinner-dessert.jpg' }] }, { name: 'Drinks', url: 'https://www.shelterbali.com/drink-menu' }] },
-          'shelter uluwatu': { img: sh('octopus'), crop: { x: 50, y: 62 }, area: 'Uluwatu', soon: true },
+          'shelter uluwatu': { addr: true, img: sh('octopus'), crop: { x: 50, y: 62 }, area: 'Uluwatu', soon: true },
           'nalu gelato': { img: '/demo-guest/p-nalu-front.jpg', area: 'Gelato · Canggu', ig: 'nalu_gelato', other: true, logo: '/demo-guest/p-nalu-logo.png', acc: '#603B20', menus: [{ name: 'Gelato & coffee', pages: [{ img: '/demo-guest/p-nalu-menu.jpg' }] }] }   // menu retyped from the board in the shop
         }
       };
@@ -447,7 +447,7 @@ P.lilates = {
   acts: [],
   content: today => {
     const y = year(today);
-    return { placesTitle: 'Pick your Lilates',
+    return { 
       theme: { top: '#F2EADD', acc: '#201F24', pg: '#FFFFFF' }, motion: true, oneHome: true, video: '/demo-guest/p-lil-film.mp4', others: { title: 'Our other studios' },
       gift: { on: true, title: 'Give the gift of movement', line: 'A class pack for someone you love. Tell us the amount and who it is for.', to: LIL_WA, amounts: [1500000, 3000000, 5000000], max: 10000000 },
       slides: [
@@ -473,8 +473,8 @@ P.lilates = {
       gallery: ['space', 'group', 'personal', 'cadillac', 'lila', 'team', 'mat', 'stretch', 'renon', 'renon2', 'renon3', 'pererenan'].map((n, i) => ({ id: 'lg' + i, img: li(n), venue: 'Lilates Kerobokan' })),
       places: {
         'lilates kerobokan': { ig: 'lilatesofficial', img: li('space'), area: 'Kerobokan, Canggu', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-kerobokan.jpg' }] }] },
-        'lilates pererenan': { ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-pererenan.jpg' }] }] },
-        'lilates renon': { ig: 'lilatesrenon', img: li('renon'), area: 'Renon, Denpasar', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-renon.jpg' }] }] },
+        'lilates pererenan': { addr: true, ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-pererenan.jpg' }] }] },
+        'lilates renon': { addr: true, ig: 'lilatesrenon', img: li('renon'), area: 'Renon, Denpasar', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-renon.jpg' }] }] },
         'lilates studio sumbing': { img: li('sumbing'), area: 'Semarang · Central Java', other: true, acc: '#6F8F86', badge: 'Semarang' },
         'lilates semarang thamrin': { img: li('renon3'), area: 'Semarang · Central Java', other: true, acc: '#8C6E5A', badge: 'Semarang' },
         'lilates semarang puri': { img: li('renon2'), area: 'Semarang · Central Java', other: true, acc: '#7A7F9A', badge: 'Semarang' },
@@ -565,7 +565,7 @@ P.masonry = {
   ],
   content: today => {
     const y = year(today);
-    return { placesTitle: 'Pick your Masonry',
+    return { 
       theme: { top: '#141414', acc: '#CDA86B', dark: true }, video: '/demo-guest/p-masonry-film-v3.mp4', videoTall: true,
       gift: { on: true, title: 'Dinner by the fire', line: 'Give someone a night at Masonry. Tell us the amount and who it is for.', to: MS_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
@@ -606,8 +606,8 @@ P.masonry = {
         .concat(['v-room', 'v-bouillabaisse', 'v-martini', 'v-grouper', 'v-croquettes', 'v-aperitivo', 'v-risotto', 'v-cigars', 'v-tartare', 'v-cognac', 'v-toast', 'v-redcocktail'].map((n, i) => ({ id: 'mvg' + i, img: ms(n), venue: 'Bar Vera' }))),
       places: {
         'masonry canggu': { img: ms('room'), area: 'Batu Bolong, Canggu', ig: 'masonry.bali', menus: [{ name: 'Lunch', pages: ['lunch', 'dessert'].map(MS_MENU) }, { name: 'Dinner', pages: ['dinner', 'dessert'].map(MS_MENU) }, { name: 'Drinks', pages: ['drinks'].map(MS_MENU) }] },
-        'masonry uluwatu': { img: ms('u-cabbage'), area: 'Uluwatu', ig: 'masonry.bali', menus: [{ name: 'Lunch', pages: ['lunch', 'dessert'].map(MS_MENU_U) }, { name: 'Dinner', pages: ['dinner', 'dessert'].map(MS_MENU_U) }, { name: 'Drinks', pages: ['drinks'].map(MS_MENU_U) }] },
-        'masonry japan': { img: ms('japan-wide'), area: 'Niseko, Japan', ig: 'masonry.japan', soon: true },
+        'masonry uluwatu': { addr: true, img: ms('u-cabbage'), area: 'Uluwatu', ig: 'masonry.bali', menus: [{ name: 'Lunch', pages: ['lunch', 'dessert'].map(MS_MENU_U) }, { name: 'Dinner', pages: ['dinner', 'dessert'].map(MS_MENU_U) }, { name: 'Drinks', pages: ['drinks'].map(MS_MENU_U) }] },
+        'masonry japan': { addr: true, img: ms('japan-wide'), area: 'Niseko, Japan', ig: 'masonry.japan', soon: true },
         'bar vera': { img: '/demo-guest/p-vera-bar.jpg', area: 'Pererenan', ig: 'bar.vera.bali', other: true, logo: '/demo-guest/p-vera-logo.png', acc: '#B5603A', menus: [{ name: 'Lunch', pages: ['lunch-1', 'lunch-2'].map(BV_MENU) }, { name: 'Dinner', pages: ['food-1'].map(BV_MENU) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2'].map(BV_MENU) }, { name: 'Brunch', pages: ['lunch-3', 'lunch-4'].map(BV_MENU) }] }   // from Bar Vera's PDFs (Robbie sent the files)
       }
     };
@@ -689,7 +689,7 @@ P.brunch = {
   ],
   content: today => {
     const y = year(today);
-    return { placesTitle: 'Pick your Brunch Club',
+    return { 
       theme: { top: '#F48AA8', acc: '#0E4D3C', pg: '#FFFFFF' }, motion: true, video: '/demo-guest/p-brunch-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'Brunch, on you', line: 'Treat someone to brunch. Tell us the amount and who it is for.', to: BC_WA, amounts: [300000, 500000, 1000000], max: 3000000 },
       slides: [
@@ -716,8 +716,8 @@ P.brunch = {
         .map((n, i) => ({ id: 'bcg' + i, img: bc(n) })),
       places: {
         'brunch club berawa': { ig: 'brunch_club_bali', img: bc('dubai'), pos: 'center 56%', area: 'Berawa, Canggu', menus: BC_MENU },
-        'brunch club pererenan': { ig: 'brunch_club_bali', img: bc('frenchtoast'), pos: 'center 57%', area: 'Pererenan', menus: BC_MENU },
-        'brunch club legian': { ig: 'brunch_club_bali', img: bc('bowl-wide'), pos: 'center 62%', area: 'Legian', menus: BC_MENU },
+        'brunch club pererenan': { addr: true, ig: 'brunch_club_bali', img: bc('frenchtoast'), pos: 'center 57%', area: 'Pererenan', menus: BC_MENU },
+        'brunch club legian': { addr: true, ig: 'brunch_club_bali', img: bc('bowl-wide'), pos: 'center 62%', area: 'Legian', menus: BC_MENU },
         'lemongrass': { img: '/demo-guest/p-lemongrass-front2.jpg', area: 'Thai · Legian', ig: 'lemongrass_bali', other: true, acc: '#C8AB81', logo: '/demo-guest/p-lemongrass-logo.png', menus: [{ name: 'Menu', url: 'https://wearelemongrass.com/starters/' }] }
       }
     };
@@ -743,7 +743,7 @@ P.lolas = {
   ],
   content: today => {
     const y = year(today);
-    return { placesTitle: 'Pick your Lola\'s',
+    return { 
       theme: { top: '#141414', acc: '#C9837C', dark: true }, video: '/demo-guest/p-lolas-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'Tacos on me', line: "A Lola's voucher for someone who loves a margarita. Tell us the amount and who it is for.", to: LO_WA, amounts: [300000, 500000, 1000000], max: 3000000 },
       slides: [
@@ -774,7 +774,7 @@ P.lolas = {
         .concat(['margarita', 'tamale', 'salsa', 'fish', 'prawns', 'skewer', 'bartender', 'foam', 'mule', 'tamarindo'].map((n, i) => ({ id: 'lt' + i, img: '/demo-guest/p-lolita-' + n + '.jpg', venue: "Lolita's Uluwatu" }))),
       places: {
         "lola's canggu": { img: lo('taco'), area: 'Jl. Subak, Canggu', ig: 'lolasbali', menus: LO_MENUS },
-        "lola's uluwatu": { img: lo('chicken'), area: 'Jl. Labuansait, Uluwatu', ig: 'lolasbali', menus: LO_MENUS },
+        "lola's uluwatu": { addr: true, img: lo('chicken'), area: 'Jl. Labuansait, Uluwatu', ig: 'lolasbali', menus: LO_MENUS },
         "lolita's uluwatu": { img: '/demo-guest/p-lolita-sunset.jpg', area: 'Above the Race Tracks wave', ig: 'lolitasbali', other: true, acc: '#AC4A31', logo: '/demo-guest/p-lolita-logo.png', menus: [{ name: 'Food', pages: ['food-1', 'food-2', 'tacos-1', 'tacos-2'].map(n => ({ img: '/demo-guest/p-lolita-menu2-' + n + '.jpg' })) }, { name: 'Drinks', pages: ['drinks-1', 'drinks-2', 'drinks2-1', 'drinks2-2'].map(n => ({ img: '/demo-guest/p-lolita-menu2-' + n + '.jpg' })) }] }
       }
     };
@@ -858,7 +858,7 @@ P.senja = {
   ],
   content: today => {
     const y = year(today);
-    return { placesTitle: 'Pick your Senja',
+    return { pickTitle: 'Pick your Senja',
       theme: { top: '#141210', acc: '#CDA86B', pg: '#F5F1EA' }, motion: true, film: 'Tk2VLUUiHsc', filmStart: 0,
       gift: { on: true, title: 'A sunset, on you', line: 'Give someone a day at Senja. Tell us the amount and who it is for.', to: SJ_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
@@ -887,7 +887,7 @@ P.senja = {
         .map(([n, v], i) => ({ id: 'sjg' + i, img: sj(n), venue: v })),
       places: {
         'senja seminyak': { img: sj('beach'), area: 'Beach club · pool', menus: SJ_FOOD },
-        'senja uluwatu': { img: sj('uluwatu'), area: 'Clifftop · sunset', menus: SJ_FOOD },
+        'senja uluwatu': { addr: true, img: sj('uluwatu'), area: 'Clifftop · sunset', menus: SJ_FOOD },
         'saffron & salt': { img: sj('lanterns'), area: 'Restaurant · Seminyak', other: true, menus: [{ name: 'Menu', pages: [{ img: '/demo-guest/p-saffron-menu.jpg' }] }] }
       }
     };

@@ -1235,14 +1235,21 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       var own = places.filter(function(p){ return !p.other; });
       if (gp.oneHome && own.length === 1 && !own[0].soon) return oneHomeHtml(own[0]);   // the venue chose: no "Our places" tile, the home page is the place
     var h = '<div class="w">' + topAndCard(gp.motion ? slidesHtml(gp.slides || [], true) : '');
-      h += '<div class="sec"><div class="lab">' + esc(gp.placesTitle || (d.brand && String(d.brand).length <= 16 ? 'Inside ' + d.brand : 'Inside')) + '</div><div class="pgrid">' + places.filter(function(p){ return !p.other; }).map(function(p){
+      // Three rows, in this order (Robbie 1 Dec): Inside <name> (areas in one place) · Pick your <name> (same name, other addresses) · Our other venues
+      var tile = function(p){
         var v = venueOf(lc(p.name)), st = v ? (v.open === true ? 'Open now' : v.open === false ? v.label : '') : '';
-        if (p.soon) return '<div class="pbig soon">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy">' : '<div class="ini">' + esc(String(p.name).charAt(0).toUpperCase()) + '</div>') +
+        if (p.soon) return '<div class="pbig soon">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy"' + (p.pos || p.zoom > 1 ? ' style="object-position:' + esc(p.pos || '50% 50%') + (p.zoom > 1 ? ';transform:scale(' + (+p.zoom) + ');transform-origin:' + esc(p.pos || '50% 50%') : '') + '"' : '') + '>' : '<div class="ini">' + esc(String(p.name).charAt(0).toUpperCase()) + '</div>') +
           '<em>Coming soon</em><span><b translate="no">' + esc(p.name) + '</b>' + (p.area ? '<small>' + esc(p.area) + '</small>' : '') + '</span></div>';   // Coming soon: shown, can't be opened yet
         var setup = mvEmb && !p.img;   // back office preview: a venue with no photo yet is shown dashed
         return '<button class="pbig' + (setup ? ' mvdash' : '') + '" data-go="' + esc(lc(p.name)) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy"' + (p.pos || p.zoom > 1 ? ' style="object-position:' + esc(p.pos || '50% 50%') + (p.zoom > 1 ? ';transform:scale(' + (+p.zoom) + ');transform-origin:' + esc(p.pos || '50% 50%') : '') + '"' : '') + '>' : '<div class="ini">' + esc(String(p.name).charAt(0).toUpperCase()) + '</div>') +
           '<span><b translate="no">' + esc(p.name) + '</b>' + (setup ? '<small>Being set up</small>' : st ? '<small>' + esc(st) + '</small>' : '') + '</span></button>';   // just the name (+ open / closed when they set hours)
-      }).join('') + '</div></div>';
+      };
+      var addrs = own.filter(function(p){ return p.addr; }), hasPick = addrs.length > 0;
+      var pickList = hasPick ? own.filter(function(p, i){ return p.addr || i === 0; }) : [];   // the main place is one of the addresses too
+      var inList = gp.insideOn === false ? [] : own.filter(function(p, i){ return !p.addr && !(hasPick && i === 0); });
+      var bn = d.brand ? String(d.brand) : '';
+      if (inList.length) h += '<div class="sec"><div class="lab">' + esc(gp.placesTitle || (bn && bn.length <= 16 ? 'Inside ' + bn : 'Inside')) + '</div><div class="pgrid">' + inList.map(tile).join('') + '</div></div>';
+      if (pickList.length) h += '<div class="sec"><div class="lab">' + esc(gp.pickTitle || (bn && bn.length <= 13 ? 'Pick your ' + bn : 'Pick your spot')) + '</div><div class="pgrid">' + pickList.map(tile).join('') + '</div></div>';
       h += roomsHtml();   // a hotel's own rooms (Alex 23 Nov): straight after Explore
       h += hotelsRow;   // Robbie 27 Nov: Our other venues straight after Inside, for every app
       h += extrasHtml();

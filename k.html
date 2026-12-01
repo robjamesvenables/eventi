@@ -1086,11 +1086,15 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     // ── One place's things (or everything, for a business with one place) ──
     // The icon the venue picked for each act (Tonight). Nothing picked = music note (ball for padel), as before.
     var ACT_IC = {music:"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>",kids:"<circle cx=\"12\" cy=\"6\" r=\"3\"/><path d=\"M12 9v6M8 21l4-6 4 6M7 12h10\"/>",market:"<path d=\"M3 11h18M5 11v9h14v-9M4 11l2-6h12l2 6\"/>",food:"<path d=\"M4 3v7a3 3 0 0 0 3 3v8M7 3v7M10 3v7M17 3c-2 2-2 6 0 9v9\"/>",drinks:"<path d=\"M5 3h14l-7 9zM12 12v9M8 21h8\"/>",sport:"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M4 9c4 2 12 2 16 0M4 15c4-2 12-2 16 0\"/>",yoga:"<circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"M12 7v6M5 10l7 3 7-3M8 21l4-8 4 8\"/>",party:"<path d=\"M4 20 9 7l8 8zM14 4l1 2M19 5l-2 1M20 10h-2\"/>",art:"<circle cx=\"13.5\" cy=\"6.5\" r=\"1.5\"/><circle cx=\"8\" cy=\"10\" r=\"1.5\"/><path d=\"M12 22a10 10 0 1 1 10-10c0 3-2 4-4 4h-2a2 2 0 0 0-1 4c0 1-1 2-3 2z\"/>",film:"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m10 9 5 3-5 3z\"/>",star:"<path d=\"m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\"/>",time:"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 6v6l4 2\"/>"};
+    // Other venues' highlights and photos stay on their own page - usually a different cuisine (Robbie 2 Dec)
+    var OTHERS = (gp.places || []).filter(function(p){ return p.other; }).map(function(p){ return lc(p.name); });
+    var notOther = function(x){ var vs = x && (x.venues && x.venues.length ? x.venues : [x.venue || '']); return !vs || !vs.every(function(v){ return v && OTHERS.indexOf(lc(v)) > -1; }); };
+    var mainSlides = function(){ return (gp.slides || []).filter(notOther); };
     var placeSections = function(key, pre){   // pre: something to show just before the gallery (the one-place home's Our other venues)
       var S = {}, f = function(list){ return (list || []).filter(function(x){ return !key || (x.venue && lc(x.venue) === key); }); };   // a place's page shows only its own deals, events and photos; hotel-wide ones live on the home page (Robbie 19 Nov: no hampers in the Kids Club)
       var tn = f(d.tonight), wk = f(d.week), dl = f(gp.deals), ev = f(gp.events),
         // Gallery: the home page shows everything; a place's page shows only its own photos (2+), so the pool page is all pool (Robbie 19 Nov)
-        gl = key ? (function(o){ return o; })((gp.gallery || []).filter(function(x){ return x.venue && lc(x.venue) === key; })) : (gp.gallery || []);
+        gl = key ? (function(o){ return o; })((gp.gallery || []).filter(function(x){ return x.venue && lc(x.venue) === key; })) : (gp.gallery || []).filter(notOther);   // home: not the other venues' photos
       // "12pm", "5:30pm", "17:00" -> hours as a number (null if we can't read it)
       var tHr = function(t){ var m = String(t || '').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i); if (!m) return null; var h = +m[1] % 24, ap = (m[3] || '').toLowerCase(); if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0; return h + (+m[2] || 0) / 60; };
       var nowHr = (function(){ var n = new Date(); return n.getHours() + n.getMinutes() / 60; })();
@@ -1236,7 +1240,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     var homeHtml = function(){
       var own = places.filter(function(p){ return !p.other; });
       if (gp.oneHome && own.length === 1 && !own[0].soon) return oneHomeHtml(own[0]);   // the venue chose: no "Our places" tile, the home page is the place
-    var h = '<div class="w">' + topAndCard(gp.motion ? slidesHtml(gp.slides || [], true) : '');
+    var h = '<div class="w">' + topAndCard(gp.motion ? slidesHtml(mainSlides(), true) : '');
       // Three rows, in this order (Robbie 1 Dec): Inside <name> (areas in one place) · Pick your <name> (same name, other addresses) · Our other venues
       var tile = function(p){
         var v = venueOf(lc(p.name)), st = v ? (v.open === true ? 'Open now' : v.open === false ? v.label : '') : '';
@@ -1255,7 +1259,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       h += roomsHtml();   // a hotel's own rooms (Alex 23 Nov): straight after Explore
       h += hotelsRow;   // Robbie 27 Nov: Our other venues straight after Inside, for every app
       h += extrasHtml();
-      if (on.gallery && (gp.gallery || []).length) h += galHtml(gp.gallery, '');
+      if (on.gallery && (gp.gallery || []).filter(notOther).length) h += galHtml((gp.gallery || []).filter(notOther), '');   // home: not the other venues' photos
       h += reviewLine(d.venues) + igHtml(homeIg()) + clubRow;
       return h + foot + '</div>';
     };
@@ -1307,7 +1311,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     // One place of their own (+ other venues): the home page is that place - its menus, sections and map - then the other venues below
     var oneHomeHtml = function(p){
       var key = lc(p.name), v = venueOf(key) || {};
-      var h = '<div class="w">' + topAndCard(gp.motion ? slidesHtml(gp.slides || [], true) : '');
+      var h = '<div class="w">' + topAndCard(gp.motion ? slidesHtml(mainSlides(), true) : '');
       if (p.menus && p.menus.length) h += '<div class="single-menu">' + menuHtml(p) + '</div>';
       h += placeSections(key, hotelsRow);   // Our other venues before the gallery, same as the normal home
       if (v.name) h += findUs([v]);
@@ -1316,7 +1320,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       return h + foot + '</div>';
     };
     var singleHtml = function(){
-      return '<div class="w">' + topAndCard(slidesHtml(gp.slides || [], false)) + (places[0] && places[0].menus && places[0].menus.length ? '<div class="single-menu">' + menuHtml(places[0]) + '</div>' : '') + placeSections('') + reviewLine((d.venues || []).slice(0, 1)) + igHtml(places.slice(0, 1)) + clubRow + foot + '</div>';
+      return '<div class="w">' + topAndCard(slidesHtml(mainSlides(), false)) + (places[0] && places[0].menus && places[0].menus.length ? '<div class="single-menu">' + menuHtml(places[0]) + '</div>' : '') + placeSections('') + reviewLine((d.venues || []).slice(0, 1)) + igHtml(places.slice(0, 1)) + clubRow + foot + '</div>';
     };
 
     // ── Rewards: dots (up to 12 visits, a bar above that). At the target: "You've reached it", a Claim button, and a pop-up

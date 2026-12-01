@@ -25,7 +25,7 @@ const P = {
     ],
     content: today => {
       const y = year(today);
-      return {
+      return { placesTitle: 'Pick your Shelter',
         theme: { top: '#141414', acc: '#CDA86B', dark: true }, video: '/demo-guest/p-shelter-film-v2.mp4', videoTall: true,
         slides: [
           { id: 'ps0', img: sh('entrance'), title: 'Welcome back to Shelter', line: 'Your table under the trees', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
@@ -447,7 +447,7 @@ P.lilates = {
   acts: [],
   content: today => {
     const y = year(today);
-    return {
+    return { placesTitle: 'Pick your Lilates',
       theme: { top: '#F2EADD', acc: '#201F24', pg: '#FFFFFF' }, motion: true, oneHome: true, video: '/demo-guest/p-lil-film.mp4', others: { title: 'Our other studios' },
       gift: { on: true, title: 'Give the gift of movement', line: 'A class pack for someone you love. Tell us the amount and who it is for.', to: LIL_WA, amounts: [1500000, 3000000, 5000000], max: 10000000 },
       slides: [
@@ -565,7 +565,7 @@ P.masonry = {
   ],
   content: today => {
     const y = year(today);
-    return {
+    return { placesTitle: 'Pick your Masonry',
       theme: { top: '#141414', acc: '#CDA86B', dark: true }, video: '/demo-guest/p-masonry-film-v3.mp4', videoTall: true,
       gift: { on: true, title: 'Dinner by the fire', line: 'Give someone a night at Masonry. Tell us the amount and who it is for.', to: MS_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
@@ -689,7 +689,7 @@ P.brunch = {
   ],
   content: today => {
     const y = year(today);
-    return {
+    return { placesTitle: 'Pick your Brunch Club',
       theme: { top: '#F48AA8', acc: '#0E4D3C', pg: '#FFFFFF' }, motion: true, video: '/demo-guest/p-brunch-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'Brunch, on you', line: 'Treat someone to brunch. Tell us the amount and who it is for.', to: BC_WA, amounts: [300000, 500000, 1000000], max: 3000000 },
       slides: [
@@ -743,7 +743,7 @@ P.lolas = {
   ],
   content: today => {
     const y = year(today);
-    return {
+    return { placesTitle: 'Pick your Lola\'s',
       theme: { top: '#141414', acc: '#C9837C', dark: true }, video: '/demo-guest/p-lolas-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'Tacos on me', line: "A Lola's voucher for someone who loves a margarita. Tell us the amount and who it is for.", to: LO_WA, amounts: [300000, 500000, 1000000], max: 3000000 },
       slides: [
@@ -858,7 +858,7 @@ P.senja = {
   ],
   content: today => {
     const y = year(today);
-    return {
+    return { placesTitle: 'Pick your Senja',
       theme: { top: '#141210', acc: '#CDA86B', pg: '#F5F1EA' }, motion: true, film: 'Tk2VLUUiHsc', filmStart: 0,
       gift: { on: true, title: 'A sunset, on you', line: 'Give someone a day at Senja. Tell us the amount and who it is for.', to: SJ_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [

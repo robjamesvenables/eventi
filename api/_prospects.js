@@ -716,7 +716,7 @@ P.brunch = {
         .map((n, i) => ({ id: 'bcg' + i, img: bc(n) })),
       places: {
         'brunch club berawa': { ig: 'brunch_club_bali', img: bc('waffle'), pos: 'center 62%', area: 'Berawa, Canggu', menus: BC_MENU },
-        'brunch club pererenan': { ig: 'brunch_club_bali', img: bc('avo'), pos: 'center 66%', area: 'Pererenan', menus: BC_MENU },
+        'brunch club pererenan': { ig: 'brunch_club_bali', img: bc('caramel'), pos: 'center 62%', area: 'Pererenan', menus: BC_MENU },
         'brunch club legian': { ig: 'brunch_club_bali', img: bc('halloumi'), area: 'Legian', menus: BC_MENU },
         'lemongrass': { img: '/demo-guest/p-lemongrass-front2.jpg', area: 'Thai · Legian', ig: 'lemongrass_bali', other: true, acc: '#C8AB81', logo: '/demo-guest/p-lemongrass-logo.png', menus: [{ name: 'Menu', url: 'https://wearelemongrass.com/starters/' }] }
       }

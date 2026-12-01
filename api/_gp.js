@@ -146,6 +146,9 @@ function build(c, ctx){
   let order = Array.isArray(c.order) ? c.order.filter(k => SECTIONS.includes(k)) : [];
   SECTIONS.forEach(k => { if (!order.includes(k)) order.push(k); });
   order = order.filter(on);
+  // Move & zoom (back office, 1 Dec): where the tile photo sits - pos 'x% y%' + zoom 1-2.5
+  const crop = c => { if (!c || typeof c !== 'object') return {}; const n = (v, lo, hi, d) => { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+    const x = Math.round(n(c.x, 0, 100, 50)), y = Math.round(n(c.y, 0, 100, 50)), z = Math.round(n(c.z, 1, 2.5, 1) * 100) / 100; return { pos: x + '% ' + y + '%', zoom: z }; };
   // Our places: a photo and area for each venue (Guest page > Our places)
   const pl = (c.places && typeof c.places === 'object') ? c.places : {};
   const places = (venues || []).map(v => { const p = pl[String(v.name).toLowerCase()] || {};
@@ -155,7 +158,7 @@ function build(c, ctx){
       if (!pages.length && m.type !== 'pdf' && (m.path || /\.(jpe?g|png|webp)$/i.test(m.img || ''))) { const one = img(m); if (one) pages.push(one); }
       const url = pages.length ? '' : m.path ? img(m) : httpsOk(m.url) ? String(m.url).trim() : (/^\/demo-guest\/[a-z0-9._-]+$/i.test(m.img || '') ? m.img : '');
       return { name: str(m.name, 30) || 'Menu', pages, url }; }).filter(m => m.pages.length || m.url);
-    return { name: v.name, area: str(p.area || v.area || '', 30), img: img(p), ig: igName(p.ig), menus, about: str(p.about, 200).trim(), tags: (Array.isArray(p.tags) ? p.tags : []).map(t => str(t, 20).trim()).filter(Boolean).slice(0, 4), aboutBtn: str(p.aboutBtn, 24).trim(), aboutUrl: httpsOk(p.aboutUrl) ? String(p.aboutUrl).trim() : '', soon: p.soon === true, other: p.other === true, badge: p.other === true ? str(p.badge, 12).trim() : '', app: p.other === true && /^[A-Z0-9]{6}$/.test(String(p.app || '')) ? String(p.app) : '', acc: /^#[0-9a-f]{6}$/i.test(p.acc || '') ? p.acc : '', logo: img({ path: p.logoPath, img: p.logo }) }; });   // acc: an other venue's own brand colour on its page (buttons etc.)   // other: shown under Our other venues (a full place, a different brand)
+    return { name: v.name, area: str(p.area || v.area || '', 30), img: img(p), ig: igName(p.ig), menus, about: str(p.about, 200).trim(), tags: (Array.isArray(p.tags) ? p.tags : []).map(t => str(t, 20).trim()).filter(Boolean).slice(0, 4), aboutBtn: str(p.aboutBtn, 24).trim(), aboutUrl: httpsOk(p.aboutUrl) ? String(p.aboutUrl).trim() : '', soon: p.soon === true, other: p.other === true, badge: p.other === true ? str(p.badge, 12).trim() : '', app: p.other === true && /^[A-Z0-9]{6}$/.test(String(p.app || '')) ? String(p.app) : '', acc: /^#[0-9a-f]{6}$/i.test(p.acc || '') ? p.acc : '', logo: img({ path: p.logoPath, img: p.logo }), ...crop(p.crop) }; });   // acc: an other venue's own brand colour on its page (buttons etc.)   // other: shown under Our other venues (a full place, a different brand)
   // Colours (Guest page > Colours)
   const hex = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v : '';
   const th = c.theme || {}, theme = { top: hex(th.top), acc: hex(th.acc), pg: hex(th.pg), dark: th.dark === true, dkbg: th.dark === true ? hex(th.dkbg) : '' };   // dkbg: dark mode in the brand's own dark (navy...) instead of black

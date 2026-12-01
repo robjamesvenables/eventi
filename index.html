@@ -2484,7 +2484,7 @@ body:not(.mv-demo) #ms-demoqr-btn{display:none!important}
 .gp-vf{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}.gp-vf label{font-size:13px;font-weight:800;color:#334155;margin-top:4px}
 .gp-vf input{width:100%;box-sizing:border-box;font:600 16px Inter,sans-serif;padding:11px 12px;border:1.5px solid #CBD5E1;border-radius:11px;background:#fff}
 .gp-vf2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gp-vf2>div{display:flex;flex-direction:column;gap:6px}
-.gp-vimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}.gp-vnoimg{aspect-ratio:16/9;border:2px dashed #CBD5E1;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#64748B;font-weight:800}
+.gp-vimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}.gp-crop{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0F1E2E;touch-action:none;cursor:grab;user-select:none}.gp-crop.drag{cursor:grabbing}.gp-crop img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.gp-crop span{position:absolute;left:0;right:0;bottom:0;padding:9px 14px;background:rgba(15,30,46,.78);color:#fff;font-weight:900;font-size:17px;pointer-events:none}.gp-crop i{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(15,30,46,.78);color:#fff;font-style:normal;font-size:12px;font-weight:700;border-radius:99px;padding:5px 11px;pointer-events:none;white-space:nowrap}.gp-czoom{display:flex;align-items:center;gap:10px;margin:12px 0 2px;font-size:13px;font-weight:700;color:#475569}.gp-czoom input{flex:1;accent-color:#0D9488}.gp-vnoimg{aspect-ratio:16/9;border:2px dashed #CBD5E1;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#64748B;font-weight:800}
 .gp-vbtns{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px}.gp-vbtns .gp-vsave{margin-top:0}.gp-vcancel{border:0;border-radius:11px;background:#F1F5F9;color:#334155;font:800 14.5px Inter,sans-serif;padding:12px;cursor:pointer}
 .gp-vx{width:34px;height:34px;border-radius:10px;background:#fff;border:1.5px solid #CBD5E1;color:#334155;display:flex;align-items:center;justify-content:center;flex:none;margin:-6px -4px -6px 0}
 .gp-vsave{margin-top:8px;border:0;border-radius:11px;background:#0F1E2E;color:#fff;font:800 14.5px Inter,sans-serif;padding:12px;cursor:pointer}.gp-vsave:disabled{opacity:.6}
@@ -25834,8 +25834,13 @@ function gpVenueSetupHtml(name){
   const ck = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
   const body = k => {
     if(k === 'photo'){ const src = gpSrc(p);   // see the photo first, then change it if they want (Robbie 25 Nov)
-      return `<div class="gp-vf">${src ? `<img class="gp-vimg" src="${gpEsc(src)}" alt="">` : '<div class="gp-vnoimg">No photo yet</div>'}<div class="gp-hint">The big picture at the top of its page. Best: a wide photo, not a screenshot.</div>
-        <div class="gp-vbtns"><button type="button" class="gp-vcancel" onclick="gpVenueStepClose()">Close</button><button type="button" class="gp-vsave" onclick="document.getElementById('gp-vs-file').click()">${src ? 'Change photo' : 'Choose a photo'}</button></div></div>`; }
+      if(src && GPE.vcrop){ const c = gpCropVal(p);   // Move & zoom (Robbie 1 Dec): drag the photo in the tile, slider to zoom - the live preview shows it as guests will
+        return `<div class="gp-vf"><div class="gp-crop" id="gp-crop" onpointerdown="gpCropDown(event)"><img id="gp-crop-img" src="${gpEsc(src)}" alt="" style="${gpCropCss(c)}"><i>Drag to move</i><span>${gpEsc(name)}</span></div>
+          <div class="gp-czoom">Zoom<input type="range" id="gp-crop-z" min="100" max="250" value="${Math.round(c.z * 100)}" oninput="gpCropZoom(this.value)"></div>
+          <div class="gp-hint">This is how the tile looks to guests. Keep the best part above the name bar.</div>
+          <div class="gp-vbtns"><button type="button" class="gp-vcancel" onclick="gpCropReset()">Reset</button><button type="button" class="gp-vcancel" onclick="GPE.vcrop=false;gpRender()">Cancel</button><button type="button" class="gp-vsave" onclick="gpCropSave()">Save</button></div></div>`; }
+      return `<div class="gp-vf">${src ? `<div class="gp-crop" style="cursor:default"><img src="${gpEsc(src)}" alt="" style="${gpCropCss(gpCropVal(p))}"><span>${gpEsc(name)}</span></div>` : '<div class="gp-vnoimg">No photo yet</div>'}<div class="gp-hint">Shown on its tile and at the top of its page. Best: a wide photo, not a screenshot.</div>
+        <div class="gp-vbtns"><button type="button" class="gp-vcancel" onclick="gpVenueStepClose()">Close</button>${src ? `<button type="button" class="gp-vcancel" onclick="gpCropOpen()">Move &amp; zoom</button>` : ''}<button type="button" class="gp-vsave" onclick="document.getElementById('gp-vs-file').click()">${src ? 'Change photo' : 'Choose a photo'}</button></div></div>`; }
     if(k === 'hours') return mgr ? `<div class="gp-vf"><label>Area</label><input id="gp-vs-area" maxlength="30" value="${gpEsc(p.area || v.area || '')}" placeholder="e.g. Seminyak">
         <div class="gp-vf2"><div><label>Opens</label><input id="gp-vs-o" type="time" value="${gpEsc(v.opens || '')}"></div><div><label>Closes</label><input id="gp-vs-c" type="time" value="${gpEsc(v.closes || '')}"></div></div>
         <div class="gp-vbtns"><button type="button" class="gp-vcancel" onclick="gpVenueStepClose()">Cancel</button><button type="button" class="gp-vsave" onclick="gpVenueStepSave('hours')">Save</button></div></div>` : '<div class="gp-auto">A manager can change this.</div>';
@@ -25964,7 +25969,7 @@ window.gpVenueAdd = async function(){
   gpRender(); toast(nm + ' added - now fill in its page');
   gpGo('', nm); gpPreviewReload();
 };
-window.gpVenueOpen = function(name){ GPE.vset = name; GPE.vstep = ''; GPE.vrm = false; GPE.vadd = false; gpRender(); gpGo('', name); const s = document.querySelector('.gp-vs'); if(s) s.scrollIntoView({ block:'nearest' }); };
+window.gpVenueOpen = function(name){ GPE.vset = name; GPE.vcrop = false; GPE.vstep = ''; GPE.vrm = false; GPE.vadd = false; gpRender(); gpGo('', name); const s = document.querySelector('.gp-vs'); if(s) s.scrollIntoView({ block:'nearest' }); };
 window.gpVenueBack = function(){ const n = GPE.vset; GPE.vset = null; GPE.vstep = ''; GPE.vrm = false; GPE.vjust = n; gpRender(); gpGo('places', '', n); setTimeout(() => { GPE.vjust = null; }, 50); };
 const GP_VGO = { photo:'vs-photo', hours:'vs-hours', book:'vs-book', menus:'vs-menus' };
 window.gpVenueStep = function(k){
@@ -25981,8 +25986,32 @@ window.gpVenuePhoto = async function(inp){
   try{ const old = { path: it.path }; it.path = await gpUpload(file); delete it.img; GPE.c.places = GPE.c.places || {}; GPE.c.places[key] = it; GPE.vbusy = ''; gpRender(); if(await gpSave('Photo added - guests see it now') && old.path) gpForgetFile(old); }
   catch(e){ GPE.vbusy = ''; gpRender(); toast(/too big/.test(e && e.message) ? 'That photo is too big - please use one under 15 MB' : 'Could not upload the photo - check your connection'); }
 };
+// Move & zoom a venue's tile photo (Robbie 1 Dec): saved as crop {x, y, z} on the place; the guest page uses it for the tile
+function gpCropVal(p){ const c = (p && p.crop) || {}, n = (v, lo, hi, d) => { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+  return { x: n(c.x, 0, 100, 50), y: n(c.y, 0, 100, 50), z: n(c.z, 1, 2.5, 1) }; }
+function gpCropCss(c){ const at = Math.round(c.x) + '% ' + Math.round(c.y) + '%'; return 'object-position:' + at + (c.z > 1 ? ';transform:scale(' + c.z.toFixed(2) + ');transform-origin:' + at : ''); }
+window.gpCropOpen = function(){ const p = (GPE.c.places || {})[String(GPE.vset || '').toLowerCase()] || {}; GPE.vcropv = gpCropVal(p); GPE.vcrop = true; gpRender(); };
+function gpCropShow(){ const i = document.getElementById('gp-crop-img'); if(i) i.setAttribute('style', gpCropCss(GPE.vcropv)); }
+window.gpCropZoom = function(v){ if(!GPE.vcropv) return; GPE.vcropv.z = Math.max(1, Math.min(2.5, (+v || 100) / 100)); gpCropShow(); };
+window.gpCropReset = function(){ GPE.vcropv = { x: 50, y: 50, z: 1 }; const r = document.getElementById('gp-crop-z'); if(r) r.value = 100; gpCropShow(); };
+window.gpCropDown = function(e){
+  const box = document.getElementById('gp-crop'); if(!box || !GPE.vcropv) return; e.preventDefault();
+  const w = box.clientWidth, h = box.clientHeight, sx = e.clientX, sy = e.clientY, s0 = Object.assign({}, GPE.vcropv);
+  box.classList.add('drag'); try{ box.setPointerCapture(e.pointerId); }catch(_){}
+  const mv = ev => { const k = 1 / GPE.vcropv.z;   // drag the photo like a picture under glass: drag down = see more of the top
+    GPE.vcropv.x = Math.max(0, Math.min(100, s0.x - (ev.clientX - sx) / w * 100 * k)); GPE.vcropv.y = Math.max(0, Math.min(100, s0.y - (ev.clientY - sy) / h * 100 * k)); gpCropShow(); };
+  const up = () => { box.classList.remove('drag'); box.removeEventListener('pointermove', mv); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up); };
+  box.addEventListener('pointermove', mv); box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+};
+window.gpCropSave = async function(){
+  const name = GPE.vset; if(!name || !GPE.vcropv) return;
+  const key = name.toLowerCase(), it = Object.assign({}, (GPE.c.places || {})[key] || {}), c = GPE.vcropv;
+  if(Math.round(c.x) === 50 && Math.round(c.y) === 50 && c.z <= 1.001) delete it.crop; else it.crop = { x: Math.round(c.x), y: Math.round(c.y), z: Math.round(c.z * 100) / 100 };
+  GPE.c.places = GPE.c.places || {}; GPE.c.places[key] = it; GPE.vcrop = false; gpRender();
+  await gpSave('Saved - guests see it now'); gpGo('places', '', name);
+};
 // Just looking? Close it without saving (Robbie 25 Nov)
-window.gpVenueStepClose = function(){ GPE.vstep = ''; gpRender(); if(GPE.vset) gpGo('', GPE.vset); };
+window.gpVenueStepClose = function(){ GPE.vcrop = false; GPE.vstep = ''; gpRender(); if(GPE.vset) gpGo('', GPE.vset); };
 window.gpVenueStepSave = async function(k){
   const name = GPE.vset; if(!name || !msIsSetup()) return;
   const val = id => { const x = document.getElementById(id); return x ? x.value.trim() : ''; };

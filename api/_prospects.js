@@ -1410,7 +1410,7 @@ P.boyncow = {
         .concat(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((n, i) => ({ id: 'gbg' + i, img: gb(n), venue: 'The Grumpy Butcher' }))),
       places: {
         "boy'n'cow": { img: bn('front'), area: 'Meat boutique · Seminyak', ig: 'boyncow' },
-        'luca': { img: lc('cellar'), area: 'Tuscan steakhouse · Sanur', ig: 'lucabali.sanur', other: true, light: true, acc: '#6A4028', logo: '/demo-guest/p-luca-logo-w-sq.png' },
+        'luca': { img: lc('cellar'), area: 'Tuscan steakhouse · Sanur', ig: 'lucabali.sanur', other: true, acc: '#B8875A', logo: '/demo-guest/p-luca-logo-w-sq.png' },
         'the grumpy butcher': { img: gb('garden'), area: 'Smokehouse BBQ · Petitenget', ig: 'thegrumpybutcher', other: true, acc: '#B5452B', logo: '/demo-guest/p-gb-logo-w-sq.png' }
       }
     };

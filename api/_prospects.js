@@ -1370,7 +1370,7 @@ P.boyncow = {
   content: today => {
     const y = year(today);
     return {
-      theme: { top: '#14100D', acc: '#C8823C', dark: true }, video: '/demo-guest/p-bnc-film.mp4', videoTall: true,
+      theme: { top: '#14100D', acc: '#C8823C', dark: true }, video: '/demo-guest/p-bnc-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'Give a steak dinner', line: "Give someone a night at Boy'N'Cow. Tell us the amount and who it is for.", to: BNC_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
         { id: 'bn1', img: bn('lounge'), title: 'The cocktail lounge', line: 'Single malts, cigars and handcrafted cocktails upstairs', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },

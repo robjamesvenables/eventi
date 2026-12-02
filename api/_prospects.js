@@ -339,7 +339,7 @@ P.bpa = {
         { id: 'bjs2', img: bp('bj-salmon-breakfast'), title: 'Breakfast from 7am', line: 'Before or after your morning game', venue: 'Bandeja', btn: 'wa' },
         { id: 'bjs3', img: bp('bj-poke'), title: 'Poke and power bowls', line: 'Fuel for the next match', venue: 'Bandeja', btn: 'wa' },
         { id: 'bjs4', img: bp('bj-schnitzel'), title: 'Schnitzel night', line: 'Our chef’s Austrian classic', venue: 'Bandeja', btn: 'wa' },
-        { id: 'bjs5', img: bp('bj-aperol'), title: 'Sundowners on the terrace', line: 'Aperol, cold beers and the courts', venue: 'Bandeja', btn: 'wa' },
+        { id: 'bjs5', img: bp('bj-coffee'), title: 'Coffee by the courts', line: 'Flat whites and fresh juices, all day', venue: 'Bandeja', btn: 'wa' },
         { id: 'bs8', img: bp('coaches-post'), title: 'Play with our coaches', line: 'Arturo, Marc, Albina, David and Aleix', venue: 'Padel Courts', btn: 'book', url: PT },
         { id: 'bs3', img: bp('nox'), title: 'Powered by NOX', line: 'Try the new rackets in our pro shop', venue: 'BPA Pro Shop' },
         { id: 'bs4', img: bp('rec-icebath'), title: 'Sauna & ice bath', line: 'Recover after your game, over the rice fields', venue: 'Recovery Area' }
@@ -364,7 +364,7 @@ P.bpa = {
       gallery: ['building', 'courts', 'lounge', 'events', 'pool', 'nox'].map((n, i) => ({ id: 'bg' + i, img: bp(n), venue: '' }))
         .concat(['rec-view', 'rec-sauna', 'rec-icebath'].map((n, i) => ({ id: 'br' + i, img: bp(n), venue: 'Recovery Area' })))
         .concat(['play1', 'play2', 'play3', 'play4', 'people1', 'people2', 'winners'].map((n, i) => ({ id: 'bp' + i, img: bp(n), venue: 'Padel Courts' })))
-        .concat(['spread', 'poke', 'salmon-breakfast', 'sandwich', 'quinoa', 'chicken-bowl', 'curry', 'schnitzel', 'pesto', 'kaiserschmarrn', 'satay', 'chef', 'coffee', 'aperol', 'granita', 'matcha', 'bread', 'hygo'].map((n, i) => ({ id: 'bj' + i, img: bp('bj-' + n), venue: 'Bandeja' }))),
+        .concat(['spread', 'poke', 'salmon-breakfast', 'sandwich', 'quinoa', 'chicken-bowl', 'curry', 'schnitzel', 'pesto', 'kaiserschmarrn', 'satay', 'chef', 'coffee', 'granita', 'matcha', 'bread', 'hygo'].map((n, i) => ({ id: 'bj' + i, img: bp('bj-' + n), venue: 'Bandeja' }))),
       gift: { on: true, title: 'Give someone padel', line: 'A coaching session, clinic or starter pack. Tell us the amount and who it is for. Use it on coaching, courts or the pro shop - pay the difference if it is more.', to: '6281717107000', amounts: [1500000, 3000000, 5000000], max: 5000000 },
       places: {
         'padel courts': { img: bp('courts'), area: '7 panoramic courts · NOX Stadium', ig: 'balipadelacademy', menus: [{ name: 'Lessons & prices', pages: [{ img: '/demo-guest/p-bpa-lessons.jpg' }] }] },

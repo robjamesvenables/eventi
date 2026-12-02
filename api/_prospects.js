@@ -21,7 +21,8 @@ const P = {
     ],
     acts: [
       { title: 'Sunday BBQ', line: 'Whole fish and meats over the fire', every: [0], start: '12:00', end: '17:00', venue: 'Shelter Pererenan' },
-      { title: 'Fireside acoustic', line: 'Live music by the fire pit', every: [3, 5, 6], start: '19:00', end: '22:00', venue: 'Shelter Pererenan' }
+      { title: 'Fireside acoustic', line: 'Live music by the fire pit', every: [3, 5, 6], start: '19:00', end: '22:00', venue: 'Shelter Pererenan' },
+      { title: 'Gelato happy hour', line: '2 for 1 scoops', every: [0, 1, 2, 3, 4, 5, 6], start: '15:00', end: '17:00', venue: 'NALU Gelato', ic: 'food' }
     ],
     content: today => {
       const y = year(today);
@@ -34,7 +35,11 @@ const P = {
           { id: 'ps3', img: sh('cocktails'), title: 'Sundowners from 5pm', line: 'Mezcal, agave and fresh fruit', venue: 'Shelter Pererenan' },
           { id: 'ps4', img: sh('party'), title: 'Celebrate with us', line: 'Birthdays, big nights, the whole crew', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
           { id: 'ps5', img: sh('coals'), title: 'Charred over coals, by hand', line: 'Coming soon to Uluwatu', venue: 'Shelter Uluwatu' },
-          { id: 'ps6', img: '/demo-guest/p-nalu-cone.jpg', title: 'Dessert at NALU', line: 'Artisan gelato, made fresh daily in Canggu', venue: 'NALU Gelato', btn: 'wa' }
+          { id: 'ps6', img: '/demo-guest/p-nalu-cone.jpg', title: 'Dessert at NALU', line: 'Artisan gelato, made fresh daily in Canggu', venue: 'NALU Gelato', btn: 'wa' },
+          { id: 'ps7', img: '/demo-guest/p-nalu-drizzle.jpg', title: 'Dip it in chocolate', line: 'Belgian chocolate dip on any cone', venue: 'NALU Gelato', btn: 'wa' },
+          { id: 'ps8', img: '/demo-guest/p-nalu-biscoff.jpg', title: 'Biscoff is back', line: 'Our most asked for flavour', venue: 'NALU Gelato', btn: 'wa' },
+          { id: 'ps9', img: '/demo-guest/p-nalu-bamboo.jpg', title: 'Two scoops, two flavours', line: 'Mango and salted caramel, a NALU favourite', venue: 'NALU Gelato', btn: 'wa' },
+          { id: 'ps10', img: '/demo-guest/p-nalu-shop2.jpg', title: 'Open till midnight', line: 'Batu Bolong, every night', venue: 'NALU Gelato', btn: 'wa' }
         ],
         deals: [
           { id: 'pd1', img: sh('cocktails'), title: 'Mezcal hour · 2 for 1 Sinaloa', when: 'Daily · 5–7pm', venue: 'Shelter Pererenan' },
@@ -50,10 +55,12 @@ const P = {
             details: 'Live music around the fire pit, wood-fired sharing plates and the bar open late.' },
           { id: 'pe3', img: sh('octopus'), title: 'Christmas by the fire', line: 'Long table lunch, cooked over wood', date: y + '-12-25', time: '12:00', time2: '17:00', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK,
             details: 'A Christmas long lunch from the fire - whole roasted fish, slow cooked meats and all the sides.' },
-          { id: 'pe4', img: sh('party'), title: "New Year's Eve", line: 'Fire, feasting and a late bar', date: y + '-12-31', time: '19:00', time2: '01:00', venue: 'Shelter Pererenan', btn: 'tickets', url: SHELTER_BOOK }
+          { id: 'pe4', img: sh('party'), title: "New Year's Eve", line: 'Fire, feasting and a late bar', date: y + '-12-31', time: '19:00', time2: '01:00', venue: 'Shelter Pererenan', btn: 'tickets', url: SHELTER_BOOK },
+          { id: 'pe5', img: '/demo-guest/p-nalu-couple.jpg', title: 'New flavour launch', line: 'Free tasters of three new flavours', date: addDays(today, 6), time: '16:00', time2: '20:00', venue: 'NALU Gelato', btn: 'wa',
+            details: 'Come and try three new NALU flavours before they go on the counter. Free tasters while they last.' }
         ],
         gallery: ['entrance', 'longtable', 'flame', 'room', 'bread', 'cocktails', 'grill', 'salmon', 'kitchen', 'octo', 'party', 'kofta', 'pig', 'table', 'chef', 'fire', 'scallops', 'barra', 'flatbread', 'octopus', 'pork', 'drink', 'coals'].map((n, i) => ({ id: 'pg' + i, img: sh(n), venue: n === 'coals' ? 'Shelter Uluwatu' : 'Shelter Pererenan' }))
-          .concat(['cone', 'front', 'choc', 'cup', 'affogato', 'shop', 'caramel', 'bag', 'red'].map((n, i) => ({ id: 'png' + i, img: '/demo-guest/p-nalu-' + n + '.jpg', venue: 'NALU Gelato' }))),
+          .concat(['shop2', 'peach', 'drizzle', 'couple', 'redcup', 'yellow', 'choccone', 'bamboo', 'dip', 'biscoff', 'cones', 'brownie'].map((n, i) => ({ id: 'png' + i, img: '/demo-guest/p-nalu-' + n + '.jpg', venue: 'NALU Gelato' }))),
         gift: { on: true, title: 'A night at Shelter', line: 'Give someone a seat by the fire. Tell us the amount and who it is for.', to: '6282340040199', amounts: [500000, 1000000, 2000000], max: 5000000 },
         places: {
           'shelter pererenan': { img: sh('room'), area: 'Pererenan', ig: 'shelter.pererenan', menus: [

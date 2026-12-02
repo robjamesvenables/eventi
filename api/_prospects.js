@@ -319,6 +319,7 @@ P.bpa = {
     { title: 'Beginners Americana', line: '', every: [6], start: '16:00', end: '18:00', venue: 'Padel Courts' },
     { title: 'Best Kebab Bronze Ladies Americana', line: '', every: [6], start: '18:00', end: '20:00', venue: 'Padel Courts' },
     { title: 'Best Kebab Bronze Men Americana', line: '', every: [0], start: '13:30', end: '15:30', venue: 'Padel Courts' },
+    { title: 'Post-match smoothie hour', line: '2 for 1 smoothies and granitas', every: [1, 2, 3, 4, 5], start: '17:00', end: '19:00', venue: 'Bandeja', ic: 'drinks' },
     { title: 'Beginners Ladies Americana', line: '', every: [0], start: '15:30', end: '17:30', venue: 'Padel Courts' },
     { title: 'Bronze Ladies Americana', line: '', every: [0], start: '17:30', end: '19:30', venue: 'Padel Courts' }
   ],
@@ -334,6 +335,11 @@ P.bpa = {
         { id: 'bs5', img: bp('lounge'), title: 'New or playing solo?', line: 'Our front desk will find you a game', venue: 'Padel Courts' },
         { id: 'bs2', img: bp('pool'), title: 'Cool down in the infinity pool', line: 'Free for members after your game', venue: 'Infinity Pool' },
         { id: 'bs7', img: bp('shop-bandeja-tee'), title: 'New in: the Bandeja tee', line: 'Barong Green · at the BPA Pro Shop', venue: 'BPA Pro Shop' },
+        { id: 'bjs1', img: bp('bj-spread'), title: 'Bandeja · eat after you play', line: 'Healthy plates, good coffee, courtside', venue: 'Bandeja' },
+        { id: 'bjs2', img: bp('bj-salmon-breakfast'), title: 'Breakfast from 7am', line: 'Before or after your morning game', venue: 'Bandeja' },
+        { id: 'bjs3', img: bp('bj-poke'), title: 'Poke and power bowls', line: 'Fuel for the next match', venue: 'Bandeja' },
+        { id: 'bjs4', img: bp('bj-schnitzel'), title: 'Schnitzel night', line: 'Our chef’s Austrian classic', venue: 'Bandeja' },
+        { id: 'bjs5', img: bp('bj-aperol'), title: 'Sundowners on the terrace', line: 'Aperol, cold beers and the courts', venue: 'Bandeja' },
         { id: 'bs8', img: bp('coaches-post'), title: 'Play with our coaches', line: 'Arturo, Marc, Albina, David and Aleix', venue: 'Padel Courts', btn: 'book', url: PT },
         { id: 'bs3', img: bp('nox'), title: 'Powered by NOX', line: 'Try the new rackets in our pro shop', venue: 'BPA Pro Shop' },
         { id: 'bs4', img: bp('rec-icebath'), title: 'Sauna & ice bath', line: 'Recover after your game, over the rice fields', venue: 'Recovery Area' }
@@ -349,6 +355,8 @@ P.bpa = {
         { id: 'bd4', img: bp('rec-sauna'), title: 'Members: free sauna after any lesson', when: 'Every day', venue: 'Recovery Area' }
       ],
       events: [
+        { id: 'bje1', img: bp('bj-chef'), title: 'Chef’s table at Bandeja', line: 'Five courses after the Americana', date: addDays(today, 8), time: '19:00', time2: '22:00', venue: 'Bandeja',
+          details: 'A five-course dinner from the Bandeja kitchen, straight after the evening Americana.', notes: 'Members get first pick of seats.' },
         { id: 'be1', img: bp('events'), title: 'NOX Cup · December', line: 'Bali\'s biggest padel weekend', date: y + '-12-12', time: '09:00', time2: '22:00', venue: 'Padel Courts', btn: 'book', url: PT, hl: true,
           details: 'Two days of padel on all 7 courts, finals on the NOX Stadium court, DJ and food all weekend.' },
         { id: 'be2', img: bp('courts'), title: 'Members Americana night', line: 'Mixed levels · drinks after', date: addDays(today, 5), time: '18:00', time2: '21:00', venue: 'Padel Courts', btn: 'book', url: PT }

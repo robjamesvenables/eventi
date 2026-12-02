@@ -1398,12 +1398,12 @@ P.boyncow = {
       events: [
         { id: 'bne1', img: bn('3'), title: "Winemaker's dinner", line: 'Five courses, five wines', date: addDays(today, 9), time: '19:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK, hl: true,
           details: 'Five courses from the grill, each paired with a wine from our list.', price: 'Set menu, paired wines', notes: 'Members get first pick of tables.' },
-        { id: 'bne2', img: bn('14'), title: 'Christmas Eve dinner', line: 'Dry-aged cuts and all the trimmings', date: y + '-12-24', time: '18:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'bne2', img: bn('2'), title: 'Christmas Eve dinner', line: 'Dry-aged cuts and all the trimmings', date: y + '-12-24', time: '18:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
         { id: 'lce1', img: lc('12'), title: 'Bordeaux night', line: 'Four Grand Cru Classé wines with dry-aged beef', date: addDays(today, 12), time: '19:00', time2: '23:00', venue: 'LUCA', btn: 'wa',
           details: 'Château Montrose, Malescot St. Exupéry, Lynch-Bages and Pontet-Canet, poured with dry-aged cuts from the grill.' },
         { id: 'gbe1', img: gb('5'), title: "Butcher's table", line: 'Pick your cut, watch it go on the fire', date: addDays(today, 6), time: '18:30', time2: '22:30', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK,
           details: 'Our butchers walk you through the cuts, then cook yours on the live grill.' },
-        { id: 'bne3', img: bn('lounge'), title: "New Year's Eve", line: 'Dinner downstairs, the party upstairs', date: y + '-12-31', time: '18:00', time2: '01:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK }
+        { id: 'bne3', img: bn('ck1'), title: "New Year's Eve", line: 'Dinner downstairs, the party upstairs', date: y + '-12-31', time: '18:00', time2: '01:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK }
       ],
       gallery: ['1', '2', '6', '7', '8', '9', '10', '13', '14', '15', 'ck1', 'ck3'].map((n, i) => ({ id: 'bng' + i, img: bn(n), venue: "Boy'N'Cow" }))
         .concat(['1', '2', '3', '7', '8', '10', '11', '13', '14', '15', '16', 'bar'].map((n, i) => ({ id: 'lcg' + i, img: lc(n), venue: 'LUCA' })))

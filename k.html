@@ -1090,11 +1090,18 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     var OTHERS = (gp.places || []).filter(function(p){ return p.other; }).map(function(p){ return lc(p.name); });
     var notOther = function(x){ var vs = x && (x.venues && x.venues.length ? x.venues : [x.venue || '']); return !vs || !vs.every(function(v){ return v && OTHERS.indexOf(lc(v)) > -1; }); };
     var mainSlides = function(){ return (gp.slides || []).filter(notOther); };
+    // Same-name addresses (Pick your...) share the all-locations deals, events, highlights and photos; Inside areas and Other venues show only their own
+    var shareWide = function(key){
+      if (!key) return false; var own = (gp.places || []).filter(function(p){ return !p.other; });
+      if (!own.some(function(p){ return p.addr; })) return false;
+      var p = own.filter(function(q){ return lc(q.name) === key; })[0];
+      return !!p && (p.addr || p === own[0]);
+    };
     var placeSections = function(key, pre){   // pre: something to show just before the gallery (the one-place home's Our other venues)
-      var S = {}, f = function(list){ return (list || []).filter(function(x){ return !key || (x.venue && lc(x.venue) === key); }); };   // a place's page shows only its own deals, events and photos; hotel-wide ones live on the home page (Robbie 19 Nov: no hampers in the Kids Club)
+      var S = {}, wide = shareWide(key), f = function(list){ return (list || []).filter(function(x){ return !key || (x.venue ? lc(x.venue) === key : wide); }); };   // an address page (Pick your...) also shows the all-locations things (Robbie 2 Dec)   // a place's page shows only its own deals, events and photos; hotel-wide ones live on the home page (Robbie 19 Nov: no hampers in the Kids Club)
       var tn = f(d.tonight), wk = f(d.week), dl = f(gp.deals), ev = f(gp.events),
         // Gallery: the home page shows everything; a place's page shows only its own photos (2+), so the pool page is all pool (Robbie 19 Nov)
-        gl = key ? (function(o){ return o; })((gp.gallery || []).filter(function(x){ return x.venue && lc(x.venue) === key; })) : (gp.gallery || []).filter(notOther);   // home: not the other venues' photos
+        gl = key ? (function(o){ return o; })((gp.gallery || []).filter(function(x){ return x.venue ? lc(x.venue) === key : wide; })) : (gp.gallery || []).filter(notOther);   // home: not the other venues' photos
       // "12pm", "5:30pm", "17:00" -> hours as a number (null if we can't read it)
       var tHr = function(t){ var m = String(t || '').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i); if (!m) return null; var h = +m[1] % 24, ap = (m[3] || '').toLowerCase(); if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0; return h + (+m[2] || 0) / 60; };
       var nowHr = (function(){ var n = new Date(); return n.getHours() + n.getMinutes() / 60; })();
@@ -1301,7 +1308,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       if (p.about) { var awa = String(v.wa || (d.contact && d.contact.wa) || '').replace(/\D/g, ''), ahref = p.aboutUrl || (awa ? 'https://wa.me/' + awa + '?text=' + encodeURIComponent(me + ' I\'d like to ask about ' + p.name + '.') : '');
         h += '<div class="sec"><div class="lab">About</div><div class="box abx"><p>' + esc(p.about) + '</p>' + ((p.tags || []).length ? '<div class="abt">' + p.tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
           (p.aboutBtn && ahref ? '<a class="abb" href="' + esc(ahref) + '" target="_blank" rel="noopener">' + esc(p.aboutBtn) + '</a>' : '') + '</div></div>'; }
-      var sl = (gp.slides || []).filter(function(x){ return (x.venues && x.venues.length ? x.venues : [x.venue || '']).some(function(v){ return lc(v) === key; }); });   // each place shows the highlights ticked for it
+      var wideSl = shareWide(key), sl = (gp.slides || []).filter(function(x){ return (x.venues && x.venues.length ? x.venues : [x.venue || '']).some(function(v){ return v ? lc(v) === key : wideSl; }); });   // each place shows the highlights ticked for it
       if (sl.length) h += '<div class="vsl">' + slidesHtml(sl, false) + '</div>';
       var body = placeSections(key);
       h += body;   // no 'Nothing special on here' message any more - the About box tells guests what the place is (Robbie 19 Nov)

@@ -387,7 +387,11 @@ P.sundari = {
     { name: 'Villa Navaho', area: 'Bumbak, between Canggu & Seminyak', wa: '6281238144235', phone: '+62 812 3814 4235', email: 'hello@navaho-bali.com' }   // from navaho-bali.com
   ],
   contact: { wa: SUN_WA, phone: '+62 811 365 563' },
-  acts: [],
+  acts: [
+    { title: 'Sunset foot ritual', line: 'Members get a free foot soak before any massage', every: [1, 2, 3, 4], start: '16:00', end: '18:00', venue: 'Sundari Wellness', ic: 'yoga' },
+    { title: 'Morning yoga in the jungle', line: 'Open to guests and members', every: [1, 3, 5], start: '07:30', end: '08:30', venue: 'Suenyo Eco Retreat', ic: 'yoga' },
+    { title: 'Sunday sauna and plunge', line: 'Heat, cold, repeat', every: [0], start: '10:00', end: '13:00', venue: 'Villa Navaho', ic: 'star' }
+  ],
   content: today => {
     const y = year(today);
     return {
@@ -420,6 +424,10 @@ P.sundari = {
         { id: 'ud6', venue: 'Villa Navaho', img: '/demo-guest/p-navaho-bath.jpg', title: 'Members: a flower bath ritual with any 2-night stay', when: 'Any night · ask us', btn: 'wa' }
       ],
       events: [
+        { id: 'use1', venue: 'Suenyo Eco Retreat', img: '/demo-guest/p-suenyo-cultural.jpg', title: 'Full moon ceremony', line: 'A Balinese blessing by the river', date: addDays(today, 9), time: '18:00', time2: '21:00', btn: 'wa',
+          details: 'Join a Balinese full moon blessing by the Yeh Poh River, followed by a shared dinner.', notes: 'Members get first pick of places.' },
+        { id: 'une1', venue: 'Villa Navaho', img: '/demo-guest/p-navaho-chef.jpg', title: 'Chef’s rooftop dinner', line: 'Balinese feast under the stars', date: addDays(today, 12), time: '19:00', time2: '22:00', btn: 'wa',
+          details: 'A private Balinese dinner cooked by our chef and served on the roof.' },
         { id: 'ue1', venue: 'Sundari Wellness', img: su('couples'), title: 'Couples ritual week', line: 'Two therapists, one room, together', date: addDays(today, 6), time: '10:00', time2: '20:00', btn: 'wa', hl: true,
           details: 'Book a room for two and enjoy the same ritual side by side. Members book first.' },
         { id: 'ue2', venue: 'Sundari Wellness', img: su('bamboo'), title: 'Christmas gift vouchers', line: 'The gift that always fits', date: y + '-12-24', btn: 'wa',

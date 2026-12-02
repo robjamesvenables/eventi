@@ -339,7 +339,7 @@ P.bpa = {
         { id: 'bjs2', img: bp('bj-salmon-breakfast'), title: 'Breakfast from 7am', line: 'Before or after your morning game', venue: 'Bandeja', btn: 'wa' },
         { id: 'bjs3', img: bp('bj-poke'), title: 'Poke and power bowls', line: 'Fuel for the next match', venue: 'Bandeja', btn: 'wa' },
         { id: 'bjs4', img: bp('bj-schnitzel'), title: 'Schnitzel night', line: 'Our chef’s Austrian classic', venue: 'Bandeja', btn: 'wa' },
-        { id: 'bjs5', img: bp('bj-coffee'), title: 'Coffee by the courts', line: 'Flat whites and fresh juices, all day', venue: 'Bandeja', btn: 'wa' },
+        { id: 'bjs5', img: bp('bj-coffee2'), title: 'Coffee by the courts', line: 'Flat whites and fresh juices, all day', venue: 'Bandeja', btn: 'wa' },
         { id: 'bs8', img: bp('coaches-post'), title: 'Play with our coaches', line: 'Arturo, Marc, Albina, David and Aleix', venue: 'Padel Courts', btn: 'book', url: PT },
         { id: 'bs3', img: bp('nox'), title: 'Powered by NOX', line: 'Try the new rackets in our pro shop', venue: 'BPA Pro Shop' },
         { id: 'bs4', img: bp('rec-icebath'), title: 'Sauna & ice bath', line: 'Recover after your game, over the rice fields', venue: 'Recovery Area' }

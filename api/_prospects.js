@@ -1403,7 +1403,7 @@ P.boyncow = {
           details: 'Château Montrose, Malescot St. Exupéry, Lynch-Bages and Pontet-Canet, poured with dry-aged cuts from the grill.' },
         { id: 'gbe1', img: gb('5'), title: "Butcher's table", line: 'Pick your cut, watch it go on the fire', date: addDays(today, 6), time: '18:30', time2: '22:30', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK,
           details: 'Our butchers walk you through the cuts, then cook yours on the live grill.' },
-        { id: 'bne3', img: bn('ck1'), title: "New Year's Eve", line: 'Dinner downstairs, the party upstairs', date: y + '-12-31', time: '18:00', time2: '01:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK }
+        { id: 'bne3', img: bn('nye'), title: "New Year's Eve", line: 'Dinner downstairs, the party upstairs', date: y + '-12-31', time: '18:00', time2: '01:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK }
       ],
       gallery: ['1', '2', '6', '7', '8', '9', '10', '13', '14', '15', 'ck1', 'ck3'].map((n, i) => ({ id: 'bng' + i, img: bn(n), venue: "Boy'N'Cow" }))
         .concat(['1', '2', '3', '7', '8', '10', '11', '13', '14', '15', '16', 'bar'].map((n, i) => ({ id: 'lcg' + i, img: lc(n), venue: 'LUCA' })))

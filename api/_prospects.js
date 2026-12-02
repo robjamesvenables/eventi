@@ -467,22 +467,25 @@ P.lilates = {
     { name: 'Lilates Purwokerto', area: 'Purwokerto', wa: '6281236889777', phone: '+62 812 3688 9777' }
   ],
   contact: { wa: LIL_WA, phone: '+62 813 2277 2206', email: 'marketing@lilates.com', ig: 'lilatesofficial' },
-  acts: [],
+  acts: [
+    { title: 'Morning reformer flow', line: 'Start the day stretched and strong', every: [1, 3, 5], start: '07:00', end: '08:00', ic: 'yoga' }
+  ],
   content: today => {
     const y = year(today);
     return { 
       theme: { top: '#F2EADD', acc: '#201F24', pg: '#FFFFFF' }, motion: true, oneHome: true, video: '/demo-guest/p-lil-film.mp4', others: { title: 'Our other studios' },
       gift: { on: true, title: 'Give the gift of movement', line: 'A class pack for someone you love. Tell us the amount and who it is for.', to: LIL_WA, amounts: [1500000, 3000000, 5000000], max: 10000000 },
       slides: [
-        { id: 'li1', venue: 'Lilates Kerobokan', img: li('space'), title: 'Every movement tells a story', line: 'Reformer, Cadillac and more, in a calm space', btn: 'wa' },
-        { id: 'li2', venue: 'Lilates Kerobokan', img: li('group'), title: 'Group reformer classes', line: 'Small groups, full attention', btn: 'wa' },
-        { id: 'li3', venue: 'Lilates Kerobokan', img: li('personal'), title: 'One-on-one sessions', line: 'For injuries, posture or your first time', btn: 'wa' },
-        { id: 'li4', venue: 'Lilates Kerobokan', img: li('cadillac'), title: 'Room to explore', line: 'Stretch, strengthen and move with intention', btn: 'wa' },
+        { id: 'li1', img: li('space'), title: 'Every movement tells a story', line: 'Reformer, Cadillac and more, in a calm space', btn: 'wa' },
+        { id: 'li2', img: li('group'), title: 'Group reformer classes', line: 'Small groups, full attention', btn: 'wa' },
+        { id: 'li3', img: li('personal'), title: 'One-on-one sessions', line: 'For injuries, posture or your first time', btn: 'wa' },
+        { id: 'li4', img: li('cadillac'), title: 'Room to explore', line: 'Stretch, strengthen and move with intention', btn: 'wa' },
         { id: 'li5', venue: 'Lilates Kerobokan', img: li('lila'), title: 'Founded by Lila Ratih in 2010', line: 'Every instructor trained in the Lilates Academy' },
-        { id: 'li6', venue: 'Lilates Renon', img: li('renon'), title: 'Lilates Renon', line: 'Our warm, wood-accented studio in Denpasar', btn: 'wa' }
+        { id: 'li6', venue: 'Lilates Renon', img: li('renon'), title: 'Lilates Renon', line: 'Our warm, wood-accented studio in Denpasar', btn: 'wa' },
+        { id: 'li7', venue: 'Lilates Pererenan', img: li('pererenan'), title: 'Lilates Pererenan', line: 'Light, calm and close to the beach', btn: 'wa' }
       ],
       deals: [
-        { id: 'ld1', venue: 'Lilates Kerobokan', img: li('group'), title: 'Group class Rp 180k (normally 345k)', when: 'This month · members', btn: 'wa' },
+        { id: 'ld1', img: li('group'), title: 'Group class Rp 180k (normally 345k)', when: 'This month · members', btn: 'wa' },
         { id: 'ld2', venue: 'Lilates Kerobokan', img: li('personal'), title: 'Personal session Rp 450k (normally 650k)', when: 'This month · members', btn: 'wa' },
         { id: 'ld3', venue: 'Lilates Pererenan', img: li('stretch'), title: '20% off a membership subscription', when: 'Until the end of the month', btn: 'wa' },
         { id: 'ld4', venue: 'Lilates Renon', img: li('renon2'), title: 'Duo session: bring a friend', when: 'Every day · book ahead', btn: 'wa' }
@@ -490,18 +493,18 @@ P.lilates = {
       events: [
         { id: 'le1', venue: 'Lilates Kerobokan', img: li('lila'), title: 'Masterclass with Lila', line: 'A special session with our founder', date: addDays(today, 9), time: '08:00', time2: '09:30', btn: 'wa', hl: true,
           details: 'A small-group class taught by Lila herself. Members book first.' },
-        { id: 'le2', venue: 'Lilates Kerobokan', img: li('mat'), title: 'Christmas gift class packs', line: 'The gift of movement', date: y + '-12-24', btn: 'wa',
+        { id: 'le2', img: li('mat'), title: 'Christmas gift class packs', line: 'The gift of movement', date: y + '-12-24', btn: 'wa',
           details: 'Class packs for friends and family, ready to send on WhatsApp.' }
       ],
-      gallery: ['space', 'group', 'personal', 'cadillac', 'lila', 'team', 'mat', 'stretch', 'renon', 'renon2', 'renon3', 'pererenan'].map((n, i) => ({ id: 'lg' + i, img: li(n), venue: 'Lilates Kerobokan' })),
+      gallery: ['space', 'group', 'personal', 'cadillac', 'lila', 'team', 'mat', 'stretch', 'renon', 'renon2', 'renon3', 'pererenan'].map((n, i) => ({ id: 'lg' + i, img: li(n) })),   // same look at every studio - shared by all
       places: {
         'lilates kerobokan': { ig: 'lilatesofficial', img: li('space'), area: 'Kerobokan, Canggu', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-kerobokan.jpg' }] }] },
         'lilates pererenan': { addr: true, ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-pererenan.jpg' }] }] },
         'lilates renon': { addr: true, ig: 'lilatesrenon', img: li('renon'), area: 'Renon, Denpasar', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-renon.jpg' }] }] },
-        'lilates studio sumbing': { img: li('sumbing'), area: 'Semarang · Central Java', other: true, acc: '#6F8F86', badge: 'Semarang' },
-        'lilates semarang thamrin': { img: li('renon3'), area: 'Semarang · Central Java', other: true, acc: '#8C6E5A', badge: 'Semarang' },
-        'lilates semarang puri': { img: li('renon2'), area: 'Semarang · Central Java', other: true, acc: '#7A7F9A', badge: 'Semarang' },
-        'lilates purwokerto': { img: li('stretch'), area: 'Purwokerto · Central Java', other: true, acc: '#A3836A', badge: 'Purwokerto' }
+        'lilates studio sumbing': { img: li('sumbing'), area: 'Semarang · Central Java', addr: true, ig: 'lilatesofficial' },
+        'lilates semarang thamrin': { img: li('renon3'), area: 'Semarang · Central Java', addr: true, ig: 'lilatesofficial' },
+        'lilates semarang puri': { img: li('renon2'), area: 'Semarang · Central Java', addr: true, ig: 'lilatesofficial' },
+        'lilates purwokerto': { img: li('stretch'), area: 'Purwokerto · Central Java', addr: true, ig: 'lilatesofficial' }
       }
     };
   }
@@ -525,7 +528,8 @@ P.sangsaka = {
   ],
   contact: { wa: SNG_WA, phone: '+62 812 3695 9895', email: 'info@sangsakabali.com', map: SNG_MAP, ig: 'sangsakabali' },
   acts: [
-    { title: 'Late night at DI ATAS', line: 'Cocktails on the rooftop until 1am', every: [4, 5, 6], start: '21:00', end: '01:00', venue: 'DI ATAS', ic: 'drinks' }
+    { title: 'Late night at DI ATAS', line: 'Cocktails on the rooftop until 1am', every: [4, 5, 6], start: '21:00', end: '01:00', venue: 'DI ATAS', ic: 'drinks' },
+    { title: 'Sunday long lunch', line: 'Sharing plates for the whole table', every: [0], start: '12:00', end: '16:00', venue: 'Sangsaka', ic: 'food' }
   ],
   content: today => {
     const y = year(today);
@@ -972,7 +976,8 @@ P.sunset = {
   contact: { wa: SB_WA, phone: '+62 812 3781 4448', email: 'hello@sunsetbeachbali.com' },
   acts: [
     { title: 'Happy hour', line: '2 for 1 Bali Hai, seltzers and slushies', every: [1, 2, 3, 4, 5], start: '12:00', end: '14:00', venue: 'Sunset Beach', ic: 'drinks' },
-    { title: 'Sunset happy hour', line: '2 for 1 Negronis, espresso martinis, spritz', every: [1, 2, 3, 4, 5], start: '19:00', end: '21:00', venue: 'Sunset Beach', ic: 'drinks' }
+    { title: 'Sunset happy hour', line: '2 for 1 Negronis, espresso martinis, spritz', every: [1, 2, 3, 4, 5], start: '19:00', end: '21:00', venue: 'Sunset Beach', ic: 'drinks' },
+    { title: 'Frozen hour by the pool', line: '2 for 1 frozen cocktails', every: [0, 1, 2, 3, 4, 5, 6], start: '15:00', end: '17:00', venue: 'Mrs Sippy', ic: 'drinks' }
   ],
   content: today => {
     const y = year(today);
@@ -986,7 +991,10 @@ P.sunset = {
         { id: 'sb4', img: sb('spritz'), title: 'Cocktails at the bar', line: 'Classic margaritas to sunset spritz', venue: 'Sunset Beach', btn: 'wa' },
         { id: 'sb5', img: sb('arches'), title: 'Bring the crew', line: 'Groups, birthdays and long lunches', venue: 'Sunset Beach', btn: 'wa' },
         { id: 'sb6', img: ms2('dive'), title: 'Mrs Sippy · Eat, swim, play', line: "Seminyak's saltwater pool club, with the diving board", venue: 'Mrs Sippy', btn: 'wa' },
-        { id: 'sb7', img: ms2('feast'), title: 'Seafood market at Mrs Sippy', line: 'Prawns, lobster and fish off the grill', venue: 'Mrs Sippy', btn: 'wa' }
+        { id: 'sb7', img: ms2('feast'), title: 'Seafood market at Mrs Sippy', line: 'Prawns, lobster and fish off the grill', venue: 'Mrs Sippy', btn: 'wa' },
+        { id: 'sb8', img: ms2('pool'), title: 'The saltwater pool', line: 'Daybeds, sun and a swim', venue: 'Mrs Sippy', btn: 'wa' },
+        { id: 'sb9', img: ms2('frozen'), title: 'Frozen cocktails', line: 'Made for a hot Seminyak afternoon', venue: 'Mrs Sippy', btn: 'wa' },
+        { id: 'sb10', img: ms2('pizza'), title: 'Pizza by the pool', line: 'Wood-fired, all afternoon', venue: 'Mrs Sippy', btn: 'wa' }
       ],
       deals: [
         { id: 'sbd1', img: sb('happyhour'), title: 'Happy hour · 2 for 1', when: 'Mon–Fri · 12–2pm & 7–9pm', venue: 'Sunset Beach' },
@@ -1167,7 +1175,8 @@ P.mozaic = {
   ],
   contact: { wa: MZ_WA, phone: '+62 361 975 768', email: 'info@mozaic-bali.com' },
   acts: [
-    { title: 'Lunch at Mozaic', line: 'Six courses at the Tipple Room Kitchen, from 1pm', every: [4, 5, 6], start: '13:00', end: '16:00', venue: 'Tipple Room', ic: 'star' }
+    { title: 'Lunch at Mozaic', line: 'Six courses at the Tipple Room Kitchen, from 1pm', every: [4, 5, 6], start: '13:00', end: '16:00', venue: 'Tipple Room', ic: 'star' },
+    { title: 'Sate night', line: 'Skewers over charcoal at the counter', every: [3], start: '18:00', end: '22:00', venue: 'Spice by Blake', ic: 'food' }
   ],
   content: today => {
     const y = year(today);
@@ -1175,6 +1184,11 @@ P.mozaic = {
       theme: { top: '#141210', acc: '#1F6B4F', pg: '#F5F1EA' }, motion: true, video: '/demo-guest/p-mz-film.mp4', videoTall: true,
       gift: { on: true, title: 'A night at Mozaic, on you', line: 'Give someone the gastronomic journey. Tell us the amount and who it is for.', to: MZ_WA, amounts: [1000000, 2000000, 5000000], max: 20000000 },
       slides: [
+        { id: 'mzs1', img: sbk('hero'), title: 'Spice by Blake', line: 'Modern Indonesian, by the same chef', venue: 'Spice by Blake', btn: 'wa' },
+        { id: 'mzs2', img: sbk('room'), title: 'An open kitchen, a lively bar', line: 'Right in the middle of Ubud', venue: 'Spice by Blake', btn: 'wa' },
+        { id: 'mzs3', img: sbk('skewers'), title: 'Off the grill', line: 'Sate and skewers over charcoal', venue: 'Spice by Blake', btn: 'wa' },
+        { id: 'mzs4', img: sbk('counter'), title: 'Eat at the counter', line: 'Front row to the open kitchen', venue: 'Spice by Blake', btn: 'wa' },
+        { id: 'mzs5', img: sbk('cocktails'), title: 'Our cocktails', line: 'Indonesian herbs, spices and tropical fruits', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'mz1', img: mz('dining'), title: 'The gastronomic journey', line: 'Since 2001: begin in the Tipple Room, dine, finish in the garden', venue: 'The Dining Room', btn: 'wa' },
         { id: 'mz2', img: mz('tipple'), title: 'Start in the Tipple Room', line: 'Canapés, opening bites and crafted cocktails', venue: 'Tipple Room', btn: 'wa' },
         { id: 'mz3', img: mz('trout'), title: 'Seasonal tasting menu', line: 'Bali produce, with optional wine pairing', venue: 'The Dining Room', btn: 'wa' },
@@ -1183,6 +1197,7 @@ P.mozaic = {
         { id: 'mz6', img: mz('chef'), title: 'Chef Blake Thornley', line: 'Leading the Mozaic kitchen', venue: 'The Dining Room' }
       ],
       deals: [
+        { id: 'mzsd1', img: sbk('feast'), title: 'Members: a free cocktail with the sharing feast', when: 'Every night', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'mzd1', img: mz('wo-lunch'), title: 'Lunch at Mozaic · 6 courses from IDR 1,250,000++', when: 'Thu, Fri & Sat · 1pm', venue: 'Tipple Room', btn: 'wa' },
         { id: 'mzd2', img: mz('cocktails'), title: 'Members: your first cocktail on us in the Tipple Room', when: 'Daily · from 5pm', venue: 'Tipple Room', btn: 'wa' },
         { id: 'mzd3', img: mz('garden'), title: 'Members: dessert in the garden with any tasting menu', when: 'Daily · from 6pm', venue: 'The Dining Room', btn: 'wa' }
@@ -1196,7 +1211,8 @@ P.mozaic = {
           details: 'For one evening only, Spice by Blake joins forces with Bola Bali for a celebration of fire, smoke and seriously good food: smoky pork ribs, urutan hotdogs and bold flavours.', notes: 'Come hungry and bring your favourite people.' }
       ],
       gallery: ['dining', 'tipple', 'tipple2', 'garden', 'couple', 'gazebo', 'chefstable', 'workshop', 'chef', 'chefpan', 'trout', 'wagyu', 'beef', 'duck', 'yolk', 'caviar', 'fish', 'soup', 'plate', 'dessert', 'cocktails', 'cocktail', 'tea', 'ricefields']
-        .map((n, i) => ({ id: 'mzg' + i, img: mz(n), venue: i < 3 ? 'Tipple Room' : i < 6 ? 'Romantic Gazebo' : i < 10 ? "Chef's Table" : 'The Dining Room' })),
+        .map((n, i) => ({ id: 'mzg' + i, img: mz(n), venue: i < 3 ? 'Tipple Room' : i < 6 ? 'Romantic Gazebo' : i < 10 ? "Chef's Table" : 'The Dining Room' }))
+        .concat(['hero', 'room', 'kitchen', 'counter', 'bar', 'skewers', 'ribs', 'curry', 'rolls', 'prawns', 'dessert', 'cocktails'].map((n, i) => ({ id: 'mzsg' + i, img: sbk(n), venue: 'Spice by Blake' }))),
       places: {
         'the dining room': { img: mz('dining'), area: 'Seasonal tasting menus', ig: 'mozaicbali', menus: [MZ_MENU('Seasonal', 'seasonal', 2), MZ_MENU('Botanical', 'botanical', 2), MZ_MENU('Wine', 'wine', 12)] },
         'tipple room': { img: mz('tipple2'), area: 'Cocktails & canapés', ig: 'mozaicbali', menus: [MZ_MENU('Cocktails', 'cocktails', 2)] },
@@ -1220,7 +1236,10 @@ P.spiceblake = {
   venues: [{ name: 'Spice by Blake', area: 'Jl. Monkey Forest, Ubud', wa: SPB_WA, phone: '+62 812 3458 6169', email: 'info@spicebali.com', map: 'https://www.google.com/maps/search/?api=1&query=Spice+by+Blake+Ubud' },
     { name: 'Mozaic', area: 'Jl. Raya Sanggingan, Ubud', opens: '18:00', closes: '22:00', wa: MZ_WA, book: MZ_BOOK, phone: '+62 361 975 768', email: 'info@mozaic-bali.com', map: 'https://www.google.com/maps/search/?api=1&query=Mozaic+Restaurant+Ubud' }],
   contact: { wa: SPB_WA, phone: '+62 812 3458 6169', email: 'info@spicebali.com' },
-  acts: [],
+  acts: [
+    { title: 'Sate night', line: 'Skewers over charcoal at the counter', every: [3], start: '18:00', end: '22:00', venue: 'Spice by Blake', ic: 'food' },
+    { title: 'Lunch at Mozaic', line: 'Six courses in the Tipple Room Kitchen, from 1pm', every: [4, 5, 6], start: '13:00', end: '16:00', venue: 'Mozaic', ic: 'star' }
+  ],
   content: today => {
     const y = year(today);
     return {
@@ -1233,9 +1252,14 @@ P.spiceblake = {
         { id: 'sb3', img: sbk('counter'), title: 'Eat at the counter', line: 'Front row to the open kitchen', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sb4', img: sbk('cocktails'), title: 'Our cocktails', line: 'Indonesian herbs, spices and tropical fruits', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sb5', img: sbk('boat'), title: 'Spice at sea', line: 'Private dining on the water', venue: 'Spice by Blake', btn: 'wa' },
-        { id: 'sb6', img: mz('dining'), title: 'Mozaic · by the same chef', line: 'Fine dining in Ubud since 2001', venue: 'Mozaic', btn: 'book', url: MZ_BOOK }
+        { id: 'sb6', img: mz('dining'), title: 'Mozaic · by the same chef', line: 'Fine dining in Ubud since 2001', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
+        { id: 'sb7', img: mz('tipple'), title: 'Start in the Tipple Room', line: 'Canapés and crafted cocktails', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
+        { id: 'sb8', img: mz('trout'), title: 'Seasonal tasting menu', line: 'Bali produce, with optional wine pairing', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
+        { id: 'sb9', img: mz('chefstable'), title: "Chef's Table in the Workshop", line: 'Watch the team cook in front of you', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
+        { id: 'sb10', img: mz('garden'), title: 'Finish in the garden', line: 'Petit fours under the trees', venue: 'Mozaic', btn: 'book', url: MZ_BOOK }
       ],
       deals: [
+        { id: 'smd1', img: mz('cocktails'), title: 'Members: a cocktail in the Tipple Room on us', when: 'With any tasting menu', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
         { id: 'sbd1', img: sbk('feast'), title: 'Members: a free cocktail with any sharing feast', when: 'Any day', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sbd2', img: sbk('table'), title: 'Group dining · sharing menus for 8+', when: 'Any day · ask us', venue: 'Spice by Blake', btn: 'wa' }
       ],
@@ -1248,7 +1272,8 @@ P.spiceblake = {
           details: 'The Festive Edition of our signature Feed Me menu: 4 courses, 8 dishes shared at the table. Start with a glass of sparkling and let our kitchen take care of the rest. On 24 and 25 December, from 6pm. IDR 588K++ per person, welcome sparkling included.', notes: 'Book your table on WhatsApp.' }
       ],
       gallery: ['hero', 'room', 'kitchen', 'counter', 'bar', 'stairs', 'boat', 'blake', 'grill', 'chefs', 'table', 'feast', 'share', 'skewers', 'ribs', 'curry', 'rolls', 'rice', 'fritters', 'prawns', 'salad', 'chicken', 'dessert', 'cocktails', 'spices', 'boatdish', 'plate']
-        .map((n, i) => ({ id: 'sbg' + i, img: sbk(n), venue: 'Spice by Blake' })),
+        .map((n, i) => ({ id: 'sbg' + i, img: sbk(n), venue: 'Spice by Blake' }))
+        .concat(['dining', 'tipple', 'garden', 'couple', 'gazebo', 'chefstable', 'trout', 'wagyu', 'duck', 'caviar', 'dessert', 'cocktails'].map((n, i) => ({ id: 'smg' + i, img: mz(n), venue: 'Mozaic' }))),
       places: {
         'spice by blake': { img: sbk('room'), area: 'Modern Indonesian · Ubud', ig: 'spicebyblakethornley', menus: [{ name: 'Food & drinks', url: 'https://spicebali.com/our-menu/' }] },
         'mozaic': { img: mz('dining'), area: 'Fine dining · Ubud', ig: 'mozaicbali', other: true, logo: '/demo-guest/p-mz-logo.png', acc: '#1F6B4F', menus: [MZ_MENU('Seasonal', 'seasonal', 2), MZ_MENU('Botanical', 'botanical', 2), MZ_MENU('Wine', 'wine', 12)] }

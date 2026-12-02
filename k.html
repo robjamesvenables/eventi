@@ -637,7 +637,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
   var root = document.getElementById('root');
   // Dark page (Guest page > Colours > Dark): every light card, line and text in this page's own styles gets a dark twin, so all
   // sections and pop-ups follow without being written twice. QR codes, white buttons on photos and menu pictures stay as they are.
-  var darkDone = false, DKBG = '';   // DKBG: the brand's own dark (set from the theme before darkPage runs)
+  var darkDone = false, DKBG = '', THDARK = false;   // DKBG: the brand's own dark (set from the theme before darkPage runs)
   function darkPage(){
     document.documentElement.classList.add('dkm'); if (darkDone) return; darkDone = true;
     var probe = document.createElement('i'); document.body.appendChild(probe); var cache = {};
@@ -917,7 +917,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     document.documentElement.classList.toggle('acc-bright', !!(th.acc && /^#[0-9a-f]{6}$/i.test(th.acc) && (function(n){ return 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255) > 150; })(parseInt(th.acc.slice(1), 16))));
     document.documentElement.classList.toggle('acc-light', !!(th.acc && !th.dark && /^#[0-9a-f]{6}$/i.test(th.acc) && (function(n){ return 0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255) > 195; })(parseInt(th.acc.slice(1), 16))));   // only really pale colours (pastel pink) - gold etc. stay as they are
     if (th.pg) rs.setProperty('--pg', th.pg);
-    if (th.dark) { DKBG = /^#[0-9a-f]{6}$/i.test(th.dkbg || '') ? th.dkbg : ''; rs.setProperty('--pg', DKBG || '#0A0A0A'); if (th.acc) rs.setProperty('--acc-ink', light(th.acc) ? '#111111' : '#FFFFFF'); darkPage(); } else document.documentElement.classList.remove('dkm');
+    THDARK = !!th.dark; if (th.dark) { DKBG = /^#[0-9a-f]{6}$/i.test(th.dkbg || '') ? th.dkbg : ''; rs.setProperty('--pg', DKBG || '#0A0A0A'); if (th.acc) rs.setProperty('--acc-ink', light(th.acc) ? '#111111' : '#FFFFFF'); darkPage(); } else document.documentElement.classList.remove('dkm');
     (function(){ var t = th.top || '', pg = th.dark ? (/^#[0-9a-f]{6}$/i.test(th.dkbg || '') ? th.dkbg : '#0A0A0A') : (th.pg || '#F5F4F0'), ok = /^#[0-9a-f]{6}$/i;
       var near = ok.test(t) && ok.test(pg) && light(t) && [16, 8, 0].reduce(function(a, sh){ var c = (parseInt(t.slice(1), 16) >> sh & 255) - (parseInt(pg.slice(1), 16) >> sh & 255); return a + c * c; }, 0) < 1600;
       document.documentElement.classList.toggle('top-pg', !!near);
@@ -1417,6 +1417,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       GAL = {}; galN = 0; bigRv = false; curKey = key || '';
       root.innerHTML = (!many ? singleHtml() : key ? placeHtml(key) : homeHtml()) + bookBar(many ? key : '') + sheet + '<div class="lb" id="lb"></div>';
       var pk = many && key ? (placeOf(key) || {}) : {}, pa = /^#[0-9a-f]{6}$/i.test(pk.acc || '') ? pk.acc : '', pq = pa ? parseInt(pa.slice(1), 16) : 0;   // an other venue's own colour also on its Book / Contact bar
+      if (THDARK) { var lt = !!pk.light, de = document.documentElement; de.classList.toggle('dkm', !lt); de.classList.toggle('vlight', lt); de.style.setProperty('--pg', lt ? '#F7F3EE' : (DKBG || '#0A0A0A')); }   // a dark app's daytime venue (e.g. a gelato bar) can open in light mode
       if (pa) { root.style.setProperty('--acc', pa); root.style.setProperty('--acc-ink', (0.299 * (pq >> 16) + 0.587 * ((pq >> 8) & 255) + 0.114 * (pq & 255)) > 165 ? '#111111' : '#FFFFFF'); } else { root.style.removeProperty('--acc'); root.style.removeProperty('--acc-ink'); }
       document.body.classList.toggle('inplace', !!key);
       document.body.classList.toggle('ownacc', !!pa);   // Robbie 28 Nov: an other venue in its own colour shows none of the main brand's colour (Contact goes neutral)

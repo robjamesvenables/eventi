@@ -1410,7 +1410,7 @@ P.boyncow = {
         .concat(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((n, i) => ({ id: 'gbg' + i, img: gb(n), venue: 'The Grumpy Butcher' }))),
       places: {
         "boy'n'cow": { menus: [{ name: 'Food', url: 'https://boyncow.com/food/' }, { name: 'Drinks', url: 'https://boyncow.com/drinks/' }, { name: 'Cocktails', url: 'https://boyncow.com/about/cocktails/' }, { name: 'Wines', url: 'https://boyncow.com/wines/' }], img: bn('front'), area: 'Meat boutique · Seminyak', ig: 'boyncow' },
-        'luca': { menus: [{ name: 'Food', url: 'https://lucabali.com/food/' }, { name: 'Drinks', url: 'https://lucabali.com/drinks/' }, { name: 'Wine', url: 'https://lucabali.com/wine/' }], img: lc('cellar'), area: 'Tuscan steakhouse · Sanur', ig: 'lucabali.sanur', other: true, acc: '#B8875A', logo: '/demo-guest/p-luca-logo-w-sq.png' },
+        'luca': { menus: [{ name: 'Food', url: 'https://lucabali.com/food/' }, { name: 'Drinks', url: 'https://lucabali.com/drinks/' }, { name: 'Wine', url: 'https://lucabali.com/wine/' }], img: lc('front'), area: 'Tuscan steakhouse · Sanur', ig: 'lucabali.sanur', other: true, acc: '#B8875A', logo: '/demo-guest/p-luca-logo-w-sq.png' },
         'the grumpy butcher': { menus: [{ name: 'Food', url: 'https://thegrumpybutcher.com/our-food/' }, { name: 'Drinks', url: 'https://thegrumpybutcher.com/our-drinks/' }, { name: 'Wines', url: 'https://thegrumpybutcher.com/our-wines/' }], img: gb('garden'), area: 'Smokehouse BBQ · Petitenget', ig: 'thegrumpybutcher', other: true, acc: '#B5452B', logo: '/demo-guest/p-gb-logo-w-sq.png' }
       }
     };

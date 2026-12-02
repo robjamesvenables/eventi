@@ -1340,9 +1340,86 @@ P.ulu = {
   }
 };
 
-const CODES = { U4LUCH: 'ulu', S2NSET: 'sunset', S3NJAB: 'senja', K8SNGA: 'sangsaka', B6PADL: 'bpa', S8HLTR: 'shelter', T7RNSB: 'trans', '5NKGZJ': 'trans', S4DK7R: 'sundari', M3SNRY: 'masonry', L5UMAB: 'luma', B7RNCH: 'brunch', L7LASQ: 'lolas', K2DETA: 'kudeta', S9LTLK: 'kudeta', S3EAST: 'southeast', M6MSAN: 'mamasan', M8ZAIC: 'mozaic', S6PBLK: 'spiceblake', T6RSBY: 'transsby', L1LATS: 'lilates' };   // L5UMAB = Luma keyring: its own Luma demo (different owners from Sangsaka)   // 5NKGZJ = the printed sample card, shown as Trans for the GM demo
+// Boy'N'Cow group (Ashley): Boy'N'Cow Seminyak is the main venue, LUCA (Sanur) and The Grumpy Butcher (Petitenget) are Other venues.
+// Photos from their Instagram / sites (Robbie sent screenshots 2 Dec). Perks, deals and dates are made up for the demo.
+const bn = n => '/demo-guest/p-bnc-' + n + '.jpg';
+const lc = n => '/demo-guest/p-luca-' + n + '.jpg';
+const gb = n => '/demo-guest/p-gb-' + n + '.jpg';
+const BNC_WA = '6282144716526', LUCA_WA = '6281999778886', GB_WA = '6281802227777';
+const BNC_BOOK = 'https://www.chope.co/bali-restaurants/restaurant/boy-n-cow-seminyak';
+const GB_BOOK = 'https://www.chope.co/bali-restaurants/restaurant/the-grumpy-butcher-seminyak';
+const LUCA_BOOK = 'https://www.chope.co/bali-restaurants/restaurant/luca-sanur';
+P.boyncow = {
+  brand: "Boy'N'Cow", logo: '/demo-guest/p-bnc-logo-sq.png', icon: '/demo-guest/p-bnc-icon', first: 'Ashley', tier: 'member', visits: 7, since: 2024, favourite: "Boy'N'Cow",
+  perks: ['15% off food and drinks', "Members' happy hour in the lounge, 5-7pm daily", 'Priority booking and the best tables', '2-for-1 cocktails on Tuesdays', '10% off any bottle of wine', '10% off gift vouchers'],
+  perkIcons: ['pct', 'cocktail', 'star', 'glass', 'glass', 'gift'],
+  reward: { target: 10, text: '1kg USDA tomahawk for the table' },
+  venues: [
+    { name: "Boy'N'Cow", area: 'Jl. Raya Kerobokan 138, Seminyak', opens: '12:00', closes: '23:00', wa: BNC_WA, phone: '+62 361 934 8468', email: 'info@boyncow.com', book: BNC_BOOK, map: 'https://www.google.com/maps/search/?api=1&query=Boy%27N%27Cow+Seminyak' },
+    { name: 'LUCA', area: 'Jl. Danau Tamblingan 156, Sanur', opens: '12:00', closes: '23:00', wa: LUCA_WA, phone: '+62 361 958 0889', email: 'info@lucabali.com', book: LUCA_BOOK, map: 'https://www.google.com/maps/search/?api=1&query=LUCA+Sanur+Bali' },
+    { name: 'The Grumpy Butcher', area: 'Jl. Petitenget 21A, Seminyak', opens: '12:00', closes: '23:00', wa: GB_WA, email: 'info@thegrumpybutcher.com', book: GB_BOOK, map: 'https://www.google.com/maps/search/?api=1&query=The+Grumpy+Butcher+Bali' }
+  ],
+  contact: { wa: BNC_WA, phone: '+62 361 934 8468' },
+  acts: [
+    { title: 'Negroni hour in the lounge', line: '20-day barrel-aged Negroni, upstairs', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: "Boy'N'Cow", ic: 'drinks' },
+    { title: 'Whisky and cigars', line: 'Single malts in the mezzanine lounge', every: [5, 6], start: '20:00', end: '23:00', venue: "Boy'N'Cow", ic: 'drinks' },
+    { title: 'Golden hour aperitivo', line: 'Spritz and small plates in Sanur', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: 'LUCA', ic: 'drinks' },
+    { title: 'Sunset in the garden', line: 'Cold beer on tap, rice-field views', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: 'The Grumpy Butcher', ic: 'drinks' },
+    { title: 'Smokehouse Sunday', line: 'Brisket, ribs and sausages for the table', every: [0], start: '12:00', end: '17:00', venue: 'The Grumpy Butcher', ic: 'food' }
+  ],
+  content: today => {
+    const y = year(today);
+    return {
+      theme: { top: '#14100D', acc: '#C8823C', dark: true }, video: '/demo-guest/p-bnc-film.mp4', videoTall: true,
+      gift: { on: true, title: 'Give a steak dinner', line: "Give someone a night at Boy'N'Cow. Tell us the amount and who it is for.", to: BNC_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
+      slides: [
+        { id: 'bn1', img: bn('lounge'), title: 'The cocktail lounge', line: 'Single malts, cigars and handcrafted cocktails upstairs', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'bn2', img: bn('17'), title: 'Dry-aged on site', line: 'At least 30 days in our own dry-age room', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'bn3', img: bn('4'), title: 'A cut made for the table', line: 'Stockyard Gold porterhouse, charcoal grilled', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'bn4', img: bn('12'), title: "Bali's first meat boutique", line: 'Brick, leather and steel since 2017', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'bn5', img: bn('ck2'), title: 'Rosella Margarita', line: 'One of the lounge favourites', venue: "Boy'N'Cow", btn: 'wa' },
+        { id: 'lc1', img: lc('cellar'), title: 'The wine cellar', line: 'Old World classics and New World gems', venue: 'LUCA', btn: 'book', url: LUCA_BOOK },
+        { id: 'lc2', img: lc('5'), title: 'Tomahawk for the table', line: 'With sides you order but never finish', venue: 'LUCA', btn: 'book', url: LUCA_BOOK },
+        { id: 'lc3', img: lc('9'), title: 'Dry-aged, tagged and tracked', line: 'Every cut has its own beef tag', venue: 'LUCA', btn: 'book', url: LUCA_BOOK },
+        { id: 'lc4', img: lc('4'), title: 'Surf and turf', line: 'Tenderloin and king prawns', venue: 'LUCA', btn: 'book', url: LUCA_BOOK },
+        { id: 'lc5', img: lc('6'), title: 'Twenty days in American oak', line: 'Our barrel-aged Negroni', venue: 'LUCA', btn: 'wa' },
+        { id: 'gb1', img: gb('garden'), title: 'Dinner by the rice fields', line: 'Garden tables, cold beer and the sunset', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK },
+        { id: 'gb2', img: gb('9'), title: 'Straight off the fire', line: 'Steaks and skewers on the live grill', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK },
+        { id: 'gb3', img: gb('8'), title: 'Smokehouse platter', line: 'Brisket, ribs, wings and sausages', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK },
+        { id: 'gb4', img: gb('12'), title: 'AUS beef burger', line: 'Ground in-house, grumpy sauce, steak chips', venue: 'The Grumpy Butcher', btn: 'wa' },
+        { id: 'gb5', img: gb('3'), title: 'Oysters on ice', line: 'Ponzu citrus and lemon', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK }
+      ],
+      deals: [
+        { id: 'bnd1', img: bn('ck3'), title: 'Members: cocktails 2 for 1', when: 'Tuesdays · all night', venue: "Boy'N'Cow" },
+        { id: 'bnd2', img: bn('11'), title: 'Members: 10% off any bottle with your steak', when: 'Every night', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'lcd1', img: lc('7'), title: 'Golden hour aperitivo · Rp 125k', when: 'Daily · 5–7pm', venue: 'LUCA', btn: 'wa' },
+        { id: 'gbd1', img: gb('2'), title: 'Members: 10% of your bill back to spend next time', when: 'Every visit', venue: 'The Grumpy Butcher' }
+      ],
+      events: [
+        { id: 'bne1', img: bn('3'), title: "Winemaker's dinner", line: 'Five courses, five wines', date: addDays(today, 9), time: '19:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK, hl: true,
+          details: 'Five courses from the grill, each paired with a wine from our list.', price: 'Set menu, paired wines', notes: 'Members get first pick of tables.' },
+        { id: 'bne2', img: bn('14'), title: 'Christmas Eve dinner', line: 'Dry-aged cuts and all the trimmings', date: y + '-12-24', time: '18:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'lce1', img: lc('12'), title: 'Bordeaux night', line: 'Four Grand Cru Classé wines with dry-aged beef', date: addDays(today, 12), time: '19:00', time2: '23:00', venue: 'LUCA', btn: 'wa',
+          details: 'Château Montrose, Malescot St. Exupéry, Lynch-Bages and Pontet-Canet, poured with dry-aged cuts from the grill.' },
+        { id: 'gbe1', img: gb('5'), title: "Butcher's table", line: 'Pick your cut, watch it go on the fire', date: addDays(today, 6), time: '18:30', time2: '22:30', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK,
+          details: 'Our butchers walk you through the cuts, then cook yours on the live grill.' },
+        { id: 'bne3', img: bn('lounge'), title: "New Year's Eve", line: 'Dinner downstairs, the party upstairs', date: y + '-12-31', time: '18:00', time2: '01:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK }
+      ],
+      gallery: ['1', '2', '6', '7', '8', '9', '10', '13', '14', '15', 'ck1', 'ck3'].map((n, i) => ({ id: 'bng' + i, img: bn(n), venue: "Boy'N'Cow" }))
+        .concat(['1', '2', '3', '7', '8', '10', '11', '13', '14', '15', '16', 'bar'].map((n, i) => ({ id: 'lcg' + i, img: lc(n), venue: 'LUCA' })))
+        .concat(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((n, i) => ({ id: 'gbg' + i, img: gb(n), venue: 'The Grumpy Butcher' }))),
+      places: {
+        "boy'n'cow": { img: bn('front'), area: 'Meat boutique · Seminyak', ig: 'boyncow' },
+        'luca': { img: lc('cellar'), area: 'Tuscan steakhouse · Sanur', ig: 'lucabali.sanur', other: true, light: true, acc: '#6A4028', logo: '/demo-guest/p-luca-logo-w-sq.png' },
+        'the grumpy butcher': { img: gb('garden'), area: 'Smokehouse BBQ · Petitenget', ig: 'thegrumpybutcher', other: true, acc: '#B5452B', logo: '/demo-guest/p-gb-logo-w-sq.png' }
+      }
+    };
+  }
+};
+
+const CODES = { B2NCOW: 'boyncow', U4LUCH: 'ulu', S2NSET: 'sunset', S3NJAB: 'senja', K8SNGA: 'sangsaka', B6PADL: 'bpa', S8HLTR: 'shelter', T7RNSB: 'trans', '5NKGZJ': 'trans', S4DK7R: 'sundari', M3SNRY: 'masonry', L5UMAB: 'luma', B7RNCH: 'brunch', L7LASQ: 'lolas', K2DETA: 'kudeta', S9LTLK: 'kudeta', S3EAST: 'southeast', M6MSAN: 'mamasan', M8ZAIC: 'mozaic', S6PBLK: 'spiceblake', T6RSBY: 'transsby', L1LATS: 'lilates' };   // L5UMAB = Luma keyring: its own Luma demo (different owners from Sangsaka)   // 5NKGZJ = the printed sample card, shown as Trans for the GM demo
 // Mavis Club network: each of the guest's other venues as a logo tile (their colour, logo, how long they've been a member there)
-const KEY_CODE = { ulu: 'U4LUCH', sunset: 'S2NSET', senja: 'S3NJAB', sangsaka: 'K8SNGA', bpa: 'B6PADL', shelter: 'S8HLTR', trans: 'T7RNSB', sundari: 'S4DK7R', masonry: 'M3SNRY', luma: 'L5UMAB', brunch: 'B7RNCH', lolas: 'L7LASQ', kudeta: 'K2DETA', southeast: 'S3EAST', mamasan: 'M6MSAN', mozaic: 'M8ZAIC', spiceblake: 'S6PBLK', transsby: 'T6RSBY', lilates: 'L1LATS' };
+const KEY_CODE = { boyncow: 'B2NCOW', ulu: 'U4LUCH', sunset: 'S2NSET', senja: 'S3NJAB', sangsaka: 'K8SNGA', bpa: 'B6PADL', shelter: 'S8HLTR', trans: 'T7RNSB', sundari: 'S4DK7R', masonry: 'M3SNRY', luma: 'L5UMAB', brunch: 'B7RNCH', lolas: 'L7LASQ', kudeta: 'K2DETA', southeast: 'S3EAST', mamasan: 'M6MSAN', mozaic: 'M8ZAIC', spiceblake: 'S6PBLK', transsby: 'T6RSBY', lilates: 'L1LATS' };
 const club = (list, who) => list.map(c => { const v = P[c.key]; if (!v) return null; const t = (v.content('2026-01-01').theme) || {};
   return { name: v.brand, logo: v.logo, top: t.top || '#0F1E2E', area: (v.venues[0] || {}).area || '', since: c.since || '', visits: c.visits || 0,
     href: '/k/' + KEY_CODE[c.key] + '?n=' + encodeURIComponent(String(who || '').split(' ')[0]) }; }).filter(Boolean);

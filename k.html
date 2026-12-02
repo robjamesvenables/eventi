@@ -102,7 +102,7 @@ html.acc-bright:not(.top-light) .brand small{color:var(--acc)}   /* a bright but
 .day{flex:0 0 172px;min-height:104px;background:white;border-radius:16px;padding:14px 14px;box-shadow:0 1px 3px rgba(15,30,46,.07)}
 .day .d{font-size:11px;font-weight:900;letter-spacing:1px;color:#94A3B8}
 /* This week stands out (Robbie 2 Dec): a soft tint of the venue's own colour, day in that colour */
-.day{background:color-mix(in srgb,var(--acc,#0D9488) 26%,#fff);box-shadow:none}.day .d{filter:brightness(.8)}.day .d{color:var(--acc,#0D9488)}.day small{color:#475569}html.acc-light .day .d{color:#0F1E2E}html.dkm .day{background:color-mix(in srgb,var(--acc,#0D9488) 35%,#151515)!important}html.dkm .day .d{color:color-mix(in srgb,var(--acc,#0D9488) 55%,#fff)!important}
+.day{background:color-mix(in srgb,var(--acc,#0D9488) 26%,#fff);box-shadow:none}.day .d{filter:brightness(.8)}.day .d{color:var(--acc,#0D9488)}.day small{color:#475569}html.acc-light .day .d{color:#0F1E2E}.day.today .d::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}html.dkm .day{background:color-mix(in srgb,var(--acc,#0D9488) 35%,#151515)!important}html.dkm .day .d{color:color-mix(in srgb,var(--acc,#0D9488) 55%,#fff)!important}
 .day b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;font-weight:900;margin-top:6px;line-height:1.25;letter-spacing:-.2px}
 .day small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#64748B;margin-top:4px;line-height:1.35}
 .day .v{display:inline-block;margin-top:8px;font-size:10px;font-weight:800;color:#0F766E;background:#E0F5F2;border-radius:6px;padding:2px 6px}
@@ -1101,14 +1101,15 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       var tnSpan = function(e){ var p = String(e.time || '').split(' - '); var a = tHr(p[0]), b = tHr(p[1]); if (b !== null && a !== null && b <= a) b += 24; return [a, b]; };
       // Anything starting before 5pm makes it "Today" (a lunch deal isn't "tonight"); on-now items say so
       var tnDay = d.kind === 'padel' || tn.some(function(e){ var a = tnSpan(e)[0]; return a !== null && a < 17; });
-      if (tn.length || wk.length) S.tonight = (tn.length ? '<div class="sec"><div class="lab">' + (tnDay ? 'Today' : 'Tonight') + '</div>' + tn.map(function(e){
+      // One row, "This week" (Robbie 2 Dec): today's regular things first, marked TODAY / ON NOW, then the rest of the week - no separate Today section
+      if (tn.length || wk.length) S.tonight = '<div class="sec"><div class="lab">This week</div><div class="days">' +
+        tn.map(function(e){
           var sp = tnSpan(e), on = sp[0] !== null && sp[1] !== null && nowHr >= sp[0] && nowHr < sp[1];
-          return '<div class="tn"><span class="tag">' + (on ? 'ON NOW' : e.time ? 'FROM ' + esc(e.time.split(' - ')[0]).toUpperCase() : (tnDay ? 'TODAY' : 'TONIGHT')) + '</span><h3 translate="no">' + esc(e.title) + '</h3><div class="meta">' + esc(key ? e.time : [e.venue, e.time].filter(Boolean).join(' · ')) + '</div>' +
-            (e.sub ? '<div class="sub">' + (e.ic === 'none' ? '' : '<i>' + svg(ACT_IC[e.ic] || (d.kind === 'padel' ? I.ball : I.music), 16) + '</i>') + esc(e.sub) + '</div>' : '') + '</div>';
-        }).join('') + '</div>' : '') +
-        (wk.length ? '<div class="sec"><div class="lab">This week</div><div class="days">' + wk.map(function(e){
+          return '<div class="day today"><div class="d">' + (on ? 'ON NOW' : 'TODAY') + '</div><b translate="no">' + esc(e.title) + '</b><small>' + esc(e.sub || '') + (e.time ? (e.sub ? ' · ' : '') + esc(e.time.split(' - ')[0]) : '') + '</small></div>';
+        }).join('') +
+        wk.map(function(e){
           return '<div class="day"><div class="d">' + esc(e.day) + '</div><b translate="no">' + esc(e.title) + '</b><small>' + esc(e.sub) + (e.time ? ' · ' + esc(e.time.split(' - ')[0]) : '') + '</small></div>';
-        }).join('') + '</div></div>' : '');
+        }).join('') + '</div></div>';
       if (dl.length) S.deals = '<div class="sec"><div class="lab">Daily deals</div>' + dl.map(function(x){
         return '<div class="deal">' + pic(x.img, x.title) + '<div class="x"><b>' + esc(x.title) + '</b>' + (x.perk ? '<div class="evdl dlb">' + discBadge(x) + '</div>' : '') + (x.when ? '<span class="dw">' + svg('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', 14) + '<em>' + esc(x.when) + '</em></span>' : '') + (!x.venue && d.venues && d.venues.length > 1 ? '<small>At all our places</small>' : '') + '</div></div>';
       }).join('') + '</div>';

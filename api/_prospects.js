@@ -1398,7 +1398,7 @@ P.boyncow = {
       events: [
         { id: 'bne1', img: bn('3'), title: "Winemaker's dinner", line: 'Five courses, five wines', date: addDays(today, 9), time: '19:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK, hl: true,
           details: 'Five courses from the grill, each paired with a wine from our list.', price: 'Set menu, paired wines', notes: 'Members get first pick of tables.' },
-        { id: 'bne2', img: bn('2'), title: 'Christmas Eve dinner', line: 'Dry-aged cuts and all the trimmings', date: y + '-12-24', time: '18:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
+        { id: 'bne2', img: bn('xmas'), title: 'Christmas Eve dinner', line: 'Dry-aged cuts and all the trimmings', date: y + '-12-24', time: '18:00', time2: '23:00', venue: "Boy'N'Cow", btn: 'book', url: BNC_BOOK },
         { id: 'lce1', img: lc('12'), title: 'Bordeaux night', line: 'Four Grand Cru Classé wines with dry-aged beef', date: addDays(today, 12), time: '19:00', time2: '23:00', venue: 'LUCA', btn: 'wa',
           details: 'Château Montrose, Malescot St. Exupéry, Lynch-Bages and Pontet-Canet, poured with dry-aged cuts from the grill.' },
         { id: 'gbe1', img: gb('5'), title: "Butcher's table", line: 'Pick your cut, watch it go on the fire', date: addDays(today, 6), time: '18:30', time2: '22:30', venue: 'The Grumpy Butcher', btn: 'book', url: GB_BOOK,

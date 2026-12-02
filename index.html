@@ -2476,7 +2476,7 @@ body:not(.mv-demo) #ms-demoqr-btn{display:none!important}
 .gp-vnew input{width:100%;box-sizing:border-box;font:600 16px Inter,sans-serif;padding:12px;border:1.5px solid #CBD5E1;border-radius:12px}.gp-vnew input:focus{outline:0;border-color:#0D9488;box-shadow:0 0 0 3px #CCFBF1}
 .gp-vnb{display:flex;justify-content:flex-end;gap:8px}.gp-vnb button{border:0;border-radius:10px;padding:11px 18px;font:800 14px Inter,sans-serif;cursor:pointer}.gp-vnb .no{background:#F1F5F9;color:#334155}.gp-vnb .go{background:#0F1E2E;color:#fff}.gp-vnb .del{background:#DC2626;color:#fff}.gp-vnb button:disabled{opacity:.6}
 .gp-vleft{color:#B45309;font-weight:800}.gp-voth{color:#7C3AED;font-weight:700}.gp-it.gp-vjust{border-color:#0D9488;background:#F0FDFA}
-.gp-vhd{padding:14px 16px 12px}.gp-vback{display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:#0F766E;font:800 13.5px Inter,sans-serif;cursor:pointer;padding:4px 0;margin-bottom:6px}
+.gp-vhd{padding:14px 16px 12px;position:relative}.gp-vdelt{position:absolute;right:14px;top:12px;display:inline-flex;align-items:center;gap:5px;border:1.5px solid #FECACA;background:#FEF2F2;color:#DC2626;font:800 12.5px Inter,sans-serif;padding:6px 11px;border-radius:9px;cursor:pointer}.gp-vdelt:hover{background:#FEE2E2}.gp-vback{display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:#0F766E;font:800 13.5px Inter,sans-serif;cursor:pointer;padding:4px 0;margin-bottom:6px}
 .gp-vhd>b{display:block;font-size:20px;font-weight:900;letter-spacing:-.3px;color:#0F1E2E}.gp-vhd>small{display:block;font-size:12.5px;color:#64748B;font-weight:600;margin-top:2px}
 .gp-vbar{height:6px;border-radius:3px;background:#E2E8F0;margin-top:10px;overflow:hidden}.gp-vbar i{display:block;height:100%;background:#0D9488;border-radius:3px;transition:width .3s}
 .gp-vst{border:1.5px solid #E2E8F0;border-radius:12px;overflow:hidden}.gp-vst.on{border-color:#0D9488;background:#F0FDFA}
@@ -25891,13 +25891,13 @@ function gpVenueSetupHtml(name){
   const esc1 = gpEsc(name.replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
   const kind = GPE.tab === name ? gpTabKind(name) : '';
   return `<div class="gp-sec gp-vs${kind ? ' k-' + kind : ''}"><div class="gp-vhd">${kind ? '' : `<button type="button" class="gp-vback" onclick="gpVenueBack()">${gpIc(GPI.back, 15)}Back</button>`}
+      ${mgr && !GPE.vrm ? `<button type="button" class="gp-vdelt" onclick="GPE.vrm=true;gpRender()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>Remove</button>` : ''}
       <b>${gpEsc(name)}</b><small>${kind === 'venue' ? 'Other venue · one full page · ' : kind === 'explore' ? (gpIsAddr(name) ? 'Pick your ' : 'Inside ') + gpEsc(gpBrandName(gpPlaceLists())) + ' · ' : ''}${n} of ${tot} done · guests see it as you go</small><div class="gp-vbar"><i style="width:${Math.round(n / tot * 100)}%"></i></div></div>
-    <div class="gp-body">${GP_VSTEPS.filter(x => gpVKeys().includes(x[0])).map(row).join('')}
+    <div class="gp-body">${mgr && GPE.vrm ? `<div class="gp-vrm"><b>Remove ${gpEsc(name)}?</b><small>It comes off the guest page. Members and their visits are kept.</small><div class="gp-vnb"><button type="button" class="no" onclick="GPE.vrm=false;gpRender()">Keep it</button><button type="button" class="del" onclick="gpVenueRemove()">Yes, remove</button></div></div>` : ''}${GP_VSTEPS.filter(x => gpVKeys().includes(x[0])).map(row).join('')}
       ${n === tot ? `<div class="gp-vready">${gpEsc(name)} is ready ${ck}</div>` : ''}
       <input type="file" id="gp-vs-file" accept="image/*" hidden onchange="gpVenuePhoto(this)">
       <div class="gp-vmore"><button type="button" onclick="gpPlaceForm('${esc1}')">More details<small>Phone, email, Instagram, Google reviews, About</small></button></div>
-      ${mgr ? (GPE.vrm ? `<div class="gp-vrm"><b>Remove ${gpEsc(name)}?</b><small>It comes off the guest page. Members and their visits are kept.</small><div class="gp-vnb"><button type="button" class="no" onclick="GPE.vrm=false;gpRender()">Keep it</button><button type="button" class="del" onclick="gpVenueRemove()">Yes, remove</button></div></div>`
-        : `<button type="button" class="gp-vdel" onclick="GPE.vrm=true;gpRender()">Remove ${gpEsc(name)}</button>`) : ''}</div></div>`;
+      </div></div>`;
 }
 
 // ── Tabs (Robbie 25 Nov): one tab per place. Main = your main venue (everything, as before). Explore = parts of the main venue

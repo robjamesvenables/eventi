@@ -834,7 +834,8 @@ P.kudeta = {
   contact: { ig: 'kudetabali', wa: '6285938315117', phone: '+62 361 736969', email: 'reservations@kudeta.com' },
   acts: [
     { title: 'Sunset sessions', line: 'DJs on the lawn as the sun goes down', every: [0, 1, 2, 3, 4, 5, 6], start: '16:00', end: '20:00', venue: 'Ku De Ta', ic: 'music' },
-    { title: 'Weekend brunch', line: 'Long, lazy and by the ocean', every: [0, 6], start: '09:00', end: '13:00', venue: 'Ku De Ta', ic: 'food' }
+    { title: 'Weekend brunch', line: 'Long, lazy and by the ocean', every: [0, 6], start: '09:00', end: '13:00', venue: 'Ku De Ta', ic: 'food' },
+    { title: 'Steak night', line: 'Dry-aged cuts carved at the table', every: [4], start: '18:00', end: '23:00', venue: 'Saltlick', ic: 'food' }
   ],
   content: today => {
     const y = year(today);
@@ -846,8 +847,12 @@ P.kudeta = {
         { id: 'kd2', img: kd('sunset'), title: 'Bali\'s best sunset', line: 'Every night, front row', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
         { id: 'kd3', img: kd('cheers'), title: 'Bubbles by the pool', line: 'Under the red umbrellas', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
         { id: 'kd4', img: kd('sushi'), title: 'Sushi with a sea view', line: 'Fresh from the kitchen', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
+        { id: 'kd4b', img: kd('pool'), title: 'Pool day, all day', line: 'Book a daybed and stay for sunset', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
         { id: 'kd5', img: sl('ig4'), title: 'Saltlick · a modern steakhouse', line: 'Built on fire, flavour and dry-aged beef', venue: 'Saltlick', btn: 'wa' },
-        { id: 'kd6', img: sl('terrace'), title: 'Saltlick sunset terrace', line: 'Golden hour, a cocktail and the ocean', venue: 'Saltlick', btn: 'wa' }
+        { id: 'kd6', img: sl('terrace'), title: 'Saltlick sunset terrace', line: 'Golden hour, a cocktail and the ocean', venue: 'Saltlick', btn: 'wa' },
+        { id: 'kd7', img: sl('tbone'), title: 'The T-bone', line: 'Dry-aged and cooked over fire', venue: 'Saltlick', btn: 'wa' },
+        { id: 'kd8', img: sl('cuts'), title: 'Pick your cut', line: 'Our butcher will talk you through it', venue: 'Saltlick', btn: 'wa' },
+        { id: 'kd9', img: sl('mule'), title: 'Cocktails with a view', line: 'Above Seminyak beach', venue: 'Saltlick', btn: 'wa' }
       ],
       deals: [   // real promotions from kudeta.com
         { id: 'kdd1', img: kd('tray'), title: 'Orange Hour · 4 Aperol Spritz Rp 700k', when: 'Mon–Wed · 12–3pm', venue: 'Ku De Ta' },
@@ -858,6 +863,8 @@ P.kudeta = {
         { id: 'kdd6', img: sl('martini'), title: 'Martini happy hour · classic, dirty, espresso', when: 'Nightly', venue: 'Saltlick' }
       ],
       events: [   // real events from kudeta.com
+        { id: 'kse1', img: sl('wagyu'), title: 'Wagyu and wine night', line: 'Four courses of wagyu, paired wines', date: addDays(today, 7), time: '19:00', time2: '23:00', venue: 'Saltlick', btn: 'wa',
+          details: 'A four-course wagyu menu from the grill, each course paired with a wine.', notes: 'Members get first pick of tables.' },
         { id: 'kde1', img: kd('friends'), title: 'Sunday Market', line: 'Makers, food and cocktails on the beach', date: nextDow(today, 0), time: '10:00', time2: '16:00', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK, hl: true,
           details: 'Every Sunday Ku De Ta turns into a beachfront market: restaurants, artisan makers, local brands, family activities and signature cocktails.', notes: 'Members skip the queue at the door.' },
         { id: 'kde2', img: kd('brunch'), title: 'Ku De Ta Christmas Lunch', line: 'A long lunch by the ocean', date: y + '-12-25', time: '12:00', time2: '16:00', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },

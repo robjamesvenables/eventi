@@ -763,7 +763,9 @@ P.lolas = {
   ],
   contact: { wa: LO_WA, phone: '+62 815 7306 1887' },
   acts: [
-    { title: 'DJs and margaritas', line: 'Weekend nights', every: [5, 6], start: '21:00', end: '00:00', venue: "Lola's Canggu", ic: 'party' }
+    { title: 'DJs and margaritas', line: 'Weekend nights', every: [5, 6], start: '21:00', end: '00:00', venue: "Lola's Canggu", ic: 'party' },
+    { title: 'Margarita happy hour', line: '2 for 1 margaritas', every: [0, 1, 2, 3, 4, 5, 6], start: '16:00', end: '18:00', venue: "Lola's Uluwatu", ic: 'drinks' },
+    { title: 'Sunset tacos', line: 'Tacos and a Tamarindo Sour as the sun goes down', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: "Lolita's Uluwatu", ic: 'food' }
   ],
   content: today => {
     const y = year(today);
@@ -771,13 +773,20 @@ P.lolas = {
       theme: { top: '#141414', acc: '#C9837C', dark: true }, video: '/demo-guest/p-lolas-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'Tacos on me', line: "A Lola's voucher for someone who loves a margarita. Tell us the amount and who it is for.", to: LO_WA, amounts: [300000, 500000, 1000000], max: 3000000 },
       slides: [
-        { id: 'ls1', img: lo('tacos'), title: 'Tacos, tequila, good times', line: 'Canggu and Uluwatu', venue: "Lola's Canggu", btn: 'wa' },
+        { id: 'ls1', img: lo('tacos'), title: 'Tacos, tequila, good times', line: 'Canggu and Uluwatu', btn: 'wa' },
         { id: 'ls2', img: lo('margaritas'), title: '2 for 1 margaritas', line: 'Happy hour, every day', venue: "Lola's Uluwatu", btn: 'wa' },
         { id: 'ls3', img: lo('burrito'), title: 'Burritos the size of your arm', line: 'Made fresh, all day', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'ls4', img: lo('dj'), title: 'Weekend nights at Lola’s', line: 'DJs, tequila, dancing', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'ls5', img: lo('spread'), title: 'Bring the whole crew', line: 'Big tables, sharing plates', venue: "Lola's Canggu", btn: 'wa' },
+        { id: 'ls5b', img: lo('ribs'), title: 'Slow cooked ribs', line: 'Sticky, smoky, for sharing', venue: "Lola's Canggu", btn: 'wa' },
+        { id: 'lsu1', img: lo('chicken'), title: 'Chicken off the grill', line: 'Chipotle, lime and fresh tortillas', venue: "Lola's Uluwatu", btn: 'wa' },
+        { id: 'lsu2', img: lo('prawns'), title: 'Garlic prawns', line: 'Big plates for the table', venue: "Lola's Uluwatu", btn: 'wa' },
+        { id: 'lsu3', img: lo('quesadilla'), title: 'Quesadillas till late', line: 'Open every night till midnight', venue: "Lola's Uluwatu", btn: 'wa' },
         { id: 'ls6', img: '/demo-guest/p-lolita-margarita.jpg', title: "Lolita's Uluwatu", line: 'Ocean-to-table tacos over the Race Tracks wave', venue: "Lolita's Uluwatu", btn: 'wa' },
-        { id: 'ls7', img: '/demo-guest/p-lolita-fish.jpg', title: 'Catch of the day, Veracruz style', line: "Chef Mauricio's November especiales", venue: "Lolita's Uluwatu", btn: 'wa' }
+        { id: 'ls7', img: '/demo-guest/p-lolita-fish.jpg', title: 'Catch of the day, Veracruz style', line: "Chef Mauricio's November especiales", venue: "Lolita's Uluwatu", btn: 'wa' },
+        { id: 'ls8', img: '/demo-guest/p-lolita-tamale.jpg', title: 'Tamales, made by hand', line: 'A taste of home in Uluwatu', venue: "Lolita's Uluwatu", btn: 'wa' },
+        { id: 'ls9', img: '/demo-guest/p-lolita-bartender.jpg', title: 'Mezcal at the bar', line: 'Ask for the mezcal flight', venue: "Lolita's Uluwatu", btn: 'wa' },
+        { id: 'ls10', img: '/demo-guest/p-lolita-sunset.jpg', title: 'Sunset over the Race Tracks', line: 'The best seat in Uluwatu', venue: "Lolita's Uluwatu", btn: 'wa' }
       ],
       deals: [
         { id: 'ld1', img: lo('margaritas'), title: '2 for 1 margaritas', when: 'Daily · happy hour', venue: "Lola's Uluwatu" },
@@ -788,14 +797,18 @@ P.lolas = {
         { id: 'ld6', img: '/demo-guest/p-lolita-prawns.jpg', title: 'Members: coconut prawns 2 for 1', when: 'Tue–Thu', venue: "Lolita's Uluwatu", btn: 'wa' }
       ],
       events: [
+        { id: 'leu1', img: lo('margaritas'), title: 'Tequila tasting night', line: 'Five tequilas, five tacos', date: addDays(today, 5), time: '19:00', time2: '22:00', venue: "Lola's Uluwatu", btn: 'wa',
+          details: 'A guided tasting of five tequilas, each with a taco to match.', notes: 'Members get first pick of seats.' },
+        { id: 'lte1', img: '/demo-guest/p-lolita-fish.jpg', title: 'Día de la Playa', line: 'Seafood tacos and a sunset DJ', date: addDays(today, 11), time: '15:00', time2: '20:00', venue: "Lolita's Uluwatu", btn: 'wa',
+          details: 'An afternoon of seafood tacos, cold drinks and a DJ as the sun goes down.' },
         { id: 'le1', img: lo('party'), title: 'Lola’s Fiesta', line: 'DJs, tequila and tacos till late', date: addDays(today, 6), time: '20:00', time2: '01:00', venue: "Lola's Canggu", btn: 'wa', hl: true,
           details: 'A big night at Lola’s with DJs, tequila specials and tacos till late.', notes: 'Members skip the queue.' },
         { id: 'le2', img: lo('tacos'), title: 'Taco Tuesday', line: 'Every taco on the menu', date: addDays(today, 3), time: '17:00', time2: '23:00', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'le3', img: lo('spread'), title: "New Year's Eve", line: 'The biggest fiesta of the year', date: y + '-12-31', time: '20:00', time2: '02:00', venue: "Lola's Canggu", btn: 'wa' }
       ],
       gallery: ['tacos', 'burrito', 'margaritas', 'dj', 'taco', 'spread', 'party', 'chicken', 'tacos2', 'plate', 'prawns', 'quesadilla', 'ribs', 'taco3', 'tortillas', 'team']
-        .map((n, i) => ({ id: 'lg' + i, img: lo(n), venue: n === 'margaritas' || n === 'chicken' || n === 'prawns' ? "Lola's Uluwatu" : "Lola's Canggu" }))
-        .concat(['margarita', 'tamale', 'salsa', 'fish', 'prawns', 'skewer', 'bartender', 'foam', 'mule', 'tamarindo'].map((n, i) => ({ id: 'lt' + i, img: '/demo-guest/p-lolita-' + n + '.jpg', venue: "Lolita's Uluwatu" }))),
+        .map((n, i) => ({ id: 'lg' + i, img: lo(n), ...(['dj', 'party', 'team'].includes(n) ? { venue: "Lola's Canggu" } : {}) }))   // same food at both Lola's - shared by Canggu and Uluwatu
+        .concat(['sunset', 'margarita', 'tamale', 'salsa', 'fish', 'prawns', 'skewer', 'bartender', 'foam', 'mule', 'tamarindo'].map((n, i) => ({ id: 'lt' + i, img: '/demo-guest/p-lolita-' + n + '.jpg', venue: "Lolita's Uluwatu" }))),
       places: {
         "lola's canggu": { img: lo('taco'), area: 'Jl. Subak, Canggu', ig: 'lolasbali', menus: LO_MENUS },
         "lola's uluwatu": { addr: true, img: lo('chicken'), area: 'Jl. Labuansait, Uluwatu', ig: 'lolasbali', menus: LO_MENUS },

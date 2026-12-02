@@ -355,8 +355,8 @@ P.bpa = {
         { id: 'bd4', img: bp('rec-sauna'), title: 'Members: free sauna after any lesson', when: 'Every day', venue: 'Recovery Area' }
       ],
       events: [
-        { id: 'bje1', img: bp('bj-chicken-bowl'), title: 'Chef’s table at Bandeja', line: 'Five courses after the Americana', date: addDays(today, 8), time: '19:00', time2: '22:00', venue: 'Bandeja', btn: 'wa',
-          details: 'A five-course dinner from the Bandeja kitchen, straight after the evening Americana.', notes: 'Members get first pick of seats.' },
+        { id: 'bje1', img: bp('bj-satay'), title: 'Satay night by the courts', line: 'Sate off the grill after the Americana', date: addDays(today, 8), time: '19:00', time2: '22:00', venue: 'Bandeja', btn: 'wa',
+          details: 'Sate skewers straight off the charcoal grill, cold drinks and the evening Americana on the courts.', notes: 'Members get first pick of tables.' },
         { id: 'be1', img: bp('events'), title: 'NOX Cup · December', line: 'Bali\'s biggest padel weekend', date: y + '-12-12', time: '09:00', time2: '22:00', venue: 'Padel Courts', btn: 'book', url: PT, hl: true,
           details: 'Two days of padel on all 7 courts, finals on the NOX Stadium court, DJ and food all weekend.' },
         { id: 'be2', img: bp('courts'), title: 'Members Americana night', line: 'Mixed levels · drinks after', date: addDays(today, 5), time: '18:00', time2: '21:00', venue: 'Padel Courts', btn: 'book', url: PT }

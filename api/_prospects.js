@@ -568,7 +568,8 @@ P.masonry = {
   contact: { wa: MS_WA, phone: '+62 857 9250 5028' },
   acts: [
     { title: 'Fire on the grill', line: 'Everything cooked over wood and coals', every: [0, 1, 2, 3, 4, 5, 6], start: '12:00', end: '00:00', venue: 'Masonry Canggu', ic: 'food' },
-    { title: 'Sunset drinks on the terrace', line: 'Chablis and small plates as the sun goes down', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: 'Masonry Uluwatu', ic: 'drinks' }
+    { title: 'Sunset drinks on the terrace', line: 'Chablis and small plates as the sun goes down', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: 'Masonry Uluwatu', ic: 'drinks' },
+    { title: 'Martini night', line: 'Classic martinis and oysters', every: [4], start: '19:00', end: '23:00', venue: 'Bar Vera', ic: 'drinks' }
   ],
   content: today => {
     const y = year(today);
@@ -586,7 +587,9 @@ P.masonry = {
         { id: 'ms6', img: ms('japan'), title: 'Masonry Japan', line: 'Coming to Niseko this ski season', venue: 'Masonry Canggu' },
         { id: 'mv1', img: ms('v-room'), title: 'Bar Vera', line: 'Bistro and wine bar in Pererenan', venue: 'Bar Vera', btn: 'wa' },
         { id: 'mv2', img: ms('v-grouper'), title: 'Whole grouper in the coals', line: 'Burnt butter beurre blanc, lemon', venue: 'Bar Vera', btn: 'wa' },
-        { id: 'mv3', img: ms('v-martini'), title: 'Martini all day, every day', line: 'And a long wine list', venue: 'Bar Vera', btn: 'wa' }
+        { id: 'mv3', img: ms('v-martini'), title: 'Martini all day, every day', line: 'And a long wine list', venue: 'Bar Vera', btn: 'wa' },
+        { id: 'mv4', img: ms('v-bouillabaisse'), title: 'Bouillabaisse for two', line: 'Seafood, saffron broth, grilled bread', venue: 'Bar Vera', btn: 'wa' },
+        { id: 'mv5', img: ms('v-cigars'), title: 'Cognac and cigars', line: 'Late nights at the bar', venue: 'Bar Vera', btn: 'wa' }
       ],
       deals: [
         { id: 'md1', img: ms('negroni'), title: 'Members: 2 for 1 Old Fashioned', when: 'Daily · 5–7pm', venue: 'Masonry Canggu' },
@@ -599,6 +602,8 @@ P.masonry = {
         { id: 'mvd2', img: ms('v-croquettes'), title: 'Members: small plates 2 for 1', when: 'Tue–Thu', venue: 'Bar Vera', btn: 'wa' }
       ],
       events: [
+        { id: 'mve1', img: ms('v-tartare'), title: 'Bar Vera wine dinner', line: 'Four courses, four wines', date: addDays(today, 10), time: '19:00', time2: '23:00', venue: 'Bar Vera', btn: 'wa',
+          details: 'A four-course bistro menu, each course paired with a wine from the list.', notes: 'Members get first pick of tables.' },
         { id: 'me1', img: ms('c-spread'), title: 'Chef’s table by the fire', line: 'Five courses, one night only', date: addDays(today, 8), time: '18:30', time2: '23:00', venue: 'Masonry Canggu', btn: 'book', url: MS_BOOK, hl: true,
           details: 'A five-course menu cooked over wood and coals, with paired wines.', price: 'Set menu, paired wines available', notes: 'Members get first pick of tables.' },
         { id: 'me2', img: ms('backroom'), title: 'Backroom sessions', line: 'DJ, cocktails and the pool table', date: addDays(today, 3), time: '21:00', time2: '01:00', venue: 'Masonry Canggu', btn: 'wa',

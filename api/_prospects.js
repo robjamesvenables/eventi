@@ -375,7 +375,7 @@ P.bpa = {
           { name: 'Rackets', pages: [{ img: bp('shop-racket-vk10') }] },
           { name: 'Shop online', pages: [{ img: bp('shop-online') }] }] },
         'infinity pool': { img: bp('pool'), area: 'Swim after your game' },
-        'kids area': { img: bp('building'), area: 'Kids academy · ages 5 - 14', menus: [{ name: 'Kids academy', pages: [{ img: '/demo-guest/p-bpa-lessons.jpg' }] }] },
+        'kids area': { img: bp('kids'), area: 'Kids academy · ages 5 - 14', menus: [{ name: 'Kids academy', pages: [{ img: '/demo-guest/p-bpa-lessons.jpg' }] }] },
         'recovery area': { img: bp('rec-view'), area: 'Sauna and ice bath over the rice fields' }
       }
     };

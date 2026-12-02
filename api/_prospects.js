@@ -685,7 +685,7 @@ P.brunch = {
   ],
   contact: { wa: BC_WA, phone: '+62 811 3831 2910' },
   acts: [
-    { title: 'Bottomless brunch', line: 'Free-flow drinks with any brunch', every: [0, 6], start: '10:00', end: '14:00', venue: 'Brunch Club Berawa', ic: 'cocktail' },
+    { title: 'Bottomless brunch', line: 'Free-flow drinks with any brunch', every: [0, 6], start: '10:00', end: '14:00', ic: 'drinks' },
     { title: 'Happy hour', line: 'Thai cocktails and cold beers', every: [0, 1, 2, 3, 4, 5, 6], start: '16:00', end: '18:00', venue: 'Lemongrass', ic: 'drinks' },
     { title: 'Curry night', line: 'Green, red and massaman curries', every: [3], start: '18:00', end: '22:00', venue: 'Lemongrass', ic: 'food' }
   ],
@@ -707,7 +707,7 @@ P.brunch = {
         { id: 'bc10', img: '/demo-guest/p-lemongrass-stickyrice.jpg', title: 'Mango sticky rice', line: 'Save room for dessert', venue: 'Lemongrass', btn: 'wa' }
       ],
       deals: [
-        { id: 'bcd1', img: bc('daiquiri'), title: 'Bottomless brunch · free-flow drinks', when: 'Sat–Sun · 10am–2pm', venue: 'Brunch Club Berawa', btn: 'wa' },
+        { id: 'bcd1', img: bc('daiquiri'), title: 'Bottomless brunch · free-flow drinks', when: 'Sat–Sun · 10am–2pm', btn: 'wa' },
         { id: 'bcd2', img: bc('shake'), title: 'Members: a free shake with any porncakes', when: 'Weekdays', btn: 'wa' },
         { id: 'bcd3', img: bc('espresso'), title: 'Espresso martini 2 for 1', when: 'Daily · 2–4pm' },
         { id: 'bcd4', img: '/demo-guest/p-lemongrass-stickyrice.jpg', title: 'Members: a free dessert with any main', when: 'Daily · at Lemongrass', venue: 'Lemongrass', btn: 'wa' }

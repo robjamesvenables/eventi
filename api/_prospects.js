@@ -1361,10 +1361,12 @@ P.boyncow = {
   ],
   contact: { wa: BNC_WA, phone: '+62 361 934 8468' },
   acts: [
-    { title: 'Negroni hour in the lounge', line: '20-day barrel-aged Negroni, upstairs', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: "Boy'N'Cow", ic: 'drinks' },
-    { title: 'Whisky and cigars', line: 'Single malts in the mezzanine lounge', every: [5, 6], start: '20:00', end: '23:00', venue: "Boy'N'Cow", ic: 'drinks' },
-    { title: 'Golden hour aperitivo', line: 'Spritz and small plates in Sanur', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: 'LUCA', ic: 'drinks' },
-    { title: 'Sunset in the garden', line: 'Cold beer on tap, rice-field views', every: [0, 1, 2, 3, 4, 5, 6], start: '17:00', end: '19:00', venue: 'The Grumpy Butcher', ic: 'drinks' },
+    { title: 'Negroni night', line: '20-day barrel-aged Negroni, upstairs', every: [1], start: '17:00', end: '23:00', venue: "Boy'N'Cow", ic: 'drinks' },
+    { title: 'Wine 2-for-1', line: 'Two bottles from the cellar list for the price of one', every: [2], start: '17:00', end: '23:00', venue: "Boy'N'Cow", ic: 'drinks' },
+    { title: 'Dry-aged tasting', line: 'Three cuts side by side, with a glass of red', every: [3], start: '18:00', end: '22:00', venue: "Boy'N'Cow", ic: 'food' },
+    { title: 'Cigars and single malts', line: 'Upstairs in the mezzanine lounge', every: [4], start: '20:00', end: '23:00', venue: "Boy'N'Cow", ic: 'drinks' },
+    { title: 'Golden hour aperitivo', line: 'Spritz and small plates in Sanur', every: [2, 4], start: '17:00', end: '19:00', venue: 'LUCA', ic: 'drinks' },
+    { title: 'Sunset in the garden', line: 'Cold beer on tap, rice-field views', every: [1, 3], start: '17:00', end: '19:00', venue: 'The Grumpy Butcher', ic: 'drinks' },
     { title: 'Smokehouse Sunday', line: 'Brisket, ribs and sausages for the table', every: [0], start: '12:00', end: '17:00', venue: 'The Grumpy Butcher', ic: 'food' }
   ],
   content: today => {

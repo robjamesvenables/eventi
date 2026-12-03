@@ -1350,7 +1350,7 @@ const BNC_BOOK = 'https://www.chope.co/bali-restaurants/restaurant/boy-n-cow-sem
 const GB_BOOK = 'https://www.chope.co/bali-restaurants/restaurant/the-grumpy-butcher-seminyak';
 const LUCA_BOOK = 'https://www.chope.co/bali-restaurants/restaurant/luca-sanur';
 P.boyncow = {
-  brand: "Boy'N'Cow", logo: '/demo-guest/p-bnc-logo-sq.png', icon: '/demo-guest/p-bnc-icon', first: 'Ashley', tier: 'member', visits: 7, since: 2024, favourite: "Boy'N'Cow",
+  brand: "Boy'N'Cow", logo: '/demo-guest/p-bnc-logo-sq.png', icon: '/demo-guest/p-bnc-icon', first: 'Justin', tier: 'member', visits: 7, since: 2024, favourite: "Boy'N'Cow",
   perks: ['15% off food and drinks', "Members' happy hour in the lounge, 5-7pm daily", 'Priority booking and the best tables', '2-for-1 cocktails on Tuesdays', '10% off any bottle of wine', '10% off gift vouchers'],
   perkIcons: ['pct', 'cocktail', 'star', 'glass', 'glass', 'gift'],
   reward: { target: 10, text: '1kg USDA tomahawk for the table' },

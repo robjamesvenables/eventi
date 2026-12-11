@@ -800,7 +800,7 @@ P.lolas = {
         { id: 'ls5', img: lo('spread'), title: 'Bring the whole crew', line: 'Big tables, sharing plates', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'ls5b', img: lo('ribs'), title: 'Slow cooked ribs', line: 'Sticky, smoky, for sharing', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'lsu1', img: lo('chicken'), title: 'Chicken off the grill', line: 'Chipotle, lime and fresh tortillas', venue: "Lola's Uluwatu", btn: 'wa' },
-        { id: 'lsu2', img: lo('prawns'), title: 'Garlic prawns', line: 'Big plates for the table', venue: "Lola's Uluwatu", btn: 'wa' },
+        { id: 'lsu2', img: lo('prawns-hl'), title: 'Garlic prawns', line: 'Big plates for the table', venue: "Lola's Uluwatu", btn: 'wa' },
         { id: 'lsu3', img: lo('quesadilla'), title: 'Quesadillas till late', line: 'Open every night till midnight', venue: "Lola's Uluwatu", btn: 'wa' },
         { id: 'ls6', img: '/demo-guest/p-lolita-margarita.jpg', title: "Lolita's Uluwatu", line: 'Ocean-to-table tacos over the Race Tracks wave', venue: "Lolita's Uluwatu", btn: 'wa' },
         { id: 'ls7', img: '/demo-guest/p-lolita-fish.jpg', title: 'Catch of the day, Veracruz style', line: "Chef Mauricio's November especiales", venue: "Lolita's Uluwatu", btn: 'wa' },

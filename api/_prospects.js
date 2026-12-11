@@ -29,12 +29,12 @@ const P = {
       return { 
         theme: { top: '#141414', acc: '#4A6358', dark: true }, video: '/demo-guest/p-shelter-film-v2.mp4', videoTall: true,
         slides: [
-          { id: 'ps0', img: sh('entrance'), title: 'Welcome back to Shelter', line: 'Your table under the trees', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
+          { id: 'ps0', img: sh('entrance'), title: 'Welcome back', line: 'Your table under the trees', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
           { id: 'ps1', img: sh('longtable'), title: 'Shelter Sessions', line: 'Long tables, one night, one fire', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
-          { id: 'ps2', img: sh('flame'), title: 'Wood roasted moon scallops', line: 'Lemon butter, chilli salt', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
-          { id: 'ps3', img: sh('cocktails'), title: 'Sundowners from 5pm', line: 'Mezcal, agave and fresh fruit', venue: 'Shelter Pererenan' },
+          { id: 'ps2', img: sh('flame'), title: 'Moon scallops', line: 'Lemon butter, chilli salt', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
+          { id: 'ps3', img: sh('cocktails'), title: 'Sundowners', line: 'Mezcal, agave and fresh fruit', venue: 'Shelter Pererenan' },
           { id: 'ps4', img: sh('party'), title: 'Celebrate with us', line: 'Birthdays, big nights, the whole crew', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK },
-          { id: 'ps5', img: sh('coals'), title: 'Charred over coals, by hand', line: 'Coming soon to Uluwatu', venue: 'Shelter Uluwatu' },
+          { id: 'ps5', img: sh('coals'), title: 'Over the coals', line: 'Coming soon to Uluwatu', venue: 'Shelter Uluwatu' },
           { id: 'ps6', img: '/demo-guest/p-nalu-cone.jpg', title: 'Dessert at NALU', line: 'Artisan gelato, made fresh daily in Canggu', venue: 'NALU Gelato', btn: 'wa' },
           { id: 'ps7', img: '/demo-guest/p-nalu-drizzle.jpg', title: 'Dip it in chocolate', line: 'Belgian chocolate dip on any cone', venue: 'NALU Gelato', btn: 'wa' },
           { id: 'ps8', img: '/demo-guest/p-nalu-biscoff.jpg', title: 'Biscoff is back', line: 'Our most asked for flavour', venue: 'NALU Gelato', btn: 'wa' },
@@ -49,7 +49,7 @@ const P = {
           { id: 'pd5', img: '/demo-guest/p-nalu-affogato.jpg', title: 'Members: a free scoop with any affogato', when: 'Daily · 2–5pm', venue: 'NALU Gelato' }
         ],
         events: [
-          { id: 'pe1', img: sh('longtable'), title: 'Shelter Sessions Vol. 12', line: 'Guest chef, one night only', date: addDays(today, 9), time: '18:00', time2: '23:00', venue: 'Shelter Pererenan', btn: 'tickets', url: SHELTER_BOOK, hl: true,
+          { id: 'pe1', img: sh('longtable'), title: 'Shelter Sessions', line: 'Guest chef, one night only', date: addDays(today, 9), time: '18:00', time2: '23:00', venue: 'Shelter Pererenan', btn: 'tickets', url: SHELTER_BOOK, hl: true,
             details: 'A guest chef joins the Shelter team at the fire for one night - a set menu cooked over wood, with paired drinks.', price: 'Set menu, paired drinks available', notes: 'Members get first pick of tables.' },
           { id: 'pe2', img: sh('grill'), title: 'Bonfire Sessions', line: 'Fireside night with Charlie Pretet', date: addDays(today, 4), time: '19:00', time2: '23:00', venue: 'Shelter Pererenan', btn: 'book', url: SHELTER_BOOK,
             details: 'Live music around the fire pit, wood-fired sharing plates and the bar open late.' },
@@ -118,7 +118,7 @@ P.trans = {
         { id: 'td5', img: tr('oxtail'), title: 'Sop buntut · Thursday special', when: 'Thursdays · lunch', venue: 'The Restaurant' }
       ],
       events: [
-        { id: 'te1', perk: '10% off', img: tr('ballroom'), title: 'Christmas Eve gala dinner', line: 'Live band and a festive buffet', date: y + '-12-24', time: '19:00', time2: '23:00', venue: 'The Restaurant', btn: 'call', disc: 10, hl: true,
+        { id: 'te1', perk: '10% off', img: tr('ballroom'), title: 'Christmas Eve gala', line: 'Live band and a festive buffet', date: y + '-12-24', time: '19:00', time2: '23:00', venue: 'The Restaurant', btn: 'call', disc: 10, hl: true,
           details: 'A festive buffet in The Restaurant with a live band, carols and Santa for the kids.', dress: 'Smart casual' },
         { id: 'te2', perk: '10% off', img: tr('nye'), title: "New Year's Eve at The 18th", line: 'Fireworks over Seminyak', date: y + '-12-31', time: '20:00', time2: '01:00', venue: 'The 18th Rooftop Bar', btn: 'wa', disc: 15,
           blast: "✨ NEW YEAR'S EVE AT THE 18TH ✨\n\nSay goodbye to " + y + " on the highest rooftop in Seminyak 🥂\n\n📅 Thursday 31 December\n⏰ 8pm till 1am\n📍 The 18th Rooftop Bar, The Trans Resort Bali\n\n🎧 DJ sets all night, live sax at sunset\n🎆 Midnight fireworks over the skyline\n🍾 Free-flow packages from Rp 1.5m\n🍽️ Canapés served from 9pm\n\n👗 Dress code: glam, gold and sparkle\n🔞 18+ only\n\nSpaces are limited, so book early!\nWhatsApp us to reserve your table 💬" },
@@ -201,29 +201,29 @@ P.transsby = {
         { id: 'sd3', perk: '10% off', img: sb3('takehome'), title: 'A Feast to Take Home', when: 'From IDR 388,000++', venue: 'Grand Restaurant' }
       ],
       events: [
-        { id: 'se1', perk: '15% off', img: sb3('suite-sunset'), title: 'The Season Reimagined', line: 'See the full festive programme', date: y + '-12-24', time: '18:00', time2: '23:00', venue: '', btn: 'book', url: SBY_FESTIVE, hl: true,
+        { id: 'se1', perk: '15% off', img: sb3('suite-sunset'), title: 'Season Reimagined', line: 'See the full festive programme', date: y + '-12-24', time: '18:00', time2: '23:00', venue: '', btn: 'book', url: SBY_FESTIVE, hl: true,
           details: 'Christmas and New Year at The Trans Luxury Hotel Surabaya. Tap Book now to see the full festive programme.' },
-        { id: 'se2', img: sb3('xmas-family'), title: 'Christmas Above the City', line: 'A festive family getaway, with Christmas Eve dinner 27 floors up', date: y + '-12-24', venue: '', btn: 'book', url: SBY_BOOK, hl: true, price: 'Early bird from IDR 2,718,000++ a night',
+        { id: 'se2', img: sb3('xmas-family'), title: 'Christmas up high', line: 'A festive family getaway, with Christmas Eve dinner 27 floors up', date: y + '-12-24', venue: '', btn: 'book', url: SBY_BOOK, hl: true, price: 'Early bird from IDR 2,718,000++ a night',
           details: 'Stay 24 to 26 December. One night in an Executive Room, Christmas Eve dinner at the Sky Beach Club 27th level for 2 adults and 2 children, breakfast, Kids Club and the infinity pool. Book by 11 December.' },
         { id: 'se3', perk: '15% off', img: sb3('holiday'), title: 'The Holiday Stay', line: 'A festive stay with the Christmas Eve buffet at Grand Restaurant', date: y + '-12-24', venue: '', btn: 'book', url: SBY_BOOK, hl: true, price: 'Early bird from IDR 1,898,000++ a night',
           details: 'Stay 24 to 26 December. One night in a Premier Room, Christmas Eve dinner buffet for 2, breakfast, Kids Club, fitness centre and the infinity pool. Book by 11 December.' },
         { id: 'se4', img: sb3('newyear'), title: 'New Year Stay', line: 'Welcome 2027 with a night above the city', date: y + '-12-31', venue: '', btn: 'book', url: SBY_BOOK, hl: true, price: 'Early bird from IDR 2,718,000++ a night',
           details: "Stay 31 December to 1 January. One night in a Premier Room, New Year's Eve dinner at Grand Restaurant for 2, breakfast, Kids Club and the infinity pool. Book by 11 December." },
-        { id: 'se5', perk: '15% off', img: sb3('fireworks'), title: 'Fireworks Party & BBQ Dinner', line: 'Count down to midnight with DJ Katty Butterfly', date: y + '-12-31', time: '20:00', time2: '01:00', venue: '28th Sky Beach Club', btn: 'book', url: SBY_FESTIVE, hl: true, price: 'IDR 999,000++ per person',
+        { id: 'se5', perk: '15% off', img: sb3('fireworks'), title: 'Fireworks & BBQ', line: 'Count down to midnight with DJ Katty Butterfly', date: y + '-12-31', time: '20:00', time2: '01:00', venue: '28th Sky Beach Club', btn: 'book', url: SBY_FESTIVE, hl: true, price: 'IDR 999,000++ per person',
           details: 'Barbecue dinner by the infinity pool on the 28th level, fireworks over the city at midnight, and DJ Katty Butterfly until 1am.' },
         { id: 'se6', perk: '15% off', img: sb3('xmas-sky'), title: 'Christmas Dinner at the Sky Beach Club', line: 'Indoors on the 27th level', date: y + '-12-25', time: '18:00', venue: '28th Sky Beach Club', btn: 'book', url: SBY_FESTIVE, price: 'From IDR 488,000++ per person',
           details: 'Christmas dinner indoors on the 27th level, from 6pm, with the city lights below.' },
-        { id: 'se7', perk: '10% off', img: sb3('takehome'), title: 'Christmas Dinner & Brunch', line: 'Christmas Eve dinner, Christmas Day brunch and dinner', date: y + '-12-24', time: '18:00', time2: '21:00', venue: 'Grand Restaurant', btn: 'book', url: SBY_FESTIVE, hl: true, price: 'IDR 588,000++ per person',
+        { id: 'se7', perk: '10% off', img: sb3('takehome'), title: 'Christmas dining', line: 'Christmas Eve dinner, Christmas Day brunch and dinner', date: y + '-12-24', time: '18:00', time2: '21:00', venue: 'Grand Restaurant', btn: 'book', url: SBY_FESTIVE, hl: true, price: 'IDR 588,000++ per person',
           details: 'Christmas Eve dinner 6 to 9pm. Christmas Day brunch 12 to 3pm and dinner 6 to 9pm. Early bird 30% off until 10 December.' },
         { id: 'se8', perk: '15% off', img: sb3('nye-table'), title: "The New Year's Table", line: 'Dinner and countdown at Grand Restaurant', date: y + '-12-31', time: '19:00', time2: '00:00', venue: 'Grand Restaurant', btn: 'book', url: SBY_FESTIVE, hl: true, price: 'IDR 628,000++ per person',
           details: "New Year's Eve buffet, seafood, carvery and desserts, then the countdown to midnight. 20% off when you book by 30 November." },
         { id: 'so1', perk: '10% off', img: sb4('snowy'), title: 'Snowy Family Escape', line: 'Breakfast, Kids Club and Trans Snow World', venue: '', btn: 'book', url: SBY_BOOK, hl: true,
           details: 'A family stay with breakfast at Grand Restaurant, fun access to the Kids Club and Trans Snow World, the indoor snow park one minute away.' },
-        { id: 'so2', perk: '10% off', img: sb4('executive'), title: 'The Executive Experience', line: 'Breakfast, laundry, massage and the Sky Beach Club', venue: '', btn: 'book', url: SBY_BOOK, hl: true,
+        { id: 'so2', perk: '10% off', img: sb4('executive'), title: 'Executive stay', line: 'Breakfast, laundry, massage and the Sky Beach Club', venue: '', btn: 'book', url: SBY_BOOK, hl: true,
           details: 'For business stays: breakfast at Grand Restaurant, laundry, a massage and the Sky Beach Club experience.' },
         { id: 'so3', img: sb4('weekend'), title: 'Weekend Best Deal', line: 'Breakfast, Kids Club and the Sky Beach Club', venue: '', btn: 'book', url: SBY_BOOK, hl: true,
           details: 'Weekend stays with breakfast at Grand Restaurant, fun access to the Kids Club and the Sky Beach Club experience.' },
-        { id: 'so4', img: sb4('business'), title: 'Best Value Business Stay', line: 'Work above the city', venue: '', btn: 'book', url: SBY_BOOK, hl: true, price: 'From IDR 1,050,000++ a night',
+        { id: 'so4', img: sb4('business'), title: 'Business stay', line: 'Work above the city', venue: '', btn: 'book', url: SBY_BOOK, hl: true, price: 'From IDR 1,050,000++ a night',
           details: 'A great-value room for business travellers, minutes from Trans Icon Mall. Book with the promo code applied automatically.' }
       ],
       gallery: [   // the hotel's best ~40, each tagged to its place; untagged = the hotel itself (rooms, ballrooms, weddings)
@@ -329,12 +329,12 @@ P.bpa = {
       placesTitle: 'Inside BPA',
       theme: { top: '#B7CBB0', acc: '#111111', pg: '#F4F6F2' }, motion: true, video: '/demo-guest/p-bpa-film-v2.mp4', videoTall: true,
       slides: [
-        { id: 'bs6', img: bp('morning'), title: 'Morning Club · selamat pagi', line: '6:30 - 8:30am: 20% off courts and breakfast at Bandeja', venue: 'Padel Courts' },
-        { id: 'bs0', img: bp('events'), title: 'NOX Cup · tournament night', line: 'Finals under the lights', venue: 'Padel Courts', ev: 'be1' },
+        { id: 'bs6', img: bp('morning'), title: 'Morning Club', line: '6:30 - 8:30am: 20% off courts and breakfast at Bandeja', venue: 'Padel Courts' },
+        { id: 'bs0', img: bp('events'), title: 'NOX Cup night', line: 'Finals under the lights', venue: 'Padel Courts', ev: 'be1' },
         { id: 'bs1', img: bp('courts'), title: '7 panoramic courts', line: 'Book in one tap', venue: 'Padel Courts', btn: 'book', url: PT },
         { id: 'bs5', img: bp('lounge'), title: 'New or playing solo?', line: 'Our front desk will find you a game', venue: 'Padel Courts' },
-        { id: 'bs2', img: bp('pool'), title: 'Cool down in the infinity pool', line: 'Free for members after your game', venue: 'Infinity Pool' },
-        { id: 'bs7', img: bp('shop-bandeja-tee'), title: 'New in: the Bandeja tee', line: 'Barong Green · at the BPA Pro Shop', venue: 'BPA Pro Shop' },
+        { id: 'bs2', img: bp('pool'), title: 'The infinity pool', line: 'Free for members after your game', venue: 'Infinity Pool' },
+        { id: 'bs7', img: bp('shop-bandeja-tee'), title: 'New Bandeja tee', line: 'Barong Green · at the BPA Pro Shop', venue: 'BPA Pro Shop' },
         { id: 'bjs1', img: bp('bj-spread'), title: 'Bandeja · eat after you play', line: 'Healthy plates, good coffee, courtside', venue: 'Bandeja', btn: 'wa' },
         { id: 'bjs2', img: bp('bj-salmon-breakfast'), title: 'Breakfast from 7am', line: 'Before or after your morning game', venue: 'Bandeja', btn: 'wa' },
         { id: 'bjs3', img: bp('bj-poke'), title: 'Poke and power bowls', line: 'Fuel for the next match', venue: 'Bandeja', btn: 'wa' },
@@ -407,7 +407,7 @@ P.sundari = {
       gift: { on: true, title: 'The gift of a slow afternoon', line: 'A spa voucher for someone who needs it. Tell us the amount and who it is for.', to: SUN_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
         { id: 'us0', venue: 'Sundari Wellness', img: su('bath'), title: 'Flower bath ritual', line: 'Warm water, petals, nowhere to be', btn: 'wa' },
-        { id: 'us1', venue: 'Sundari Wellness', img: su('cave'), title: 'Your quiet place in Seminyak', line: 'Open every day, 9am to 10pm', btn: 'wa' },
+        { id: 'us1', venue: 'Sundari Wellness', img: su('cave'), title: 'Your quiet place', line: 'Open every day, 9am to 10pm', btn: 'wa' },
         { id: 'us2', venue: 'Sundari Wellness', img: su('massage'), title: 'Balinese massage', line: 'The one everyone comes back for', btn: 'wa' },
         { id: 'us3', venue: 'Sundari Wellness', img: su('couples'), title: 'Side by side', line: 'Couples rooms, two therapists', btn: 'wa' },
         { id: 'us4', venue: 'Sundari Wellness', img: su('pods'), title: 'Start with your feet', line: 'Foot ritual in our woven pods', btn: 'wa' },
@@ -476,11 +476,11 @@ P.lilates = {
       theme: { top: '#F2EADD', acc: '#201F24', pg: '#FFFFFF' }, motion: true, oneHome: true, video: '/demo-guest/p-lil-film.mp4', others: { title: 'Our other studios' },
       gift: { on: true, title: 'Give the gift of movement', line: 'A class pack for someone you love. Tell us the amount and who it is for.', to: LIL_WA, amounts: [1500000, 3000000, 5000000], max: 10000000 },
       slides: [
-        { id: 'li1', img: li('space'), title: 'Every movement tells a story', line: 'Reformer, Cadillac and more, in a calm space', btn: 'wa' },
+        { id: 'li1', img: li('space'), title: 'Every movement', line: 'Reformer, Cadillac and more, in a calm space', btn: 'wa' },
         { id: 'li2', img: li('group'), title: 'Group reformer classes', line: 'Small groups, full attention', btn: 'wa' },
         { id: 'li3', img: li('personal'), title: 'One-on-one sessions', line: 'For injuries, posture or your first time', btn: 'wa' },
         { id: 'li4', img: li('cadillac'), title: 'Room to explore', line: 'Stretch, strengthen and move with intention', btn: 'wa' },
-        { id: 'li5', venue: 'Lilates Kerobokan', img: li('lila'), title: 'Founded by Lila Ratih in 2010', line: 'Every instructor trained in the Lilates Academy' },
+        { id: 'li5', venue: 'Lilates Kerobokan', img: li('lila'), title: 'Since 2010', line: 'Every instructor trained in the Lilates Academy' },
         { id: 'li6', venue: 'Lilates Renon', img: li('renon'), title: 'Lilates Renon', line: 'Our warm, wood-accented studio in Denpasar', btn: 'wa' },
         { id: 'li7', venue: 'Lilates Pererenan', img: li('pererenan'), title: 'Lilates Pererenan', line: 'Light, calm and close to the beach', btn: 'wa' }
       ],
@@ -537,10 +537,10 @@ P.sangsaka = {
       theme: { top: '#141210', acc: '#CDA86B', pg: '#F5F1EA' }, motion: true, video: '/demo-guest/p-sng-film.mp4', videoTall: true,
       gift: { on: true, title: "A dinner they'll remember", line: 'A thoughtful present for someone you love. Tell us the amount and who it is for.', to: SNG_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
-        { id: 'ss1', img: sg('diners'), title: 'Modern Indonesian, with a twist', line: 'Down a back street in Seminyak', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
-        { id: 'ss2', img: sg('crab'), title: 'Mud crab glass noodles', line: 'From the clay pot to the table', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
-        { id: 'ss3', img: sg('mural2'), title: 'Dinner under the Barong', line: 'Wood-fired plates to share', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
-        { id: 'ss4', img: sg('chef'), title: 'From our kitchen to your table', line: 'Indonesian flavours, cooked our way', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
+        { id: 'ss1', img: sg('diners'), title: 'Modern Indonesian', line: 'Down a back street in Seminyak', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
+        { id: 'ss2', img: sg('crab'), title: 'Mud crab noodles', line: 'From the clay pot to the table', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
+        { id: 'ss3', img: sg('mural2'), title: 'Under the Barong', line: 'Wood-fired plates to share', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
+        { id: 'ss4', img: sg('chef'), title: 'From our kitchen', line: 'Indonesian flavours, cooked our way', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
         { id: 'ss5', img: sg('terrace'), title: 'Dinner on the terrace', line: 'Under the lanterns, from 5:30pm', venue: 'Sangsaka', btn: 'book', url: SNG_BOOK },
         { id: 'ss6', img: sg('room'), title: 'Tables for 2 to 50', line: 'Private dining room for up to 18', venue: 'Sangsaka', btn: 'wa' }
       ],
@@ -597,15 +597,15 @@ P.masonry = {
       theme: { top: '#141414', acc: '#CDA86B', dark: true }, video: '/demo-guest/p-masonry-film-v3.mp4', videoTall: true,
       gift: { on: true, title: 'Dinner by the fire', line: 'Give someone a night at Masonry. Tell us the amount and who it is for.', to: MS_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
-        { id: 'ms1', img: ms('window'), title: 'Good food cooked over fire', line: 'Stiff drinks, open windows, Batu Bolong', venue: 'Masonry Canggu', btn: 'book', url: MS_BOOK },
-        { id: 'ms2', img: ms('beef'), title: '48-hour slow roasted short rib', line: 'Chimichurri, roasted shallots', venue: 'Masonry Canggu', btn: 'book', url: MS_BOOK },
-        { id: 'ms3', img: ms('fire'), title: 'Everything over wood and coals', line: 'Made from scratch, every day', venue: 'Masonry Canggu', btn: 'book', url: MS_BOOK },
+        { id: 'ms1', img: ms('window'), title: 'Cooked over fire', line: 'Stiff drinks, open windows, Batu Bolong', venue: 'Masonry Canggu', btn: 'book', url: MS_BOOK },
+        { id: 'ms2', img: ms('beef'), title: '48-hour short rib', line: 'Chimichurri, roasted shallots', venue: 'Masonry Canggu', btn: 'book', url: MS_BOOK },
+        { id: 'ms3', img: ms('fire'), title: 'Wood and coals', line: 'Made from scratch, every day', venue: 'Masonry Canggu', btn: 'book', url: MS_BOOK },
         { id: 'ms4', img: ms('backroom'), title: 'The Backroom', line: 'Leather booths, a pool table and a late bar', venue: 'Masonry Canggu', btn: 'wa' },
         { id: 'ms5', img: ms('u-scallop'), title: 'Masonry Uluwatu', line: 'The same fire, down south', venue: 'Masonry Uluwatu', btn: 'wa' },
-        { id: 'ms5b', img: ms('u-carpaccio'), title: 'Beef carpaccio, Uluwatu', line: 'Raw, bright, made for sharing', venue: 'Masonry Uluwatu', btn: 'book', url: MS_BOOK },
-        { id: 'ms5c', img: ms('u-chablis'), title: 'A long wine list, down south', line: 'Chablis by the glass from 5pm', venue: 'Masonry Uluwatu', btn: 'book', url: MS_BOOK },
+        { id: 'ms5b', img: ms('u-carpaccio'), title: 'Beef carpaccio', line: 'Raw, bright, made for sharing', venue: 'Masonry Uluwatu', btn: 'book', url: MS_BOOK },
+        { id: 'ms5c', img: ms('u-chablis'), title: 'The wine list', line: 'Chablis by the glass from 5pm', venue: 'Masonry Uluwatu', btn: 'book', url: MS_BOOK },
         { id: 'ms5d', img: ms('u2-oysters'), title: 'Oysters on ice', line: 'Grilled lemon, chilli and shallot', venue: 'Masonry Uluwatu', btn: 'book', url: MS_BOOK },
-        { id: 'ms5e', img: ms('u2-trout'), title: 'Ocean trout from the grill', line: 'Capers, grapes and pumpkin seeds', venue: 'Masonry Uluwatu', btn: 'book', url: MS_BOOK },
+        { id: 'ms5e', img: ms('u2-trout'), title: 'Grilled ocean trout', line: 'Capers, grapes and pumpkin seeds', venue: 'Masonry Uluwatu', btn: 'book', url: MS_BOOK },
         { id: 'ms6', img: ms('japan'), title: 'Masonry Japan', line: 'Coming to Niseko this ski season', venue: 'Masonry Canggu' },
         { id: 'mv1', img: ms('v-room'), title: 'Bar Vera', line: 'Bistro and wine bar in Pererenan', venue: 'Bar Vera', btn: 'wa' },
         { id: 'mv2', img: ms('v-grouper'), title: 'Whole grouper in the coals', line: 'Burnt butter beurre blanc, lemon', venue: 'Bar Vera', btn: 'wa' },
@@ -673,11 +673,11 @@ P.luma = {
       theme: { top: '#2A211C', acc: '#B5553A', pg: '#F6F1EA' }, motion: true, video: '/demo-guest/p-luma-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'A long lunch, on you', line: 'Give someone a table at Luma. Tell us the amount and who it is for.', to: LUMA_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
-        { id: 'lm1', img: lm('room'), title: 'Mediterranean, with island flavours', line: 'Under the arches on Batu Bolong', venue: 'Luma', btn: 'wa' },
+        { id: 'lm1', img: lm('room'), title: 'Island Mediterranean', line: 'Under the arches on Batu Bolong', venue: 'Luma', btn: 'wa' },
         { id: 'lm2', img: lm('table'), title: 'Plates to share', line: 'Southern Europe, Balinese produce', venue: 'Luma', btn: 'wa' },
-        { id: 'lm3', img: lm('lounge'), title: 'Bar Luma, on the terrace', line: 'Negroni on tap, vinyl at weekends', venue: 'Bar Luma', btn: 'wa' },
+        { id: 'lm3', img: lm('lounge'), title: 'Bar Luma', line: 'Negroni on tap, vinyl at weekends', venue: 'Bar Luma', btn: 'wa' },
         { id: 'lm4', img: lm('lamb'), title: 'From our kitchen', line: 'Cameron Emirali and Kieran Morland', venue: 'Luma', btn: 'wa' },
-        { id: 'lm5', img: lm('x-renatta'), title: 'Guest chef nights at Bar Luma', line: 'Barbecue on the terrace, vinyl DJ', venue: 'Bar Luma', btn: 'wa' }
+        { id: 'lm5', img: lm('x-renatta'), title: 'Guest chef nights', line: 'Barbecue on the terrace, vinyl DJ', venue: 'Bar Luma', btn: 'wa' }
       ],
       deals: [
         { id: 'ld1', img: lm('wine'), title: 'Happy hour · Aperol Spritz 70k', when: 'Daily · 4–7pm', venue: 'Bar Luma' },
@@ -733,7 +733,7 @@ P.brunch = {
         { id: 'bc1', img: bc('banner'), title: 'Porncakes', line: 'Three stacks, one fork', btn: 'wa' },
         { id: 'bc2', img: bc('brekkie'), title: 'The Big Brekkie', line: 'All day, every day', btn: 'wa' },
         { id: 'bc3', img: bc('lobster'), title: 'Lobster Benedict', line: 'Brioche, hollandaise, paprika', btn: 'wa' },
-        { id: 'bc4', img: bc('dubai'), title: 'Dubai chocolate French toast', line: 'Pistachio, caramel, crunch', btn: 'wa' },
+        { id: 'bc4', img: bc('dubai'), title: 'Dubai French toast', line: 'Pistachio, caramel, crunch', btn: 'wa' },
         { id: 'bc5', img: bc('espresso'), title: 'Brunch cocktails', line: 'Espresso martinis from 10am', btn: 'wa' },
         { id: 'bc6', img: '/demo-guest/p-lemongrass-prawns.jpg', title: 'Lemongrass · Thai since 2002', line: 'Our Thai kitchen on Jalan Melasti', venue: 'Lemongrass', btn: 'wa' },
         { id: 'bc7', img: '/demo-guest/p-lemongrass-ribs.jpg', title: 'Sticky ribs at Lemongrass', line: 'Open until 11pm', venue: 'Lemongrass', btn: 'wa' },
@@ -795,8 +795,8 @@ P.lolas = {
       slides: [
         { id: 'ls1', img: lo('tacos'), title: 'Tacos and tequila', line: 'Canggu and Uluwatu', btn: 'wa' },
         { id: 'ls2', img: lo('margaritas'), title: '2 for 1 margaritas', line: 'Happy hour, every day', venue: "Lola's Uluwatu", btn: 'wa' },
-        { id: 'ls3', img: lo('burrito'), title: 'Burritos the size of your arm', line: 'Made fresh, all day', venue: "Lola's Canggu", btn: 'wa' },
-        { id: 'ls4', img: lo('dj'), title: 'Weekend nights at Lola’s', line: 'DJs, tequila, dancing', venue: "Lola's Canggu", btn: 'wa' },
+        { id: 'ls3', img: lo('burrito'), title: 'Big burritos', line: 'Made fresh, all day', venue: "Lola's Canggu", btn: 'wa' },
+        { id: 'ls4', img: lo('dj'), title: 'Weekend nights', line: 'DJs, tequila, dancing', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'ls5', img: lo('spread'), title: 'Bring the whole crew', line: 'Big tables, sharing plates', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'ls5b', img: lo('ribs'), title: 'Slow cooked ribs', line: 'Sticky, smoky, for sharing', venue: "Lola's Canggu", btn: 'wa' },
         { id: 'lsu1', img: lo('chicken'), title: 'Chicken off the grill', line: 'Chipotle, lime and fresh tortillas', venue: "Lola's Uluwatu", btn: 'wa' },
@@ -863,7 +863,7 @@ P.kudeta = {
       theme: { top: '#0B0B0B', acc: '#9E1B22', dark: true }, motion: true, oneHome: true, video: '/demo-guest/p-kdt-film-v2.mp4', videoTall: true,
       gift: { on: true, title: 'A sunset, on you', line: 'Give someone a day at Ku De Ta. Tell us the amount and who it is for.', to: '6285938315117', amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
-        { id: 'kd1', img: kd('aerial'), title: 'Your place on Seminyak beach', line: 'Daybeds, lawn and ocean', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
+        { id: 'kd1', img: kd('aerial'), title: 'Your beach spot', line: 'Daybeds, lawn and ocean', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
         { id: 'kd2', img: kd('sunset'), title: 'Bali\'s best sunset', line: 'Every night, front row', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
         { id: 'kd3', img: kd('cheers'), title: 'Bubbles by the pool', line: 'Under the red umbrellas', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
         { id: 'kd4', img: kd('sushi'), title: 'Sushi with a sea view', line: 'Fresh from the kitchen', venue: 'Ku De Ta', btn: 'book', url: KDT_BOOK },
@@ -985,7 +985,7 @@ P.sunset = {
       theme: { top: '#0B1129', acc: '#CDA86B', dark: true, dkbg: '#0B1129' }, motion: true, oneHome: true, video: '/demo-guest/p-sunset-film-v3.mp4', videoTall: true,
       gift: { on: true, title: 'A sunset, on you', line: 'Give someone a day on Seminyak beach. Tell us the amount and who it is for.', to: SB_WA, amounts: [500000, 1000000, 2000000], max: 5000000 },
       slides: [
-        { id: 'sb1', img: sb('hut'), title: 'Your spot on Seminyak beach', line: 'Good music, open skies, great food', venue: 'Sunset Beach', btn: 'wa' },
+        { id: 'sb1', img: sb('hut'), title: 'Your beach spot', line: 'Good music, open skies, great food', venue: 'Sunset Beach', btn: 'wa' },
         { id: 'sb2', img: sb('sunsetgirls'), title: 'Stay for the sunset', line: 'Open every day, 10am to 10pm', venue: 'Sunset Beach', btn: 'wa' },
         { id: 'sb3', img: sb('tables'), title: 'Dinner by the sea', line: 'Fire-driven cooking and mezze to share', venue: 'Sunset Beach', btn: 'wa' },
         { id: 'sb4', img: sb('spritz'), title: 'Cocktails at the bar', line: 'Classic margaritas to sunset spritz', venue: 'Sunset Beach', btn: 'wa' },
@@ -1047,11 +1047,11 @@ P.southeast = {
       gift: { on: true, title: 'A round on you', line: 'Give someone a night of craft beer and good food. Tell us the amount and who it is for.', to: SE_WA, amounts: [250000, 500000, 1000000], max: 5000000 },
       slides: [
         { id: 'se1', img: se('rhinos'), title: '24 taps, rice-field views', line: 'Local and international craft beer, poured fresh', venue: 'South + East', btn: 'wa' },
-        { id: 'se2', img: se('chicken'), title: 'South African meets Indonesian', line: 'Peri-peri chicken, biltong bitterballen and Balinese spice', venue: 'South + East', btn: 'wa' },
+        { id: 'se2', img: se('chicken'), title: 'South meets East', line: 'Peri-peri chicken, biltong bitterballen and Balinese spice', venue: 'South + East', btn: 'wa' },
         { id: 'se3', img: se('brekkie'), title: 'Breakfast, all day', line: 'Sourdough, eggs your way and proper coffee', venue: 'South + East', btn: 'wa' },
         { id: 'se4', img: se('band'), title: 'Live music and DJs', line: 'Good tunes, cold beer, open air', venue: 'South + East', btn: 'wa' },
         { id: 'se5', img: se('kids'), title: 'Bring the family', line: 'Kids welcome, dogs too', venue: 'South + East', btn: 'wa' },
-        { id: 'se6', img: se('crew'), title: 'Plan your party at South + East', line: 'Birthdays and groups: turn your event into your own bar', venue: 'South + East', btn: 'wa' }
+        { id: 'se6', img: se('crew'), title: 'Plan your party', line: 'Birthdays and groups: turn your event into your own bar', venue: 'South + East', btn: 'wa' }
       ],
       deals: [
         { id: 'sed1', img: se('pizzaday'), title: 'Pizza Day · any pizza Rp 100k', when: 'Wednesdays', venue: 'South + East' },
@@ -1185,14 +1185,14 @@ P.mozaic = {
       gift: { on: true, title: 'A night at Mozaic, on you', line: 'Give someone the gastronomic journey. Tell us the amount and who it is for.', to: MZ_WA, amounts: [1000000, 2000000, 5000000], max: 20000000 },
       slides: [
         { id: 'mzs1', img: sbk('hero'), title: 'Spice by Blake', line: 'Modern Indonesian, by the same chef', venue: 'Spice by Blake', btn: 'wa' },
-        { id: 'mzs2', img: sbk('room'), title: 'An open kitchen, a lively bar', line: 'Right in the middle of Ubud', venue: 'Spice by Blake', btn: 'wa' },
+        { id: 'mzs2', img: sbk('room'), title: 'Open kitchen, big bar', line: 'Right in the middle of Ubud', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'mzs3', img: sbk('skewers'), title: 'Off the grill', line: 'Sate and skewers over charcoal', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'mzs4', img: sbk('counter'), title: 'Eat at the counter', line: 'Front row to the open kitchen', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'mzs5', img: sbk('cocktails'), title: 'Our cocktails', line: 'Indonesian herbs, spices and tropical fruits', venue: 'Spice by Blake', btn: 'wa' },
-        { id: 'mz1', img: mz('dining'), title: 'The gastronomic journey', line: 'Since 2001: begin in the Tipple Room, dine, finish in the garden', venue: 'The Dining Room', btn: 'wa' },
-        { id: 'mz2', img: mz('tipple'), title: 'Start in the Tipple Room', line: 'Canapés, opening bites and crafted cocktails', venue: 'Tipple Room', btn: 'wa' },
-        { id: 'mz3', img: mz('trout'), title: 'Seasonal tasting menu', line: 'Bali produce, with optional wine pairing', venue: 'The Dining Room', btn: 'wa' },
-        { id: 'mz4', img: mz('chefstable'), title: "Chef's Table in the Workshop", line: 'Watch the team cook in front of you', venue: "Chef's Table", btn: 'wa' },
+        { id: 'mz1', img: mz('dining'), title: 'The journey', line: 'Since 2001: begin in the Tipple Room, dine, finish in the garden', venue: 'The Dining Room', btn: 'wa' },
+        { id: 'mz2', img: mz('tipple'), title: 'The Tipple Room', line: 'Canapés, opening bites and crafted cocktails', venue: 'Tipple Room', btn: 'wa' },
+        { id: 'mz3', img: mz('trout'), title: 'Tasting menu', line: 'Bali produce, with optional wine pairing', venue: 'The Dining Room', btn: 'wa' },
+        { id: 'mz4', img: mz('chefstable'), title: 'The Chef\'s Table', line: 'Watch the team cook in front of you', venue: "Chef's Table", btn: 'wa' },
         { id: 'mz5', img: mz('gazebo'), title: 'Romantica', line: 'A private garden gazebo for two, with champagne and wine pairing', venue: 'Romantic Gazebo', btn: 'wa' },
         { id: 'mz6', img: mz('chef'), title: 'Chef Blake Thornley', line: 'Leading the Mozaic kitchen', venue: 'The Dining Room' }
       ],
@@ -1246,16 +1246,16 @@ P.spiceblake = {
       theme: { top: '#141210', acc: '#D9785B', pg: '#F5F1EA' }, motion: true, oneHome: true, video: '/demo-guest/p-sb-film.mp4', videoTall: true,
       gift: { on: true, title: 'A night at Spice, on you', line: 'Give someone a table at Spice. Tell us the amount and who it is for.', to: SPB_WA, amounts: [500000, 1000000, 2000000], max: 10000000 },
       slides: [
-        { id: 'sb1', img: sbk('hero'), title: 'Modern Indonesian in Ubud', line: 'Best Modern Indonesian Restaurant, Exquisite Awards 2025', venue: 'Spice by Blake', btn: 'wa' },
-        { id: 'sb1b', img: sbk('room'), title: 'An open kitchen, a lively bar', line: 'The heat of the grill and the rhythm of the team, right in front of you', venue: 'Spice by Blake', btn: 'wa' },
+        { id: 'sb1', img: sbk('hero'), title: 'Modern Indonesian', line: 'Best Modern Indonesian Restaurant, Exquisite Awards 2025', venue: 'Spice by Blake', btn: 'wa' },
+        { id: 'sb1b', img: sbk('room'), title: 'Open kitchen, big bar', line: 'The heat of the grill and the rhythm of the team, right in front of you', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sb2', img: sbk('skewers'), title: 'Off the grill', line: 'Sate and skewers over charcoal', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sb3', img: sbk('counter'), title: 'Eat at the counter', line: 'Front row to the open kitchen', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sb4', img: sbk('cocktails'), title: 'Our cocktails', line: 'Indonesian herbs, spices and tropical fruits', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sb5', img: sbk('boat'), title: 'Spice at sea', line: 'Private dining on the water', venue: 'Spice by Blake', btn: 'wa' },
         { id: 'sb6', img: mz('dining'), title: 'Mozaic · by the same chef', line: 'Fine dining in Ubud since 2001', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
-        { id: 'sb7', img: mz('tipple'), title: 'Start in the Tipple Room', line: 'Canapés and crafted cocktails', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
-        { id: 'sb8', img: mz('trout'), title: 'Seasonal tasting menu', line: 'Bali produce, with optional wine pairing', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
-        { id: 'sb9', img: mz('chefstable'), title: "Chef's Table in the Workshop", line: 'Watch the team cook in front of you', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
+        { id: 'sb7', img: mz('tipple'), title: 'The Tipple Room', line: 'Canapés and crafted cocktails', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
+        { id: 'sb8', img: mz('trout'), title: 'Tasting menu', line: 'Bali produce, with optional wine pairing', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
+        { id: 'sb9', img: mz('chefstable'), title: 'The Chef\'s Table', line: 'Watch the team cook in front of you', venue: 'Mozaic', btn: 'book', url: MZ_BOOK },
         { id: 'sb10', img: mz('garden'), title: 'Finish in the garden', line: 'Petit fours under the trees', venue: 'Mozaic', btn: 'book', url: MZ_BOOK }
       ],
       deals: [
@@ -1268,7 +1268,7 @@ P.spiceblake = {
           details: 'For one evening only, Spice by Blake joins forces with Bola Bali for a flavour-packed celebration of fire, smoke and seriously good food: juicy smoky pork ribs, urutan hotdogs and bold flavours made for getting your hands a little messy.', notes: 'Come hungry and bring your favourite people.' },
         { id: 'sbe1', img: mz('wo-25'), title: '25 Years of Mozaic', line: 'Chef Blake and five guest chefs, eight courses', date: y + '-12-05', time: '18:00', time2: '23:00', venue: 'Mozaic', btn: 'book', url: MZ_BOOK,
           details: "Chef Blake Thornley and five of Bali's most distinguished chefs cook an eight-course legacy menu at Mozaic, Ubud. IDR 1,800,000++ per person.", notes: 'Reservations are essential.' },
-        { id: 'sbe2', img: sbk('xmas'), title: "Feed Me, It's Christmas", line: '24 & 25 Dec · 4 courses, 8 dishes to share · Rp 588k++', date: y + '-12-24', time: '18:00', venue: 'Spice by Blake', btn: 'wa', hl: true,
+        { id: 'sbe2', img: sbk('xmas'), title: 'Feed Me Christmas', line: '24 & 25 Dec · 4 courses, 8 dishes to share · Rp 588k++', date: y + '-12-24', time: '18:00', venue: 'Spice by Blake', btn: 'wa', hl: true,
           details: 'The Festive Edition of our signature Feed Me menu: 4 courses, 8 dishes shared at the table. Start with a glass of sparkling and let our kitchen take care of the rest. On 24 and 25 December, from 6pm. IDR 588K++ per person, welcome sparkling included.', notes: 'Book your table on WhatsApp.' }
       ],
       gallery: ['hero', 'room', 'kitchen', 'counter', 'bar', 'stairs', 'boat', 'blake', 'grill', 'chefs', 'table', 'feast', 'share', 'skewers', 'ribs', 'curry', 'rolls', 'rice', 'fritters', 'prawns', 'salad', 'chicken', 'dessert', 'cocktails', 'spices', 'boatdish', 'plate']
@@ -1312,9 +1312,9 @@ P.ulu = {
       slides: [
         { id: 'ul1', img: ul('pool'), title: 'Your daybed on the cliff', line: 'Pool, palms and the Indian Ocean', venue: 'Ulu Cliffhouse', btn: 'book', url: UL_BOOK },
         { id: 'ul2', img: ul('lounge'), title: 'Golden hour, front row', line: 'Sunset lounge over the waves', venue: 'Ulu Cliffhouse', btn: 'book', url: UL_BOOK },
-        { id: 'ul3', img: ul('deck'), title: 'Down the steps to the sea deck', line: 'Our bar above the reef', venue: 'Ulu Cliffhouse' },
+        { id: 'ul3', img: ul('deck'), title: 'The sea deck', line: 'Our bar above the reef', venue: 'Ulu Cliffhouse' },
         { id: 'ul4', img: ul('brunch'), title: 'Breakfast from 8am', line: 'Coffee, eggs and ocean views', venue: 'Ulu Cliffhouse', btn: 'book', url: UL_BOOK },
-        { id: 'ul5', img: ul('dinner'), title: 'Dinner under the lanterns', line: 'Wood-fired plates and bubbles', venue: 'Ulu Cliffhouse', btn: 'book', url: UL_BOOK },
+        { id: 'ul5', img: ul('dinner'), title: 'Lantern dinners', line: 'Wood-fired plates and bubbles', venue: 'Ulu Cliffhouse', btn: 'book', url: UL_BOOK },
         { id: 'ub1', img: bu('fire'), title: 'burnt', line: 'Cooked over wood and charcoal: local seafood, dry-aged meats, seasonal produce', venue: 'burnt', btn: 'book', url: UL_BOOK },
         { id: 'ub2', img: bu('dining'), title: 'Dining Room & Bar', line: 'The open fire kitchen sits at the centre of the room', venue: 'burnt', btn: 'book', url: UL_BOOK },
         { id: 'ub3', img: bu('terrace'), title: 'Sunset Terrace', line: 'Watch the sun drop into the Indian Ocean as the flames get to work', venue: 'burnt', btn: 'book', url: UL_BOOK },

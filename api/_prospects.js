@@ -1470,7 +1470,7 @@ P.bask = {
       gift: { on: true, title: 'Give a day at BASK', line: 'A daybed, a long lunch or dinner by the sea. Tell us the amount and who it is for.', to: '6287768042339', amounts: [1000000, 2000000, 5000000], max: 10000000 },
       slides: [   // Robbie 11 Dec: mixed, an event first. Pomona's own highlights show on Pomona's page (template: Our other venues keep their own)
         { id: 'bs6', img: '/demo-guest/p-bnc-nye.jpg', title: "New Year's Eve " + y, line: 'Live band, DJ Devlar and midnight fireworks', venue: 'BASK Beach Club', ev: 'be3' },
-        { id: 'bs2', img: bk('bc-vvip'), title: 'Your daybed by the pool', line: 'Cabanas, king daybeds and VIP lounges', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
+        { id: 'bs2', img: bk('bc-vvip'), title: 'Daybeds by the pool', line: 'Cabanas, king daybeds and VIP lounges', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
         { id: 'bs3', img: bk('rosalee-1'), title: 'Rosalee', line: 'Fourteen seats, one nightly menu, below ground', venue: 'Rosalee', btn: 'book', url: BASK_BOOK },
         { id: 'bs5', img: '/demo-guest/p-baskr-suite3-1.jpg', title: 'Beachfront 3 Bed Suite', line: 'Our biggest villa, right on the sand', venue: '', btn: 'book', url: BASK_STAY },
         { id: 'bs8', img: bk('wine-2'), title: "Winemaker's dinner", line: 'Five courses, five wines, with Manuel', venue: 'BASK Beach Club', ev: 'be1' },

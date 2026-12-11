@@ -1469,7 +1469,7 @@ P.bask = {
       theme: { top: '#0A0A0A', acc: '#CDA86B', pg: '#F5F1EA' }, motion: true, video: '/demo-guest/p-bask-film.mp4',
       gift: { on: true, title: 'Give a day at BASK', line: 'A daybed, a long lunch or dinner by the sea. Tell us the amount and who it is for.', to: '6287768042339', amounts: [1000000, 2000000, 5000000], max: 10000000 },
       slides: [   // Robbie 11 Dec: mixed, an event first. Pomona's own highlights show on Pomona's page (template: Our other venues keep their own)
-        { id: 'bs6', img: '/demo-guest/p-bnc-nye.jpg', title: "New Year's Eve " + y, line: 'Live band, DJ Devlar and midnight fireworks', venue: 'BASK Beach Club', ev: 'be3' },
+        { id: 'bs6', img: bk('wine-3'), title: "New Year's Eve " + y, line: 'Live band, DJ Devlar and midnight fireworks', venue: 'BASK Beach Club', ev: 'be3' },
         { id: 'bs2', img: bk('bc-vvip'), title: 'Daybeds by the pool', line: 'Cabanas, king daybeds and VIP lounges', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
         { id: 'bs3', img: bk('rosalee-1'), title: 'Rosalee', line: 'Fourteen seats, one nightly menu, below ground', venue: 'Rosalee', btn: 'book', url: BASK_BOOK },
         { id: 'bs5', img: '/demo-guest/p-baskr-suite3-1.jpg', title: 'Beachfront 3 Bed Suite', line: 'Our biggest villa, right on the sand', venue: '', btn: 'book', url: BASK_STAY },
@@ -1490,7 +1490,7 @@ P.bask = {
         { id: 'be1', img: bk('wine-2'), title: "Winemaker's dinner", line: 'Five courses, five wines, with Manuel', date: addDays(today, 9), time: '19:00', time2: '23:00', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK,
           details: 'Five courses from the fire, each paired with a wine chosen by our sommelier Manuel.', price: 'Set menu, paired wines', notes: 'Members get first pick of tables.' },
         { id: 'be2', img: bk('serving-2'), title: 'Christmas Eve by the sea', line: 'Lobster, the grill and a long table on the sand', date: y + '-12-24', time: '18:00', time2: '23:00', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
-        { id: 'be3', img: '/demo-guest/p-bnc-nye.jpg', title: "New Year's Eve", line: 'Live band from 6pm, DJ Devlar and midnight fireworks', date: y + '-12-31', time: '18:00', time2: '01:00', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK,
+        { id: 'be3', img: bk('wine-3'), title: "New Year's Eve", line: 'Live band from 6pm, DJ Devlar and midnight fireworks', date: y + '-12-31', time: '18:00', time2: '01:00', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK,
           details: 'A live band from 6pm, DJ Devlar into the night and fireworks over the sea at midnight. Book your table or daybed now.', notes: 'Members get first pick of daybeds.' },
         { id: 'be4', img: pm('restaurant-02'), title: 'Fiesta night', line: 'Live band, tacos and tequila on the sand', date: addDays(today, 5), time: '18:00', time2: '23:00', venue: 'Pomona', btn: 'wa',
           details: 'A Latin band on the sand, tacos off the grill and tequila at the bar. Come hungry.' }

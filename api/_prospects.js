@@ -1469,14 +1469,14 @@ P.bask = {
       theme: { top: '#0A0A0A', acc: '#CDA86B', pg: '#F5F1EA' }, motion: true, video: '/demo-guest/p-bask-film.mp4',
       gift: { on: true, title: 'Give a day at BASK', line: 'A daybed, a long lunch or dinner by the sea. Tell us the amount and who it is for.', to: '6287768042339', amounts: [1000000, 2000000, 5000000], max: 10000000 },
       slides: [   // Robbie 11 Dec: mixed, an event first. Pomona's own highlights show on Pomona's page (template: Our other venues keep their own)
-        { id: 'bs6', img: '/demo-guest/p-bnc-nye.jpg', title: "New Year's Eve " + y, line: '', venue: 'BASK Beach Club', ev: 'be3' },
+        { id: 'bs6', img: '/demo-guest/p-bnc-nye.jpg', title: "New Year's Eve " + y, line: 'Live band, DJ Devlar and midnight fireworks', venue: 'BASK Beach Club', ev: 'be3' },
         { id: 'bs2', img: bk('bc-vvip'), title: 'Your daybed by the pool', line: 'Cabanas, king daybeds and VIP lounges', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
         { id: 'bs3', img: bk('rosalee-1'), title: 'Rosalee', line: 'Fourteen seats, one nightly menu, below ground', venue: 'Rosalee', btn: 'book', url: BASK_BOOK },
         { id: 'bs5', img: '/demo-guest/p-baskr-suite3-1.jpg', title: 'Beachfront 3 Bed Suite', line: 'Our biggest villa, right on the sand', venue: '', btn: 'book', url: BASK_STAY },
-        { id: 'bs8', img: bk('wine-2'), title: "Winemaker's dinner", line: '', venue: 'BASK Beach Club', ev: 'be1' },
+        { id: 'bs8', img: bk('wine-2'), title: "Winemaker's dinner", line: 'Five courses, five wines, with Manuel', venue: 'BASK Beach Club', ev: 'be1' },
         { id: 'bs7', img: bk('flame-1'), title: 'From sea to flame', line: 'An open kitchen built around the fire', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
-        { id: 'bs9', img: bk('rosalee-7'), title: 'Late cocktails underground', line: 'Jazz, funk and the bar to yourself', venue: 'Rosalee' },
-        { id: 'bs1', img: pm('restaurant-02'), title: 'Fiesta night', line: '', venue: 'Pomona', ev: 'be4' },
+        { id: 'bs9', img: bk('rosalee-7'), title: 'Late cocktails', line: 'Jazz, funk and the bar to yourself', venue: 'Rosalee' },
+        { id: 'bs1', img: pm('restaurant-02'), title: 'Fiesta night', line: 'Live band, tacos and tequila on the sand', venue: 'Pomona', ev: 'be4' },
         { id: 'bs4', img: pm('restaurant-03'), title: 'Pomona', line: 'A Latin kitchen on the beach, wood fire at the centre', venue: 'Pomona', btn: 'wa' },
         { id: 'bs10', img: pm('hero-poster'), title: 'Ceviche, tacos and tequila', line: 'And the whole kitchen is gluten free', venue: 'Pomona', btn: 'wa' }
       ],

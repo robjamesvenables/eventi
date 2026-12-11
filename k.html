@@ -374,6 +374,7 @@ html:not(.dkm) body.ownacc .book .b2{background:#1C1A19;color:#fff}
 .lbs{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .lbs img{width:100%;max-height:calc(100vh - 190px);object-fit:contain;display:block}
 .lbf{padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;box-sizing:border-box}
+.lbt{min-width:0;color:white}.lbt b{display:block;font-size:22px;font-weight:900;letter-spacing:-.3px;line-height:1.2}.lbt small{display:block;font-size:15px;color:#CBD5E1;margin-top:6px;line-height:1.4}
 .lbf b{color:white;font-size:16px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lbf button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbf button{flex:0 1 auto;max-width:100%;min-width:0;margin:0 auto;padding:13px 18px;font-size:15px !important;display:flex;align-items:center;gap:6px;background:white;color:#0F1E2E;border:0;border-radius:12px;padding:11px 14px;font:800 14px Inter,sans-serif;cursor:pointer}
 .lba{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:var(--acc,#0D9488);color:var(--acc-ink,#fff);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.35)}
@@ -1028,7 +1029,8 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
         var go = home && x.venue && many && !self && placeOf(lc(x.venue)) ? '<span class="more">See more ' + svg('<path d="m9 18 6-6-6-6"/>', 14) + '</span>' : '';   // slides only ever say "See more" (to that place) - booking lives in the Book button
         var goKey = home && x.venue && many && !self && placeOf(lc(x.venue)) ? lc(x.venue) : '';
         if (x.ev && !goKey) return '<div class="sd tap" data-ev="' + esc(x.ev) + '" role="button" tabindex="0">' + pic(x.img, x.title) + '<div class="ov"><b>' + esc(x.title) + '</b>' + (x.line ? '<small>' + esc(x.line) + '</small>' : '') + '<div class="ovr"><span class="more">See more ' + svg('<path d="m9 18 6-6-6-6"/>', 14) + '</span>' + discBadge2(x) + '</div></div></div>';
-        return '<div class="sd' + (goKey ? ' tap' : '') + '"' + (goKey ? ' data-go="' + esc(goKey) + '"' + (x.ev ? ' data-goev="' + esc(x.ev) + '"' : '') + hit(x.id) + ' role="link" tabindex="0"' : '') + '>' + pic(x.img, x.title) + '<div class="ov">' + (x.title ? '<b>' + esc(x.title) + '</b>' : '') + (x.line || where ? '<small>' + esc([x.line, where].filter(Boolean).join(' · ')) + '</small>' : '') + ((go || x.perk) ? '<div class="ovr">' + go + discBadge2(x) + '</div>' : '') + '</div></div>';
+        var shi = !goKey ? (window.__SHI || (window.__SHI = [])).push({ img: x.img, t: x.title || '', l: x.line || '' }) - 1 : -1;   // Robbie 11 Dec: a highlight that goes nowhere opens its photo big, with its title and line
+        return '<div class="sd tap"' + (goKey ? ' data-go="' + esc(goKey) + '"' + (x.ev ? ' data-goev="' + esc(x.ev) + '"' : '') + hit(x.id) + ' role="link" tabindex="0"' : ' data-shi="' + shi + '" role="button" tabindex="0" aria-label="Open photo"') + '>' + pic(x.img, x.title) + '<div class="ov">' + (x.title ? '<b>' + esc(x.title) + '</b>' : '') + (x.line || where ? '<small>' + esc([x.line, where].filter(Boolean).join(' · ')) + '</small>' : '') + ((go || x.perk) ? '<div class="ovr">' + go + discBadge2(x) + '</div>' : '') + '</div></div>';
       }).join('') + '</div>' + (list.length > 1 ? '<div class="dots" id="dots">' + list.map(function(x, i){ return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') + '</div>';
     };
     // The guest guide is its own add-on with its own QR (Robbie 19 Nov): no Hotel guide button on the member page
@@ -1046,7 +1048,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     // Their film plays on its own at the very top (muted, on a loop); 'Sound on' opens it full with sound
     // The picture shown while YouTube starts: the venue's own first photo (YouTube's thumbnail is often the worst frame); YouTube's only if they have no photos
     var filmHtml = function(){
-      if (gp.video) return '<div class="hv' + (gp.videoTall ? ' tall' : '') + '"><video id="hvv" autoplay muted loop playsinline disableremoteplayback disablepictureinpicture x-webkit-airplay="deny" controlslist="nodownload nofullscreen noremoteplayback" preload="auto" poster="' + esc(gp.videoPoster || gp.video.replace(/\.mp4$/, '.jpg')) + '" src="' + esc(gp.video) + '"></video><button id="hvs">' + svg('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>', 16) + '<span>Sound on</span></button></div>';
+      if (gp.video) return '<div class="hv' + (gp.videoTall ? ' tall' : '') + '"><video id="hvv" autoplay muted loop playsinline disableremoteplayback disablepictureinpicture x-webkit-airplay="deny" controlslist="nodownload nofullscreen noremoteplayback" preload="auto" poster="' + esc(gp.videoPoster || gp.video.replace(/\.mp4$/, '.jpg')) + '" src="' + esc(gp.video) + '"></video><button id="hvs" style="display:none">' + svg('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>', 16) + '<span>Sound on</span></button></div>';
       return gp.film ? '<div class="hv' + (gp.filmTall ? ' tall yt' : '') + '" id="hv"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(gp.film) + '?autoplay=1&mute=1&loop=1&playlist=' + esc(gp.film) + (gp.filmStart ? '&start=' + (+gp.filmStart) : '') + '&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1" allow="autoplay; encrypted-media" title="Film" tabindex="-1" id="hvf"></iframe><div class="hvp hvb" id="hvp"></div><button id="film">' + svg('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>', 16) + 'Sound on</button></div>' : ''; };
     // With a video at the top, the photo slideshow moves to just under the member card - the video and the photos never sit on top of each other
     var topAndCard = function(slides){
@@ -1616,9 +1618,11 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       var hvv = document.getElementById('hvv'), hvs = document.getElementById('hvs');
       if (hvv) { var shape = function(){ if (hvv.videoWidth) hvv.parentNode.classList.toggle('tall', hvv.videoHeight > hvv.videoWidth); }; hvv.addEventListener('loadedmetadata', shape); shape();
         var pl = hvv.play(); if (pl && pl.catch) pl.catch(function(){}); if (hvs) hvs.onclick = function(){ hvv.muted = !hvv.muted; if (!hvv.muted) { hvv.currentTime = 0; hvv.play(); } hvs.querySelector('span').textContent = hvv.muted ? 'Sound on' : 'Sound off'; }; 
-        // A clip with no sound (many reels): no 'Sound on' button. Checked after it has played a moment, by whatever the phone's browser offers
-        if (hvs) setTimeout(function(){ var has = hvv.audioTracks ? hvv.audioTracks.length > 0 : hvv.mozHasAudio !== undefined ? hvv.mozHasAudio : hvv.webkitAudioDecodedByteCount !== undefined ? hvv.webkitAudioDecodedByteCount > 0 : true;
-          if (!has && hvv.currentTime > 0.5) hvs.remove(); }, 2500); }
+        // Robbie 11 Dec: the Sound on button starts hidden and only appears once the clip is known to have sound - a silent clip never shows it, for every app
+        if (hvs) { var sndChk = function(){ if (!hvs.parentNode || hvs.style.display !== 'none') return; var known = !!hvv.audioTracks || hvv.mozHasAudio !== undefined || hvv.webkitAudioDecodedByteCount !== undefined;
+            var has = hvv.audioTracks ? hvv.audioTracks.length > 0 : hvv.mozHasAudio !== undefined ? hvv.mozHasAudio : hvv.webkitAudioDecodedByteCount !== undefined ? hvv.webkitAudioDecodedByteCount > 0 : true;
+            if (has && (!known || hvv.audioTracks || hvv.currentTime > 0.3)) hvs.style.display = ''; };
+          hvv.addEventListener('loadedmetadata', function(){ if (hvv.audioTracks) sndChk(); }); setTimeout(sndChk, 1200); setTimeout(sndChk, 2600); setTimeout(sndChk, 5000); } }
       // YouTube takes a moment to start: show the video's own still picture on top, then fade it once the player has loaded
       var hvf = document.getElementById('hvf'), hvp = document.getElementById('hvp');
       if (hvf && hvp) {
@@ -1720,6 +1724,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
         io.observe(end);
       });
       Array.prototype.forEach.call(document.querySelectorAll('[data-gal]'), function(b){ b.onclick = function(){ viewer(GAL[b.getAttribute('data-gal')], +b.getAttribute('data-i')); }; });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-shi]'), function(b){ var go = function(){ var x = (window.__SHI || [])[+b.getAttribute('data-shi')]; if (x) viewer({ list: [x] }, 0); }; b.onclick = go; b.onkeydown = function(e){ if (e.key === 'Enter') go(); }; });
       // Menu: its pictures, one under the other, inside the page (scroll, pinch to zoom, X to close) - never a download
       Array.prototype.forEach.call(document.querySelectorAll('[data-menu]'), function(b){ b.onclick = function(e){ e.preventDefault();
         var m = ((placeOf(key) || (!many ? places[0] : null) || {}).menus || [])[+b.getAttribute('data-menu')];   // one-place venues: the menu button sits on the main page if (!m || !m.pages || !m.pages.length) return;
@@ -1733,9 +1738,9 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       }; });
       var viewer = function(g, start){
         var lb = document.getElementById('lb'), n = g.list.length; lb.classList.remove('mv');
-        lb.innerHTML = '<span class="lbn" id="lbn">' + (start + 1) + ' / ' + n + '</span><button class="lbx" id="lbx" aria-label="Close">' + svg(I.x, 20) + '</button>' +
+        lb.innerHTML = '<span class="lbn" id="lbn"' + (n > 1 ? '' : ' style="display:none"') + '>' + (start + 1) + ' / ' + n + '</span><button class="lbx" id="lbx" aria-label="Close">' + svg(I.x, 20) + '</button>' +
           '<div class="lbr" id="lbr">' + g.list.map(function(x){
-            return '<div class="lbs"><img src="' + esc(x.img) + '" alt=""><div class="lbf"></div></div>';   // just the photo, like Instagram - no buttons
+            return '<div class="lbs"><img src="' + esc(x.img) + '" alt=""><div class="lbf">' + (x.t ? '<div class="lbt"><b>' + esc(x.t) + '</b>' + (x.l ? '<small>' + esc(x.l) + '</small>' : '') + '</div>' : '') + '</div></div>';   // just the photo, like Instagram - a highlight's photo also shows its title and line
           }).join('') + '</div>' + (n > 1 ? '<button class="lba l" id="lbl" aria-label="Back">' + svg('<path d="m15 18-6-6 6-6"/>', 26) + '</button><button class="lba r" id="lbrr" aria-label="Next">' + svg('<path d="m9 18 6-6-6-6"/>', 26) + '</button>' : '');
         lb.classList.add('on'); document.body.style.overflow = 'hidden';
         try { history.pushState({ place: key, lb: 1 }, '', location.pathname + location.search); } catch (e) {}

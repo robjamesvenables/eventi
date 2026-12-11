@@ -1419,9 +1419,98 @@ P.boyncow = {
   }
 };
 
-const CODES = { B2NCOW: 'boyncow', U4LUCH: 'ulu', S2NSET: 'sunset', S3NJAB: 'senja', K8SNGA: 'sangsaka', B6PADL: 'bpa', S8HLTR: 'shelter', T7RNSB: 'trans', '5NKGZJ': 'trans', S4DK7R: 'sundari', M3SNRY: 'masonry', L5UMAB: 'luma', B7RNCH: 'brunch', L7LASQ: 'lolas', K2DETA: 'kudeta', S9LTLK: 'kudeta', S3EAST: 'southeast', M6MSAN: 'mamasan', M8ZAIC: 'mozaic', S6PBLK: 'spiceblake', T6RSBY: 'transsby', L1LATS: 'lilates' };   // L5UMAB = Luma keyring: its own Luma demo (different owners from Sangsaka)   // 5NKGZJ = the printed sample card, shown as Trans for the GM demo
+// BASK Gili Meno (Greg Meyer): the beach club is the main venue, Rosalee sits inside it, Pomona (its own pink brand) is Our other venues,
+// and the villas are Our villas. Photos, menus, numbers and villa details from baskgilimeno.com and pomonagilimeno.com (11 Dec 2026).
+// Perks, deals, events and dates are made up for the demo. Colours: BASK black, Sangsaka gold, warm off-white (Robbie 11 Dec).
+const bk = n => '/demo-guest/p-bask-' + n + '.jpg';
+const pm = n => '/demo-guest/p-pom-' + n + '.jpg';
+const BASK_BOOK = 'https://booking.resdiary.com/widget/Standard/BASKBeachClub/1248';
+const BASK_STAY = 'https://baskgilimeno.com/book';
+const BASK_MAP = 'https://www.google.com/maps/search/?api=1&query=BASK+Gili+Meno';
+const POM_WA = '6285137349456', POM_MAP = 'https://www.google.com/maps/search/?api=1&query=Pomona+Gili+Meno';
+P.bask = {
+  brand: 'BASK', logo: '/demo-guest/p-bask-logo.png', icon: '/demo-guest/p-bask-icon', first: 'Greg', tier: 'member', visits: 6, since: 2025, favourite: 'BASK Beach Club',
+  perks: ['10% off your villa stay', '15% off food and drinks at the Beach Club and Rosalee', '10% off at Pomona', '20% off spa treatments in your villa', "Members' sunset hour, 5-7pm daily", 'Priority booking for daybeds and cabanas', 'Late check-out or early check-in, when available'],   // Robbie 11 Dec: one membership for the whole brand - villas, Beach Club, Pomona
+  perkIcons: ['bed', 'pct', 'pct', 'leaf', 'cocktail', 'sun', 'key'],
+  reward: { target: 10, text: 'A night in a beachfront suite' },
+  venues: [
+    { name: 'BASK Beach Club', area: 'Gili Meno', opens: '07:00', closes: '23:00', phone: '+62 812 3764 7471', email: 'info@baskgilimeno.com', book: BASK_BOOK, map: BASK_MAP, review: BASK_MAP },
+    { name: 'Rosalee', area: 'Gili Meno', opens: '18:00', closes: '00:00', phone: '+62 812 3764 7471', email: 'info@baskgilimeno.com', book: BASK_BOOK, map: BASK_MAP },
+    { name: 'Pomona', area: 'Gili Meno', opens: '11:00', closes: '22:00', wa: POM_WA, phone: '+62 851 3734 9456', map: POM_MAP }
+  ],
+  stay: BASK_STAY,
+  roomsTitle: 'Our villas',
+  ourRooms: (function(){   // the seven villa types, names, lines, sizes and beds from baskgilimeno.com/stay
+    const det = (size, bed, pool) => [['The villa', [size + ' interior', bed].concat(pool ? [pool] : [])], ['Also included', ['Free bikes', 'Free Wi-Fi']]];
+    return [
+      { k: 'pond', name: 'Pond View Studio', line: 'A relaxed studio with garden views, made for couples', details: det('32m²', '1 King bed') },
+      { k: 'plunge', name: 'Studio Plunge', line: 'Your own plunge pool, garden outlook and a quiet terrace', details: det('48m²', '1 King bed', 'Private plunge pool') },
+      { k: 'plus', name: 'Studio Plus', line: 'Comfort, simplicity and ease, with garden views', details: det('48m²', '1 King bed') },
+      { k: 'suite1', name: 'Beachfront 1 Bed Suite', line: 'Wraparound terrace and a private infinity pool', details: det('75m²', '1 King bed', 'Private infinity pool') },
+      { k: 'loft', name: 'Loft', line: 'Two storeys, covered balconies and a plunge pool, for up to four', details: det('118m²', '1 King bed + 1 splittable king', 'Private plunge pool') },
+      { k: 'suite2', name: 'Beachfront 2 Bed Suite', line: 'Two bedrooms on the beach, with terrace and plunge pool', details: det('109m²', '1 King bed + 1 splittable king', 'Private plunge pool') },
+      { k: 'suite3', name: 'Beachfront 3 Bed Suite', line: 'Our biggest villa, right on the sand, with its own pool', details: det('218m²', '1 Super king + 2 splittable kings', 'Private pool') }
+    ].map(r => Object.assign(r, { img: '/demo-guest/p-baskr-' + r.k + '-1.jpg', imgs: [{ img: '/demo-guest/p-baskr-' + r.k + '-1.jpg', th: '/demo-guest/p-baskr-t-' + r.k + '-1.jpg' }], benefits: ['Members: late check-out when available'] }));
+  })(),
+  contact: { phone: '+62 812 3764 7471', email: 'info@baskgilimeno.com', map: BASK_MAP, ig: 'baskgilimeno' },
+  acts: [   // the day Greg describes: easy music in the morning, beach club music from 11:30, dinner jazz from 6:30
+    { title: 'Breakfast on the sand', line: 'From 7am, with easy 60s, 70s and 80s', every: [0, 1, 2, 3, 4, 5, 6], start: '07:00', end: '11:00', venue: 'BASK Beach Club', ic: 'food' },
+    { title: 'Resident DJ', line: 'Beach club music by the pool', every: [5, 6], start: '13:00', end: '18:30', venue: 'BASK Beach Club', ic: 'music' },
+    { title: 'Dinner jazz', line: 'The music slows down as the sun sets', every: [1, 3, 5], start: '18:30', end: '22:00', venue: 'BASK Beach Club', ic: 'music' },
+    { title: 'Wine tasting', line: 'With our sommelier Manuel', every: [2, 4], start: '17:00', end: '18:30', venue: 'BASK Beach Club', ic: 'drinks' },
+    { title: 'Tasting menu', line: 'Five courses, 14 seats, below ground', every: [3, 4, 5, 6], start: '19:00', end: '22:30', venue: 'Rosalee', ic: 'food' },
+    { title: 'Jazz and funk', line: 'Late cocktails underground', every: [5, 6], start: '21:30', end: '00:00', venue: 'Rosalee', ic: 'music' },
+    { title: 'Happy hour', line: 'Pisco sours, margaritas, caipirinhas and Heineken on tap', every: [0, 1, 2, 3, 4, 5, 6], start: '16:00', end: '18:00', venue: 'Pomona', ic: 'drinks' },
+    { title: 'Live music on the sand', line: 'Latin sounds by the fire', every: [0, 3, 6], start: '18:00', end: '21:00', venue: 'Pomona', ic: 'music' }
+  ],
+  content: today => {
+    const y = year(today);
+    return { placesTitle: 'Inside BASK',   // Robbie 11 Dec: BASK is the brand - Inside (Beach Club, Rosalee), Our villas, Pomona under Our other venues (the Trans layout)
+      theme: { top: '#0A0A0A', acc: '#CDA86B', pg: '#F5F1EA' }, motion: true, video: '/demo-guest/p-bask-film.mp4',
+      gift: { on: true, title: 'Give a day at BASK', line: 'A daybed, a long lunch or dinner by the sea. Tell us the amount and who it is for.', to: '6287768042339', amounts: [1000000, 2000000, 5000000], max: 10000000 },
+      slides: [
+        { id: 'bs1', img: bk('home-escape'), title: 'This is how life should feel', line: '400 metres of white sand on Gili Meno', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
+        { id: 'bs2', img: bk('bc-vvip'), title: 'Your daybed by the pool', line: 'Cabanas, king daybeds and VIP lounges', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
+        { id: 'bs3', img: bk('flame-1'), title: 'From sea to flame', line: 'An open kitchen built around the fire', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
+        { id: 'bs4', img: bk('wine-3'), title: 'An award-winning cellar', line: 'Wine Spectator Award of Excellence, three years running', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
+        { id: 'bs5', img: bk('rosalee-1'), title: 'Rosalee', line: 'Fourteen seats, one nightly menu, below ground', venue: 'Rosalee', btn: 'book', url: BASK_BOOK },
+        { id: 'bs6', img: bk('rosalee-7'), title: 'Late cocktails underground', line: 'Jazz, funk and the bar to yourself', venue: 'Rosalee' },
+        { id: 'bs7', img: bk('villa-main'), title: 'Wake up on the beach', line: 'Pool villas steps from the water', venue: '', btn: 'book', url: BASK_STAY },
+        { id: 'bs8', img: pm('restaurant-03'), title: 'Pomona', line: 'A Latin kitchen on the beach, wood fire at the centre', venue: 'Pomona', btn: 'wa' },
+        { id: 'bs9', img: pm('hero-poster'), title: 'Ceviche, tacos and tequila', line: 'And the whole kitchen is gluten free', venue: 'Pomona', btn: 'wa' }
+      ],
+      deals: [
+        { id: 'bd1', img: bk('bc-food-1'), title: 'Members: sunset cocktails 2 for 1', when: 'Daily · 5–7pm', venue: 'BASK Beach Club' },
+        { id: 'bd2', img: bk('bc-king-daybed'), title: 'Members: no minimum spend on daybeds', when: 'Monday to Thursday', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
+        { id: 'bd3', img: bk('wine-1'), title: 'Members: 10% off any bottle from the cellar', when: 'Every night', venue: 'BASK Beach Club' },
+        { id: 'bd4', img: pm('restaurant-05'), title: 'Happy hour · pisco sours and margaritas', when: 'Daily · 4–6pm', venue: 'Pomona', btn: 'wa' }
+      ],
+      events: [
+        { id: 'be1', img: bk('wine-2'), title: "Winemaker's dinner", line: 'Five courses, five wines, with Manuel', date: addDays(today, 9), time: '19:00', time2: '23:00', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK, hl: true,
+          details: 'Five courses from the fire, each paired with a wine chosen by our sommelier Manuel.', price: 'Set menu, paired wines', notes: 'Members get first pick of tables.' },
+        { id: 'be2', img: bk('serving-2'), title: 'Christmas Eve by the sea', line: 'Lobster, the grill and a long table on the sand', date: y + '-12-24', time: '18:00', time2: '23:00', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK },
+        { id: 'be3', img: bk('home-dine'), title: "New Year's Eve", line: 'Dinner on the beach, then the party', date: y + '-12-31', time: '19:00', time2: '01:00', venue: 'BASK Beach Club', btn: 'book', url: BASK_BOOK, hl: true,
+          details: 'Dinner by the water, a DJ until late and midnight on the beach.' },
+        { id: 'be4', img: pm('restaurant-02'), title: 'Fiesta night', line: 'Live band, tacos and tequila on the sand', date: addDays(today, 5), time: '18:00', time2: '23:00', venue: 'Pomona', btn: 'wa' }
+      ],
+      gallery: ['home-escape', 'beachclub-aerial', 'bc-hero-2', 'bc-cabana', 'bc-daybeds', 'bc-king-daybed', 'bc-lounge', 'bc-vvip', 'bc-vip-l-lounge', 'bc-vip-u-lounge', 'bc-restaurant-lounge', 'bc-music-1', 'restaurant-main', 'home-relax', 'flame-1', 'bc-food-1', 'bc-food-2', 'dining-1', 'serving-1', 'serving-2', 'serving-3', 'serving-5', 'serving-6', 'wine-1', 'wine-2', 'wine-3', 'wine-4', 'home-dine'].map((n, i) => ({ id: 'bkg' + i, img: bk(n), venue: 'BASK Beach Club' }))
+        .concat(['rosalee-1', 'rosalee-2', 'rosalee-3', 'rosalee-4', 'rosalee-5', 'rosalee-6', 'rosalee-7'].map((n, i) => ({ id: 'bkr' + i, img: bk(n), venue: 'Rosalee' })))
+        .concat(['villa-main', 'room-2bed', 'wellbeing-hero', 'act-nest', 'act-diving', 'sustain-2', 'act-island-hopping'].map((n, i) => ({ id: 'bkv' + i, img: bk(n), venue: '' })))
+        .concat(['restaurant-03', 'restaurant-04', 'restaurant-01', 'restaurant-02', 'restaurant-05'].map((n, i) => ({ id: 'pmg' + i, img: pm(n), venue: 'Pomona' }))),
+      places: {
+        'bask beach club': { img: bk('bc-hero-2'), area: 'Beach club · restaurant & bar', ig: 'baskgilimeno', menus: [{ name: 'Food & drinks', url: 'https://baskgilimeno.com/menu' }],
+          about: 'Breakfast on the sand, long lunches that drift into dinner, and a bar that runs late. Open kitchen, award-winning cellar, the sea in front.', tags: ['Daybeds & cabanas', 'Open fire kitchen', 'Wine cellar'], aboutBtn: 'Book a daybed' },
+        'rosalee': { img: bk('rosalee-1'), area: 'Underground · 14 seats', ig: 'baskgilimeno',
+          about: 'Our second restaurant, below the main one. Fourteen seats, one five-course menu each night, and a wine list from our sommelier Manuel. Then late cocktails, jazz and funk.', tags: ['Tasting menu', '14 seats', 'Late cocktails'], aboutBtn: 'Book a seat' },
+        'pomona': { img: pm('restaurant-03'), area: 'Latin kitchen · on the beach', other: true, light: true, logo: '/demo-guest/p-pom-logo.png', acc: '#D84C3D', menus: [{ name: 'Food & drinks', url: 'https://pomonagilimeno.com/menu' }] }
+      }
+    };
+  }
+};
+
+const CODES = { B4SKGM: 'bask', B2NCOW: 'boyncow', U4LUCH: 'ulu', S2NSET: 'sunset', S3NJAB: 'senja', K8SNGA: 'sangsaka', B6PADL: 'bpa', S8HLTR: 'shelter', T7RNSB: 'trans', '5NKGZJ': 'trans', S4DK7R: 'sundari', M3SNRY: 'masonry', L5UMAB: 'luma', B7RNCH: 'brunch', L7LASQ: 'lolas', K2DETA: 'kudeta', S9LTLK: 'kudeta', S3EAST: 'southeast', M6MSAN: 'mamasan', M8ZAIC: 'mozaic', S6PBLK: 'spiceblake', T6RSBY: 'transsby', L1LATS: 'lilates' };   // L5UMAB = Luma keyring: its own Luma demo (different owners from Sangsaka)   // 5NKGZJ = the printed sample card, shown as Trans for the GM demo
 // Mavis Club network: each of the guest's other venues as a logo tile (their colour, logo, how long they've been a member there)
-const KEY_CODE = { boyncow: 'B2NCOW', ulu: 'U4LUCH', sunset: 'S2NSET', senja: 'S3NJAB', sangsaka: 'K8SNGA', bpa: 'B6PADL', shelter: 'S8HLTR', trans: 'T7RNSB', sundari: 'S4DK7R', masonry: 'M3SNRY', luma: 'L5UMAB', brunch: 'B7RNCH', lolas: 'L7LASQ', kudeta: 'K2DETA', southeast: 'S3EAST', mamasan: 'M6MSAN', mozaic: 'M8ZAIC', spiceblake: 'S6PBLK', transsby: 'T6RSBY', lilates: 'L1LATS' };
+const KEY_CODE = { bask: 'B4SKGM', boyncow: 'B2NCOW', ulu: 'U4LUCH', sunset: 'S2NSET', senja: 'S3NJAB', sangsaka: 'K8SNGA', bpa: 'B6PADL', shelter: 'S8HLTR', trans: 'T7RNSB', sundari: 'S4DK7R', masonry: 'M3SNRY', luma: 'L5UMAB', brunch: 'B7RNCH', lolas: 'L7LASQ', kudeta: 'K2DETA', southeast: 'S3EAST', mamasan: 'M6MSAN', mozaic: 'M8ZAIC', spiceblake: 'S6PBLK', transsby: 'T6RSBY', lilates: 'L1LATS' };
 const club = (list, who) => list.map(c => { const v = P[c.key]; if (!v) return null; const t = (v.content('2026-01-01').theme) || {};
   return { name: v.brand, logo: v.logo, top: t.top || '#0F1E2E', area: (v.venues[0] || {}).area || '', since: c.since || '', visits: c.visits || 0,
     href: '/k/' + KEY_CODE[c.key] + '?n=' + encodeURIComponent(String(who || '').split(' ')[0]) }; }).filter(Boolean);

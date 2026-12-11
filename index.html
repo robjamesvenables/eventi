@@ -31073,6 +31073,7 @@ function openAddMoment(){
     async onOk([img, caption]){
       if(caption.trim().length < 3){ toast('Caption needs to be at least 3 characters'); return; }
       try{
+        img = await hlStoryfy(img);
         const thumb = await appDataUrlToThumb(img);
         let { data, error } = await sb.from('highlights').insert({ img, thumb, caption, by_name: announceCurrentUser }).select().single();
         if(error){
@@ -31112,6 +31113,7 @@ function editMoment(idx){
     ],
     async onOk([img, caption]){
       if(caption.trim().length < 3){ toast('Caption needs to be at least 3 characters'); return; }
+      if(img) img = await hlStoryfy(img);
       const thumb = img ? await appDataUrlToThumb(img) : null;
       if(m.dbId){
         try{
@@ -32253,6 +32255,54 @@ function appFileToDataUrls(file){
     };
     reader.onerror = reject;
     reader.readAsDataURL(file);
+  });
+}
+// Robbie 11 Dec: every highlight is made the same tall shape (like Instagram stories) when it's uploaded.
+// Square or wide photos sit in the middle on a soft, darkened, blurred copy of themselves - never cut, never stretched.
+// White borders baked into a picture are trimmed, and big photos are shrunk to 1080 x 1920 so the app stays quick.
+function hlStoryfy(dataUrl){
+  return new Promise(function(resolve){
+    try{
+      var im = new Image();
+      im.onload = function(){
+        try{
+          var W = 1080, H = 1920, sw = im.naturalWidth, sh = im.naturalHeight;
+          // trim plain white edges (checked on a small copy)
+          var sx = 0, sy = 0, cw = sw, ch = sh;
+          try{
+            var tc = document.createElement('canvas'), tw = 120, th = Math.max(1, Math.round(120 * sh / sw)); tc.width = tw; tc.height = th;
+            var tx = tc.getContext('2d'); tx.drawImage(im, 0, 0, tw, th); var px = tx.getImageData(0, 0, tw, th).data;
+            var white = function(x, y){ var k = (y * tw + x) * 4; return px[k] > 235 && px[k + 1] > 235 && px[k + 2] > 235; };
+            var rowW = function(y){ for(var x = 0; x < tw; x++) if(!white(x, y)) return false; return true; };
+            var colW = function(x){ for(var y = 0; y < th; y++) if(!white(x, y)) return false; return true; };
+            var t = 0, b = th - 1, l = 0, r = tw - 1;
+            while(t < b && rowW(t)) t++; while(b > t && rowW(b)) b--; while(l < r && colW(l)) l++; while(r > l && colW(r)) r--;
+            if((r - l) > tw * 0.4 && (b - t) > th * 0.4 && (t || l || b < th - 1 || r < tw - 1)){
+              if(t) t++; if(l) l++; if(b < th - 1) b--; if(r < tw - 1) r--;   // step one more in, so no thin white line is left
+              var f = sw / tw; sx = Math.floor(l * f); sy = Math.floor(t * f); cw = Math.ceil((r - l + 1) * f); ch = Math.ceil((b - t + 1) * f);
+            }
+          } catch(e){}
+          var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+          x.fillStyle = '#0F1E2E'; x.fillRect(0, 0, W, H);
+          var tall = Math.abs(cw / ch - W / H) < 0.04;
+          if(!tall){
+            // background: the same photo, filling the frame, blurred and darkened
+            var bs = Math.max(W / cw, H / ch), bw = cw * bs, bh = ch * bs;
+            // soft blur that works on every phone: draw it tiny, then stretch it back up
+            var sm = document.createElement('canvas'); sm.width = 27; sm.height = 48; var sx2 = sm.getContext('2d');
+            sx2.drawImage(im, sx, sy, cw, ch, (27 - bw / 40) / 2, (48 - bh / 40) / 2, bw / 40, bh / 40);
+            var md = document.createElement('canvas'); md.width = 135; md.height = 240; var mx = md.getContext('2d'); mx.imageSmoothingEnabled = true; mx.imageSmoothingQuality = 'high'; mx.drawImage(sm, 0, 0, 135, 240);   // two steps up = smooth, not blocky
+            x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(md, 0, 0, W, H);
+            x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, 0, W, H);
+          }
+          var s = Math.min(W / cw, H / ch), dw = cw * s, dh = ch * s;
+          x.drawImage(im, sx, sy, cw, ch, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          resolve(c.toDataURL('image/jpeg', 0.85));
+        } catch(e){ resolve(dataUrl); }
+      };
+      im.onerror = function(){ resolve(dataUrl); };
+      im.src = dataUrl;
+    } catch(e){ resolve(dataUrl); }
   });
 }
 function appDataUrlToThumb(dataUrl, maxDim=480, quality=0.8){

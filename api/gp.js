@@ -111,6 +111,25 @@ async function subscribe(req, res){
   return L.send(res, 200, { ok: true, saved: true, on: !off });
 }
 
+// ── Hotel Guide phone alerts (Robbie 12 Dec): anyone with the guide can turn them on - no name, no number, just "this phone said yes".
+// Saved per guide in owner_settings 'gpush:<slug>' (newest first, one per phone). Sent from the Mavis Owner page > Alerts.
+async function gsub(req, res){
+  const slug = String((req.query && req.query.g) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+  if (req.method !== 'POST' || !slug || !require('./_guides').get(slug)) return L.send(res, 400, { ok: false });
+  const b = L.body(req), off = String((req.query && req.query.on) || '1') === '0';
+  const ep = String(b.endpoint || ''), k = b.keys || {};
+  if (!PUSH_HOSTS.test(ep) || ep.length > 900) return L.send(res, 400, { ok: false });
+  if (!off && !(/^[\w-]{40,200}$/.test(String(k.p256dh || '')) && /^[\w-]{10,60}$/.test(String(k.auth || '')))) return L.send(res, 400, { ok: false });
+  const key = 'gpush:' + slug;
+  const row = (await L.db('owner_settings?select=value&key=eq.' + encodeURIComponent(key)))[0];
+  let list = []; try { let x = row && row.value; while (typeof x === 'string') x = JSON.parse(x); if (Array.isArray(x)) list = x; } catch (e) {}
+  list = list.filter(x => x && x.endpoint !== ep);
+  if (!off) list.unshift({ endpoint: ep, p256dh: String(k.p256dh), auth: String(k.auth), at: new Date().toISOString() });
+  list = list.slice(0, 20000);
+  await L.db('owner_settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key, value: list } });
+  return L.send(res, 200, { ok: true, saved: true, on: !off });
+}
+
 // ── Roster live link: /r/<token> shows one department's roster (this week and next), no login ──
 const RS_DEF_SHIFTS = [{ id: 'm', name: 'Morning', a: '08:00', b: '16:00', c: 'teal' }, { id: 'e', name: 'Evening', a: '16:00', b: '00:00', c: 'indigo' }, { id: 's', name: 'Split', a: '11:00', b: '15:00', a2: '18:00', b2: '23:00', c: 'amber' }];
 const rsParse = v => { if (!v) return null; if (typeof v === 'object') return v; try { return JSON.parse(v); } catch (e) { return null; } };
@@ -264,6 +283,7 @@ module.exports = async (req, res) => {
       return sd ? L.send(res, 200, Object.assign({ ok: true }, sd)) : L.send(res, 404, { ok: false });
     }
     if (a === 'sub') return await subscribe(req, res);
+    if (a === 'gsub') return await gsub(req, res);
     if (a === 'img') return await photo(req, res);
     if (a === 'hit') return await hit(req, res);
     if (a === 'offers') return await offers(req, res);
@@ -289,7 +309,7 @@ module.exports = async (req, res) => {
       const col = /^#[0-9a-f]{6}$/i.test(String((g.theme || {}).top || '')) ? g.theme.top : '#7A1F1F';
       const icons = g.icon ? [{ src: g.icon + '-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: g.icon + '-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }] : [{ src: '/icon-192-v6.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512-v6.png', sizes: '512x512', type: 'image/png' }];
       res.setHeader('Content-Type', 'application/manifest+json'); res.setHeader('Cache-Control', 'public, max-age=300');
-      return res.status(200).send(JSON.stringify({ id: '/g/' + slug, name: String(g.brand || 'Hotel').slice(0, 40) + ' Guest Guide', short_name: 'Guest Guide', start_url: '/g/' + slug + '?home=1', scope: '/g/' + slug, display: 'standalone', background_color: col, theme_color: col, icons }));
+      return res.status(200).send(JSON.stringify({ id: '/g/' + slug, name: g.appName || (String(g.brand || 'Hotel').slice(0, 40) + ' Guest Guide'), short_name: g.appName || 'Guest Guide', start_url: '/g/' + slug + '?home=1', scope: '/g/' + slug, display: 'standalone', background_color: col, theme_color: col, icons }));
     }
     if (a === 'icon') {   // the venue's own logo as the app icon on the guest's home screen (Mavis icon if they have none)
       const code = String((req.query && req.query.c) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);

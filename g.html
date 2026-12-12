@@ -181,6 +181,20 @@ button.t:active{transform:scale(.97)}
 .svrow{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:18px 16px 0;background:#fff;border:0;border-radius:16px;padding:13px 14px;font:inherit;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .svrow i{width:38px;height:38px;border-radius:11px;background:var(--top);color:#fff;display:grid;place-items:center;flex:none}
 .svrow b{display:block;font-size:15px;font-weight:800}.svrow small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+#npop{position:fixed;inset:0;touch-action:none;overscroll-behavior:contain;background:rgba(10,16,24,.35);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;animation:npf .2s ease}
+#npop.out{opacity:0;transition:opacity .2s}
+#npop .np-sh{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));color:#0F1E2E;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:npu .28s cubic-bezier(.2,.8,.2,1)}
+#npop .np-row{display:flex;gap:12px;align-items:center}
+#npop .np-bell{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--top,#0F1E2E);color:#fff}
+#npop b{display:block;font-size:18px;font-weight:800}
+#npop span{display:block;font-size:13.5px;line-height:1.35;color:#55606E;margin-top:2px}
+#npop .np-btns{display:flex;gap:10px;margin-top:14px}
+#npop .np-yes{flex:1;border:0;border-radius:13px;padding:13px;background:var(--top,#0F1E2E);color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+#npop .np-not{flex:none;border:0;border-radius:13px;padding:13px 16px;background:#F1F3F5;color:#55606E;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+@keyframes npf{from{opacity:0}}@keyframes npu{from{transform:translateY(100%)}}
+.svrow em{margin-left:auto;font-style:normal;font-weight:800;font-size:13.5px;color:var(--top);background:rgba(0,0,0,.05);border-radius:999px;padding:7px 12px;flex:none}
+.svrow.done em{background:var(--top);color:#fff}
+#ahtip{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;background:#0F1E2E;color:#fff;border-radius:14px;padding:13px 15px;font-size:14px;line-height:1.45;z-index:2147483002}
 .svo{position:fixed;inset:0;z-index:2147483002;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .svo .bx{background:#fff;width:100%;max-width:440px;border-radius:24px 24px 0 0;padding:22px 22px calc(24px + env(safe-area-inset-bottom));color:#0F1E2E}
 .svo h3{font-size:20px;font-weight:900}.svo ol{margin:14px 0 0 20px;font-size:15px;line-height:1.7}.svo ol b{font-weight:800}.svo .tip{font-size:13px;color:#64748B;margin-top:10px}
@@ -424,7 +438,7 @@ button.t:active{transform:scale(.97)}
         if (!document.querySelector('link[rel=manifest]')) mk('link', { rel: 'manifest', href: '/api/gp?a=gmf&g=' + encodeURIComponent(slug) });   // normally already in the page from the server
         mk('link', { rel: 'apple-touch-icon', href: ic });
         mk('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }); mk('meta', { name: 'mobile-web-app-capable', content: 'yes' });
-        mk('meta', { name: 'apple-mobile-web-app-title', content: 'Guest Guide' });
+        mk('meta', { name: 'apple-mobile-web-app-title', content: d.appName || 'Guest Guide' });
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('/k-sw.js', { scope: '/g/' }).catch(function(){});
       } catch (e) {}
       var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
@@ -472,6 +486,65 @@ button.t:active{transform:scale(.97)}
         };
       };
       setTimeout(tryShow, 2500);
+    })();
+    // Phone alerts (Robbie 12 Dec): same as the members app. A "Phone alerts" row at the bottom, and once the guide is on the
+    // home screen, a card slides up a few seconds in (never on the same visit as "Add to your phone"). Asks twice at most, a week apart.
+    (function(){
+      try {
+        var canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+        if (canPush && Notification.permission === 'denied') return;
+        var VAPID = 'BGfKLEwZ6ZDqoozMUz2jqNJonJni6l-sA2FU8yHkUAm5FnnwHb44ZGBlEolJXr4QSZospqPa1_z-N2dMjTtKCJc';
+        var b64u = function(x){ var p = '='.repeat((4 - x.length % 4) % 4), b = atob((x + p).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
+        var pk = 'mvgpush:' + slug, pushOn = false; try { pushOn = localStorage.getItem(pk) === '1' && canPush && Notification.permission === 'granted'; } catch (e) {}
+        var ft = root.querySelector('.foot'); if (!ft || document.getElementById('mvalert')) return;
+        var al = document.createElement('button'); al.type = 'button'; al.id = 'mvalert'; al.className = 'svrow' + (pushOn ? ' done' : '');
+        al.innerHTML = '<i>' + svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>', 18) + '</i><span><b>Phone alerts</b><small>' + (pushOn ? 'On. Your phone buzzes when something\'s on' : 'Your phone buzzes when something\'s on') + '</small></span><em>' + (pushOn ? 'Turn off' : 'Turn on') + '</em>';
+        ft.parentNode.insertBefore(al, ft);
+        var lab = al.querySelector('em'), sm = al.querySelector('small'), set = function(t){ lab.textContent = t; };
+        var tip = function(html){ var o = document.getElementById('ahtip'); if (o) o.remove(); var t = document.createElement('div'); t.id = 'ahtip'; t.innerHTML = html; t.onclick = function(){ t.remove(); }; document.body.appendChild(t); setTimeout(function(){ if (t.parentNode) t.remove(); }, 12000); };
+        var regP = function(){ return navigator.serviceWorker.register('/k-sw.js', { scope: '/g/' }).then(function(reg){ return reg.active ? reg : new Promise(function(r){ var w = reg.installing || reg.waiting; if (!w) return r(reg); w.addEventListener('statechange', function(){ if (w.state === 'activated') r(reg); }); setTimeout(function(){ r(reg); }, 4000); }); }); };
+        al.onclick = function(){
+          if (al.dataset.busy) return;
+          if (al.classList.contains('done')) {   // on: one tap turns them off again
+            al.dataset.busy = '1'; set('…');
+            var offDone = function(){ delete al.dataset.busy; try { localStorage.setItem(pk, '0'); } catch (e) {} al.classList.remove('done'); sm.textContent = 'Your phone buzzes when something\'s on'; set('Turn on'); };
+            regP().then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sub){ if (!sub) return; return fetch('/api/gp?a=gsub&on=0&g=' + encodeURIComponent(slug), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sub) }).catch(function(){}).then(function(){ return sub.unsubscribe(); }); }).then(offDone, offDone);
+            return;
+          }
+          if (!canPush) {   // iPhone in Safari: alerts only work once the guide is on the home screen (Apple)
+            var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            tip(ios ? 'First save it: tap <b>Share</b> below, then <b>Add to Home Screen</b>.<br>Open it from there and tap <b>Turn on</b>.' : 'This phone can\'t get alerts - try Chrome');
+            return;
+          }
+          al.dataset.busy = '1'; set('…');
+          Notification.requestPermission().then(function(p){
+            if (p !== 'granted') { delete al.dataset.busy; set('Turn on'); if (p === 'denied') al.remove(); return; }
+            return regP().then(function(reg){ return reg.pushManager.getSubscription().then(function(s){ return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) }); }); })
+              .then(function(sub){ return fetch('/api/gp?a=gsub&g=' + encodeURIComponent(slug), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sub) }).then(function(r){ return r.json(); }); })
+              .then(function(r){ delete al.dataset.busy; if (!r || !r.ok) { set('Try again'); return; } try { localStorage.setItem(pk, '1'); } catch (e) {} al.classList.add('done'); sm.textContent = 'On. Your phone buzzes when something\'s on'; set('Turn off'); });
+          }).catch(function(){ delete al.dataset.busy; set('Try again'); });
+        };
+        // The slide-up card: only when opened from the home screen icon, phones only, never with the "Add" card
+        var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+        if (!standalone || !canPush || pushOn || Notification.permission !== 'default' || innerWidth >= 1000) return;
+        var key = 'mvgnp:' + slug, st = { n: 0, t: 0 };
+        try { st = JSON.parse(localStorage.getItem(key) || '{"n":0,"t":0}') || st; } catch (e) {}
+        if (!(st.n === 0 || (st.n === 1 && Date.now() - (st.t || 0) >= 7 * 864e5))) return;
+        var save = function(n){ try { localStorage.setItem(key, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} };
+        setTimeout(function(){
+          if (document.getElementById('npop') || document.getElementById('inpop') || window.__gShown || al.classList.contains('done') || !document.getElementById('mvalert')) return;
+          var o = document.createElement('div'); o.id = 'npop'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Turn on phone alerts');
+          o.innerHTML = '<div class="np-sh"><div class="np-row"><div class="np-bell">' + svg('<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>', 22) + '</div><div><b>Turn on phone alerts?</b><span>Your phone buzzes when something\'s on. Never spam.</span></div></div>' +
+            '<div class="np-btns"><button type="button" class="np-not">Not now</button><button type="button" class="np-yes">Turn on</button></div></div>';
+          document.body.appendChild(o); var de = document.documentElement, ov0 = de.style.overflow; de.style.overflow = 'hidden';
+          var shut = function(){ de.style.overflow = ov0; o.classList.add('out'); setTimeout(function(){ o.remove(); }, 220); try { if (history.state && history.state.np) history.back(); } catch (e) {} };
+          try { history.pushState({ np: 1 }, ''); } catch (e) {}   // phone back button closes the card, never leaves the guide
+          window.addEventListener('popstate', function pp(){ window.removeEventListener('popstate', pp); if (o.parentNode) { de.style.overflow = ov0; o.remove(); save(st.n + 1); } });
+          o.querySelector('.np-not').onclick = function(){ save(st.n + 1); shut(); };
+          o.onclick = function(e){ if (e.target === o) { save(st.n + 1); shut(); } };
+          o.querySelector('.np-yes').onclick = function(){ save(2); shut(); al.onclick(); };   // the phone's own question comes up now
+        }, 4500);
+      } catch (e) {}
     })();
     // Laptop / desktop: the guide in the middle over a blurred hotel photo, the hotel on the left, a QR to open it on a phone on the right
     if (!document.getElementById('dk-bg')) { var bgi = ((d.tiles || [])[0] || (d.open || [])[0] || {}).img || '';

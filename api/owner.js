@@ -90,7 +90,14 @@ module.exports = async (req, res) => {
         };
       });
       const safeSettings = Object.assign({}, settings); delete safeSettings.invoice_counter;
-      return L.send(res, 200, { ok: true, clients, invoices, errors, enquiries, settings: safeSettings, me: { name: me.first_name, in: me.company_id !== home ? me.company_id : null } });
+      // Hotel Guide phone alerts: only how many phones and the sent log come to the page - the phones' addresses stay here
+      const G = require('./_guides'), galerts = {};
+      Object.keys(safeSettings).forEach(k => { if (!/^gpush:|^galog:/.test(k)) return; const slug = k.split(':')[1]; let v = safeSettings[k]; try { while (typeof v === 'string') v = JSON.parse(v); } catch (e) {}
+        const g = galerts[slug] || (galerts[slug] = { slug, brand: (G.get(slug) || {}).brand || slug, phones: 0, recent: 0, log: [] });
+        if (k.startsWith('gpush:')) { const l = Array.isArray(v) ? v : []; g.phones = l.length; g.recent = l.filter(x => Date.now() - new Date(x.at).getTime() < 15 * 60000).length; } else g.log = Array.isArray(v) ? v.slice(0, 20) : [];
+        delete safeSettings[k]; });
+      ['surabaya'].forEach(slug => { if (!galerts[slug] && G.get(slug)) galerts[slug] = { slug, brand: G.get(slug).brand, phones: 0, recent: 0, log: [] }; });
+      return L.send(res, 200, { ok: true, clients, invoices, errors, enquiries, settings: safeSettings, galerts: Object.values(galerts), me: { name: me.first_name, in: me.company_id !== home ? me.company_id : null } });
     }
 
     if (b.action === 'create') {
@@ -252,6 +259,27 @@ module.exports = async (req, res) => {
       const s = await getSettings(), home = s.support_home || me.company_id;
       if (home !== me.company_id) await L.db('profiles?id=eq.' + encodeURIComponent(me.id), { method: 'PATCH', body: { company_id: home } });
       return L.send(res, 200, { ok: true });
+    }
+    if (b.action === 'guide_alert') {   // { slug, title, body, test? } - test: only phones that turned alerts on in the last 15 minutes
+      const slug = clean(b.slug, 30).toLowerCase().replace(/[^a-z0-9-]/g, ''), g = require('./_guides').get(slug);
+      const title = clean(b.title, 60).replace(/\s+/g, ' '), text = clean(b.body, 180).replace(/[ \t]+/g, ' ');
+      if (!g || !title || !text) return L.send(res, 400, { ok: false, message: 'Title and message please' });
+      const VAPID_PRIVATE = process.env.VAPID_PRIVATE_KEY || '';
+      if (!VAPID_PRIVATE) return L.send(res, 200, { ok: false, message: 'Phone alerts are not switched on yet' });
+      const webpush = require('web-push');
+      webpush.setVapidDetails('mailto:hello@getmavis.co', 'BGfKLEwZ6ZDqoozMUz2jqNJonJni6l-sA2FU8yHkUAm5FnnwHb44ZGBlEolJXr4QSZospqPa1_z-N2dMjTtKCJc', VAPID_PRIVATE);
+      const rd = async k => { const r = (await L.db('owner_settings?select=value&key=eq.' + encodeURIComponent(k)))[0]; let v = r && r.value; try { while (typeof v === 'string') v = JSON.parse(v); } catch (e) {} return Array.isArray(v) ? v : []; };
+      const all = await rd('gpush:' + slug);
+      const subs = b.test ? all.filter(x => Date.now() - new Date(x.at).getTime() < 15 * 60000) : all;
+      if (!subs.length) return L.send(res, 200, { ok: false, sent: 0, message: b.test ? 'No phone turned alerts on in the last 15 minutes' : 'Nobody has turned alerts on yet' });
+      let sent = 0; const gone = [];
+      await Promise.all(subs.map(async x => {
+        try { await webpush.sendNotification({ endpoint: x.endpoint, keys: { p256dh: x.p256dh, auth: x.auth } }, JSON.stringify({ title, body: text, url: '/g/' + slug, brand: g.brand, icon: g.icon ? g.icon + '-192.png' : undefined }), { TTL: 86400, urgency: 'normal' }); sent++; }
+        catch (e) { if (e.statusCode === 404 || e.statusCode === 410) gone.push(x.endpoint); }
+      }));
+      if (gone.length) { const keep = (await rd('gpush:' + slug)).filter(x => !gone.includes(x.endpoint)); await L.db('owner_settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key: 'gpush:' + slug, value: keep } }); }
+      if (!b.test) { const log = await rd('galog:' + slug); log.unshift({ at: new Date().toISOString(), title, body: text, sent, total: subs.length }); await L.db('owner_settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key: 'galog:' + slug, value: log.slice(0, 60) } }); }
+      return L.send(res, 200, { ok: sent > 0, sent, total: subs.length, gone: gone.length, message: sent ? '' : 'Could not reach any phone' });
     }
     if (b.action === 'errors_clear') {
       await L.db('app_errors?id=gt.0', { method: 'DELETE' });

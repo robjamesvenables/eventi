@@ -18,7 +18,8 @@ module.exports = (req, res) => {
         '<meta property="og:image" content="' + esc(img) + '"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512">' +
         '<meta property="og:type" content="website"><meta property="og:url" content="' + esc(site + '/g/' + slug) + '">' +
         '<meta name="twitter:card" content="summary"><meta name="twitter:image" content="' + esc(img) + '">' +
-        '<link rel="apple-touch-icon" href="' + esc(img) + '">';
+        '<link rel="apple-touch-icon" href="' + esc(img) + '">' +
+        '<link rel="manifest" href="/api/gp?a=gmf&amp;g=' + esc(slug) + '">';   // in the page from the start so Android offers Install straight away
       out = out.replace('<title>Guest Guide</title>', tags)
         .replace('<link rel="icon" type="image/png" href="/favicon-v6.png">', '<link rel="icon" type="image/png" href="' + esc(ic) + '">')
         .replace('<meta name="theme-color" content="#7A1F1F">', '<meta name="theme-color" content="' + esc((g.theme && g.theme.top) || '#7A1F1F') + '">');

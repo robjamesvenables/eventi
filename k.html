@@ -971,7 +971,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     var sheet = '<div class="sh" id="sh"><div class="shb"><div class="shh"><b id="sht"></b><button id="shx" aria-label="Close">' + svg(I.x, 18) + '</button></div><div class="shc" id="shc"></div></div></div>';
     // "Keep this on your phone": one quiet line at the bottom (never a pop-up) - hidden once it's opened from the home screen, and in the back office preview
     var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true || /[?&]home=1/.test(location.search);
-    var homeRow = standalone || /[?&]embed=1/.test(location.search) ? '' : '<button class="addhome" id="addhome" type="button"><i>' + svg('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/>', 18) + '</i><span><b>Save to your phone</b><small id="ahtx">No keyring needed to open it</small></span><em class="ahb">Add</em></button>';
+    var homeRow = standalone || /[?&]embed=1/.test(location.search) ? '' : '<button class="addhome" id="addhome" type="button"><i>' + svg('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/>', 18) + '</i><span><b>Save to your phone</b><small id="ahtx">' + (d.guideX ? 'Opens like an app, nothing to download' : 'No keyring needed to open it') + '</small></span><em class="ahb">Add</em></button>';
     // The group's other hotels (same app, same keyring): a soft panel in the venue's own colour on the main page, each opens its own page
     var curApp = (location.pathname.match(/\/k\/([A-Za-z0-9]{6})/) || [])[1] || '';
     var hotels = Array.isArray(d.hotels) ? d.hotels.filter(function(x){ return x && x.key && x.name; }) : [];
@@ -1039,7 +1039,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
     var canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     var pushOn = false; try { pushOn = localStorage.getItem('mvpush:' + code) === '1' && canPush && Notification.permission === 'granted'; } catch (e) {}
     var alertRow = embed || (canPush && Notification.permission === 'denied') ? '' : '<button class="addhome ntf' + (pushOn ? ' done' : '') + '" id="mvalert" type="button"><i>' + svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>', 18) + '</i><span><b>' + 'Phone alerts' + '</b><small>' + (pushOn ? 'On. Your phone buzzes when something\'s on' : 'Your phone buzzes when something\'s on') + '</small></span><em class="ahb">' + (pushOn ? 'Turn off' : 'Turn on') + '</em></button>';
-    var foot = homeRow + alertRow + '<div class="foot">Show your keyring when you arrive<br>and we\'ll look after the rest.<br><a href="https://getmavis.co">Powered by Mavis</a> · <a href="https://getmavis.vercel.app/privacy">Privacy</a></div>';
+    var foot = homeRow + alertRow + '<div class="foot">' + (d.guideX ? 'Show your app when you arrive' : 'Show your keyring when you arrive') + '<br>and we\'ll look after the rest.<br><a href="https://getmavis.co">Powered by Mavis</a> · <a href="https://getmavis.vercel.app/privacy">Privacy</a></div>';
 
     // ── Slides (photos at the top) ──
     var slidesHtml = function(list, home){
@@ -1061,7 +1061,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       return /^[A-Z0-9]{6}$/.test(c) && n ? { code: c, name: n } : null; })();
     var backPill = fromApp ? '<a class="bk2" href="/k/' + esc(fromApp.code) + '">' + svg('<path d="m15 18-6-6 6-6"/>', 16) + '<span>Back to <b translate="no">' + esc(fromApp.name) + '</b></span></a>' : '';
     // Good morning / afternoon / evening by Bali time (the venue's clock), so it's never wrong on a first visit
-    var hi = (function(){ var h = 12; try { h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Makassar', hour: '2-digit', hour12: false }).format(new Date()) % 24; } catch (e) { h = new Date().getHours(); }
+    var hi = (function(){ var h = 12; try { h = +new Intl.DateTimeFormat('en-GB', { timeZone: d.tz || 'Asia/Makassar', hour: '2-digit', hour12: false }).format(new Date()) % 24; } catch (e) { h = new Date().getHours(); }
       return h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 18 ? 'Good afternoon' : 'Good evening'; })();
     var topHtml = function(inner){ return head(d, hi + ',<br><span translate="no">' + esc(String(d.first).split(' ')[0]) + '</span>', 'Good to see you. Here\'s what\'s on.').replace(/<\/div>$/, guideBtn + inner + '</div>').replace('<div class="top">', '<div class="top">' + backPill); };
 

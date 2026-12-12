@@ -144,7 +144,7 @@ const SBY_MAP = 'https://www.google.com/maps/search/?api=1&query=The+Trans+Luxur
 const sb3 = n => '/demo-guest/p-sby2-' + n + '.jpg';   // the hotel's own Instagram photos (19 Nov)
 const sb4 = n => '/demo-guest/p-sby3-' + n + '.jpg';   // photos from the hotel's website (19 Nov)
 P.transsby = {
-  brand: 'The Trans Luxury Hotel Surabaya', logo: '/demo-guest/p-sby-logo-w.png', icon: '/demo-guest/p-sby-icon', first: 'Alexander', tier: 'member', visits: 6, since: 2025, favourite: '28th Sky Beach Club',
+  tz: 'Asia/Jakarta', brand: 'The Trans Luxury Hotel Surabaya', logo: '/demo-guest/p-sby-logo-w.png', icon: '/demo-guest/p-sby-icon', first: 'Alexander', tier: 'member', visits: 6, since: 2025, favourite: '28th Sky Beach Club',
   perks: ['15% off food and drinks', '20% off spa treatments', '10% off in the shop', "Members' happy hour, 5-7pm, Monday to Friday", 'Priority booking and the best tables', 'No minimum spend on Sky Beach Club sunbeds', 'Late check-out or early check-in, when available', 'Free Kids Club entry'],
   perkIcons: ['pct', 'leaf', 'bag', 'cocktail', 'star', 'sun', 'key', 'smile'],   // Robbie 22 Nov: perks that work at the bill or that guests ask for - no welcome drink / birthday
   reward: { target: 10, text: 'One night in the Celebrity Suite' },

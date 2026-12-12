@@ -363,7 +363,8 @@ button.t:active{transform:scale(.97)}
     pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'
   };
   // Bali time (the venue's clock, whatever the guest's phone is set to)
-  var bali = function(){ var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Makassar', hour12: false, weekday: 'short', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
+  var TZ = 'Asia/Makassar';   // the hotel's own clock - set from the guide (Surabaya = Asia/Jakarta)
+  var bali = function(){ var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour12: false, weekday: 'short', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
     return { hm: (p.hour === '24' ? '00' : p.hour) + ':' + p.minute, wd: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday) }; };
   var mins = function(t){ var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
   var nice = function(t){ var m = mins(t); if (m == null) return ''; var h = Math.floor(m / 60) % 24, mi = m % 60; return ((h % 12) || 12) + (mi ? ':' + (mi < 10 ? '0' : '') + mi : '') + (h < 12 ? 'am' : 'pm'); };
@@ -372,6 +373,7 @@ button.t:active{transform:scale(.97)}
   var waLink = function(num, text){ return 'https://wa.me/' + String(num || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text); };
 
   fetch('/api/gp?a=guide&g=' + encodeURIComponent(slug)).then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.tz) TZ = d.tz;
     if (!d || !d.ok) { root.innerHTML = '<div class="msg">This guide isn\'t available.</div>'; return; }
     var rs = document.documentElement.style, th = d.theme || {};
     if (th.top) rs.setProperty('--top', th.top); if (th.acc) rs.setProperty('--acc', th.acc); if (th.pg) rs.setProperty('--pg', th.pg);
@@ -388,7 +390,7 @@ button.t:active{transform:scale(.97)}
       '<h1>' + d.title + '</h1>' + (d.sub ? '<p class="sub">' + esc(d.sub) + '</p>' : '') + '<div class="wx" id="wx"></div></div>';
     if (live) h += '<div class="now"><i class="dot"></i><div><small>HAPPENING NOW</small><b>' + esc(live.title) + '</b><span>' + esc([live.venue, live.end ? 'until ' + nice(live.end) : ''].filter(Boolean).join(' · ')) + '</span></div></div>';
     // An event / activity card (What's on, and inside a place's page)
-    var todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Makassar' }).format(new Date());
+    var todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());
     var evDate = function(iso){ var t = new Date(iso + 'T12:00:00Z'); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()]; };
     var evHtml = function(e){ var meta = [e.time, e.where].filter(Boolean).join(' · ');
       return '<div class="ev">' + (e.img ? '<div class="evi" style="background-image:url(\'' + esc(e.img) + '\')">' + (e.date ? '<em>' + esc(e.date === todayIso ? 'Today' : evDate(e.date)) + '</em>' : '') + '</div>' : '') +
@@ -682,7 +684,7 @@ button.t:active{transform:scale(.97)}
     root.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('.t[data-i]'); if (!t) return; try { history.pushState({ dt: 1 }, ''); } catch (x) {} showPlace(+t.getAttribute('data-i')); });
 
     // Live weather and sunset for the venue (shows nothing if it can't load)
-    if (d.geo) fetch('https://api.open-meteo.com/v1/forecast?latitude=' + d.geo.lat + '&longitude=' + d.geo.lon + '&current=temperature_2m,weather_code&daily=sunset&timezone=Asia%2FMakassar&forecast_days=1')
+    if (d.geo) fetch('https://api.open-meteo.com/v1/forecast?latitude=' + d.geo.lat + '&longitude=' + d.geo.lon + '&current=temperature_2m,weather_code&daily=sunset&timezone=' + encodeURIComponent(TZ) + '&forecast_days=1')
       .then(function(r){ return r.json(); }).then(function(w){ var c = w.current || {}, k = +c.weather_code, out = '';
         if (c.temperature_2m != null) out += '<span>' + svg(k >= 95 ? IC.storm : k >= 51 ? IC.rain : k >= 2 ? IC.cloud : IC.sun, 14) + Math.round(c.temperature_2m) + '°</span>';
         var ss = w.daily && w.daily.sunset && w.daily.sunset[0]; if (ss) out += '<span>' + svg(IC.set, 14) + 'Sunset ' + nice(ss.slice(11, 16)) + '</span>';

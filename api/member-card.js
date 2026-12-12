@@ -96,7 +96,7 @@ const cleanContact = c => { c = c || {}; return { phone: String(c.phone || '').r
 const PENDING = { S5PCJX: 'Spice Islands',
   F4VELA: 'La Favela' };
 function prospectCard(pro, code, ov, gslug){
-  const now = localNow('Asia/Makassar');
+  const now = localNow(pro.tz || 'Asia/Makassar');   // the venue's own clock (Surabaya = Jakarta time)
   // Linked to the back office (the demo company saved this prospect's page there): what the team saved, else the built-in demo
   if (ov) { const pg = ov.page || {};
     const baseContent = pro.content;   // the demo's own colours always win, so a slip in the editor can't change a prospect's page while it's being shown
@@ -140,7 +140,7 @@ function prospectCard(pro, code, ov, gslug){
     if (g && g.company) gx = { floors: (g.floors || []).slice(0, 12).map(f => ({ lv: String(f.lv || '').slice(0, 6), title: String(f.title || '').slice(0, 60), line: String(f.line || '').slice(0, 90) })),
       nearby: (g.nearby || []).slice(0, 6).map(n => ({ img: dimg(n.img), title: String(n.title || '').slice(0, 50), line: String(n.line || '').slice(0, 70) })),
       trips: (g.trips || []).slice(0, 8).map(t => [String(t[0] || '').slice(0, 40), String(t[1] || '').slice(0, 40)]) }; } catch (e) {}
-  return { ok: true, guideX: gx, kind: pro.kind === 'padel' ? 'padel' : '', ourRooms, roomsTitle: String(pro.roomsTitle || '').slice(0, 30), roomsWa: waOf(pro.roomsWa), bookTop: bt, coaches, newbie: nb, wall, soloWa: waOf(pro.soloWa), guide: /^[a-z0-9-]{2,30}$/.test(pro.guide || '') ? pro.guide : '', brand: pro.brand, logo: pro.logo, icon: pro.icon || '', hotels: oth ? oth.list : hotels, hotelsBold: oth ? oth.bold : false, hotelsTitle: oth ? oth.title : '', code, first: pro.first, tier: pro.tier, visits: pro.visits, favourite: pro.favourite, gp,
+  return { ok: true, tz: pro.tz || 'Asia/Makassar', guideX: gx, kind: pro.kind === 'padel' ? 'padel' : '', ourRooms, roomsTitle: String(pro.roomsTitle || '').slice(0, 30), roomsWa: waOf(pro.roomsWa), bookTop: bt, coaches, newbie: nb, wall, soloWa: waOf(pro.soloWa), guide: /^[a-z0-9-]{2,30}$/.test(pro.guide || '') ? pro.guide : '', brand: pro.brand, logo: pro.logo, icon: pro.icon || '', hotels: oth ? oth.list : hotels, hotelsBold: oth ? oth.bold : false, hotelsTitle: oth ? oth.title : '', code, first: pro.first, tier: pro.tier, visits: pro.visits, favourite: pro.favourite, gp,
     since: pro.since, perks: pro.perks, perkIcons: pro.perkIcons, offers: true, reviewAsk: rv ? { venue: rv.name, date: addDays(now.date, -1), when: 'yesterday', demo: true } : null,
     birthdayWeek: false, tonight, week, menus: { food: [], drinks: [] }, venues, stay: https(pro.stay), stayWa: waOf(pro.stayWa), stayPhone: phoneOf(pro.stayPhone), contact: cleanContact(pro.contact),
     reward: pro.reward ? { target: pro.reward.target, text: pro.reward.text, done: Math.min(pro.visits, pro.reward.target), left: Math.max(0, pro.reward.target - pro.visits), round: 0 } : null };
@@ -222,6 +222,10 @@ module.exports = async (req, res) => {
         const yr = new Date(m.created_at || Date.now()).getFullYear();
         const card = prospectCard(Object.assign({}, tp, { first: parts[0] || tp.first, tier, visits: visits.length, since: yr, favourite: favourite || tp.favourite }), code, null, gs);
         card.offers = m.consent !== false;
+        // "How was your visit?" only after a real visit in the last 2 days (never the demo's made-up "last night")
+        const today = localNow(tp.tz || 'Asia/Makassar').date, lastV = visits.filter(v => v.visit_date && v.visit_date >= addDays(today, -2) && v.visit_date <= today).sort((a, b) => String(b.visit_date).localeCompare(String(a.visit_date)))[0];
+        const rvv = lastV && (card.venues || []).find(v => v.review && String(v.name).toLowerCase() === String(lastV.venue || '').toLowerCase());
+        card.reviewAsk = rvv ? { venue: rvv.name, date: lastV.visit_date, when: lastV.visit_date === today ? 'today' : lastV.visit_date === addDays(today, -1) ? 'yesterday' : 'recent' } : null;
         return L.send(res, 200, card);
       }
     } catch (e) { console.warn('guide member page', e && e.message); }

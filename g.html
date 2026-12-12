@@ -288,6 +288,18 @@ button.t:active{transform:scale(.97)}
     document.body.appendChild(o);
     if (/[?&]ua=1/.test(location.search)) { var d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;right:8px;top:50%;z-index:100001;background:#000;color:#0f0;font:11px monospace;padding:8px;border-radius:8px;word-break:break-all'; d.textContent = u; o.appendChild(d); }
   };
+  // The drop-down in its "where to tap" state (Robbie 12 Dec): used when this browser can't install with one tap.
+  // Same drop-down for every browser - only the words change. Stays until "Got it".
+  window.mvInHint = function(o){
+    var hs = window.mvHS(), make = !o;
+    if (make) { var old = document.getElementById('inpop'); if (old) old.remove(); o = document.createElement('div'); o.id = 'inpop'; o.setAttribute('role', 'dialog');
+      var lg = document.querySelector('link[rel=apple-touch-icon]'); o.innerHTML = '<div class="in-row">' + (lg ? '<img src="' + lg.href + '" alt="">' : '') + '<div><b id="in-t"></b><span id="in-s"></span></div></div><div class="in-btns" id="in-b"></div>'; document.body.appendChild(o); }
+    o.querySelector('#in-t').textContent = 'Add it in 2 taps';
+    o.querySelector('#in-s').innerHTML = hs.short;
+    var bb = o.querySelector('#in-b'); bb.style.display = ''; bb.innerHTML = '<button type="button" class="in-yes" style="flex:1">Got it</button>';
+    bb.querySelector('button').onclick = function(){ o.classList.remove('on'); setTimeout(function(){ o.remove(); }, 450); };
+    if (make) requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('on'); }); });
+  };
   window.mvHS = function(){
     var u = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var SH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin:0 2px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -299,8 +311,8 @@ button.t:active{transform:scale(.97)}
       if (/EdgiOS/.test(u)) return { up: false, short: 'Tap the <b>⋯</b> menu, then <b>Share</b> and <b>Add to Home Screen</b>.', steps: ['Tap the <b>⋯</b> menu at the bottom', 'Tap <b>Share</b> ' + SH, 'Tap <b>Add to Home Screen</b>, then <b>Add</b>'], tip: 'Tap the <b>⋯</b> menu below, then <b>Share</b><br>and <b>Add to Home Screen</b>' };
       return { up: false, ios: true, short: 'Tap <b>Share</b> ' + SH + ' at the bottom, then <b>Add to Home Screen</b>.', steps: ['Tap <b>Share</b> ' + SH + ' at the <b>bottom</b> (or <b>⋯</b> then Share)', 'Scroll down, tap <b>Add to Home Screen</b>', 'Tap <b>Add</b>'], tip: 'Tap <b>Share</b> ' + SH + ' below,<br>then <b>Add to Home Screen</b>' };
     }
-    if (/SamsungBrowser/.test(u)) return { up: false, short: 'Tap the <b>☰</b> menu, then <b>Add page to</b> and <b>Home screen</b>.', steps: ['Tap the <b>☰</b> menu at the bottom right', 'Tap <b>Add page to</b>', 'Tap <b>Home screen</b>'], tip: 'Tap the <b>☰</b> menu below,<br>then <b>Add page to → Home screen</b>' };
-    return { up: true, short: 'Tap the <b>⋮</b> menu, then <b>Add to Home screen</b>.', steps: ['Tap the <b>⋮</b> menu at the top right', 'Tap <b>Add to Home screen</b> or <b>Install app</b>', 'Tap <b>Install</b> or <b>Add</b>'], tip: 'Tap the <b>⋮</b> menu up here,<br>then <b>Add to Home screen</b>' };
+    // Robbie 12 Dec: one piece of advice for every Android browser - they figure out the rest (iPhone keeps its picture guide above)
+    return { up: true, short: 'Tap your browser\'s menu (<b>⋮</b> or <b>⋯</b>), then <b>Install</b> or <b>Add to Home screen</b>.', steps: ['Tap your browser\'s menu (<b>⋮</b> or <b>⋯</b>)', 'Tap <b>Install</b> or <b>Add to Home screen</b>'], tip: 'Tap your browser\'s menu (<b>⋮</b> or <b>⋯</b>),<br>then <b>Install</b> or <b>Add to Home screen</b>' };
   };
 
   var slug = ((/^\/g\//i.test(location.pathname) ? location.pathname.split('/')[2] : (/[?&]g=([^&]+)/.exec(location.search) || [])[1]) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
@@ -467,22 +479,15 @@ button.t:active{transform:scale(.97)}
         b.onclick = function(){
           if (window.__gInstall) { var ev = window.__gInstall; window.__gInstall = null; ev.prompt(); return; }
           if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) return window.mvGuide();   // iPhone: the picture guide
-          var hs = window.mvHS();
-          var o = document.createElement('div'); o.className = 'svo';
-          o.innerHTML = '<div class="bx"><h3>Save to your phone</h3><ol>' + hs.steps.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>' + (hs.ios ? '<p class="tip">Opened from WhatsApp? Tap the compass icon first to open it in Safari.</p>' : '') + '<button class="ok" type="button">Got it</button></div>';
-          o.onclick = function(e){ if (e.target === o || e.target.className === 'ok') o.remove(); };
-          document.body.appendChild(o);
+          window.mvInHint();   // the drop-down shows where to tap (Robbie 12 Dec)
         };
       })();
       try { st = JSON.parse(localStorage.getItem(key) || '{"n":0,"t":0}') || st; } catch (e) {}
       if (st.n > 0 && Date.now() - (st.t || 0) > 30 * 864e5) st = { n: 0, t: 0 };   // 30 days on: a fresh start for the next stay (Robbie 12 Dec)
-      if (!tryIt && (st.n >= 3 || (st.n > 0 && Date.now() - (st.t || 0) < 864e5))) return;   // hotel stays are short: ask again the next day, 3 times at most (Robbie 22 Nov)
+      // Robbie 12 Dec: the drop-down shows on EVERY visit until the app is on the phone - every phone, every browser.
       var save = function(n){ try { localStorage.setItem(key, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} };
       var waited = 0, tryShow = function(){   // Android's offer can arrive a few seconds late
-        if (!ios && !window.__gInstall) { waited += 500; if (waited < 8000) return setTimeout(tryShow, 500);
-          window.__gLate = function(){ window.__gLate = null; tryShow(); };   // Chrome's offer may still come (after ~30s and a tap): show it then
-          if (!window.__gFallback) { window.__gFallback = setTimeout(function(){ window.__gLate = null; window.__gNoOffer = true; tryShow(); }, 40000); }   // never came: show the 2-tap steps instead
-          if (!window.__gNoOffer) return; }
+
         if (document.getElementById('inpop') || window.__gShown) return; window.__gShown = true; window.__gLate = null; clearTimeout(window.__gFallback);
         var o = document.createElement('div'); o.id = 'inpop'; o.setAttribute('role', 'dialog');
         o.innerHTML = '<div class="in-row"><img src="' + esc(d.icon ? d.icon + '-192.png' : (d.logo || '')) + '" alt=""><div><b id="in-t">Add the guide to your phone?</b><span id="in-s">Everything for your stay, one tap away. No app store needed.</span></div></div>' +
@@ -494,9 +499,7 @@ button.t:active{transform:scale(.97)}
           if (window.__gInstall) { var ev = window.__gInstall; window.__gInstall = null; ev.prompt(); (ev.userChoice || Promise.resolve({})).then(function(c){ save(c && c.outcome === 'accepted' ? 3 : st.n + 1); }); shut(); return; }
           save(st.n + 1);
           if (ios) { shut(); window.mvGuide(); return; }   // iPhone: the picture guide (same as the members app)
-          document.getElementById('in-t').textContent = 'Add it in 2 taps';
-          document.getElementById('in-s').innerHTML = window.mvHS().short;
-          document.getElementById('in-b').style.display = 'none'; setTimeout(shut, 7000);
+          window.mvInHint(o);   // no one-tap install in this browser: the same drop-down shows where to tap
         };
       };
       setTimeout(tryShow, 2500);

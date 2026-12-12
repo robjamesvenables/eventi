@@ -254,7 +254,7 @@ html:not(.dkm) body.ownacc .book .b2{background:#1C1A19;color:#fff}
 /* Robbie 11 Dec: highlights - a simple arrow on the right instead of the See more button, so the box is small and more of the photo shows */
 .sd .ov:has(.more){padding-right:44px}
 .sd .ov .ovr{margin-top:0}
-.sd .ov .ovr .evdisc{margin-top:10px}
+.sd .ov .ovr .evdisc{position:absolute;left:12px;top:auto;bottom:calc(100% + 10px);margin:0}   /* member discount sits on the photo, so the caption stays 2 lines like every other app (Robbie 12 Dec) */
 .sd .ov .more{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0!important;width:28px;height:28px!important;padding:0!important;justify-content:center;gap:0!important;background:none!important;color:#fff!important;font-size:0!important;border:0!important;box-shadow:none!important}
 .sd .ov .more svg{width:22px;height:22px;stroke-width:2.5}
 .sd .ov b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:22px;font-weight:900;letter-spacing:-.4px;line-height:1.15}
@@ -814,8 +814,20 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
       if (/EdgiOS/.test(u)) return { up: false, short: 'Tap the <b>⋯</b> menu, then <b>Share</b> and <b>Add to Home Screen</b>.', steps: ['Tap the <b>⋯</b> menu at the bottom', 'Tap <b>Share</b> ' + SH, 'Tap <b>Add to Home Screen</b>, then <b>Add</b>'], tip: 'Tap the <b>⋯</b> menu below, then <b>Share</b><br>and <b>Add to Home Screen</b>' };
       return { up: false, ios: true, short: 'Tap <b>Share</b> ' + SH + ' at the bottom, then <b>Add to Home Screen</b>.', steps: ['Tap <b>Share</b> ' + SH + ' at the <b>bottom</b> (or <b>⋯</b> then Share)', 'Scroll down, tap <b>Add to Home Screen</b>', 'Tap <b>Add</b>'], tip: 'Tap <b>Share</b> ' + SH + ' below,<br>then <b>Add to Home Screen</b>' };
     }
-    if (/SamsungBrowser/.test(u)) return { up: false, short: 'Tap the <b>☰</b> menu, then <b>Add page to</b> and <b>Home screen</b>.', steps: ['Tap the <b>☰</b> menu at the bottom right', 'Tap <b>Add page to</b>', 'Tap <b>Home screen</b>'], tip: 'Tap the <b>☰</b> menu below,<br>then <b>Add page to → Home screen</b>' };
-    return { up: true, short: 'Tap the <b>⋮</b> menu, then <b>Add to Home screen</b>.', steps: ['Tap the <b>⋮</b> menu at the top right', 'Tap <b>Add to Home screen</b> or <b>Install app</b>', 'Tap <b>Install</b> or <b>Add</b>'], tip: 'Tap the <b>⋮</b> menu up here,<br>then <b>Add to Home screen</b>' };
+    // Robbie 12 Dec: one piece of advice for every Android browser - they figure out the rest (iPhone keeps its picture guide above)
+    return { up: true, short: 'Tap your browser\'s menu (<b>⋮</b> or <b>⋯</b>), then <b>Install</b> or <b>Add to Home screen</b>.', steps: ['Tap your browser\'s menu (<b>⋮</b> or <b>⋯</b>)', 'Tap <b>Install</b> or <b>Add to Home screen</b>'], tip: 'Tap your browser\'s menu (<b>⋮</b> or <b>⋯</b>),<br>then <b>Install</b> or <b>Add to Home screen</b>' };
+  };
+  // The drop-down in its "where to tap" state (Robbie 12 Dec): used when this browser can't install with one tap.
+  // Same drop-down for every browser - only the words change. Stays until "Got it".
+  window.mvInHint = function(o){
+    var hs = window.mvHS(), make = !o;
+    if (make) { var old = document.getElementById('inpop'); if (old) old.remove(); o = document.createElement('div'); o.id = 'inpop'; o.setAttribute('role', 'dialog');
+      var lg = document.querySelector('link[rel=apple-touch-icon]'); o.innerHTML = '<div class="in-row">' + (lg ? '<img src="' + lg.href + '" alt="">' : '') + '<div><b id="in-t"></b><span id="in-s"></span></div></div><div class="in-btns" id="in-b"></div>'; document.body.appendChild(o); }
+    o.querySelector('#in-t').textContent = 'Add it in 2 taps';
+    o.querySelector('#in-s').innerHTML = hs.short;
+    var bb = o.querySelector('#in-b'); bb.style.display = ''; bb.innerHTML = '<button type="button" class="in-yes" style="flex:1">Got it</button>';
+    bb.querySelector('button').onclick = function(){ o.classList.remove('on'); setTimeout(function(){ o.remove(); }, 450); };
+    if (make) requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('on'); }); });
   };
   // iPhone save guide (Robbie 22 Nov, testing on Sangsaka first): a big card with numbered steps at the TOP (stays visible above the Share sheet) + an orange arrow at the exact button.
   // Apple has no one-tap install, and links opened inside WhatsApp/Instagram can't be saved at all - so those get "open in Safari" first.
@@ -1556,11 +1568,10 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
         var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         var key = 'mvin:' + code, st = { n: 0, t: 0 };
         try { st = JSON.parse(localStorage.getItem(key) || '{"n":0,"t":0}') || st; } catch (e) {}
-        if (!tryIt && (st.n >= 3 || (st.n > 0 && Date.now() - (st.t || 0) < 3 * 864e5))) return done();
+        // Robbie 12 Dec: the drop-down shows on EVERY visit until the app is on the phone - every phone, every browser. "Not now" only closes it for this visit.
         var save = function(n){ try { localStorage.setItem(key, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {} };
         window.__mvInWait = true; var waited = 0;
         var tryShow = function(){   // Android's offer can arrive a few seconds late: keep checking up to 6s before giving up
-          if (!ios && !window.__mvInstall) { waited += 500; if (waited < 6000) return setTimeout(tryShow, 500); return done(); }   // no offer = already on this phone
           done();
           if (window.__mvInShown || document.getElementById('npop') || document.getElementById('inpop')) return;
           window.__mvAsked = true; window.__mvInShown = true;
@@ -1574,9 +1585,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
             if (window.__mvInstall) { var ev = window.__mvInstall; window.__mvInstall = null; ev.prompt(); (ev.userChoice || Promise.resolve({})).then(function(c){ save(c && c.outcome === 'accepted' ? 3 : st.n + 1); }); shut(); return; }
             save(st.n + 1);   // iPhone: Apple has no one-tap install, so show where to tap
             if (ios && window.mvGuideOn(code)) { shut(); window.mvGuide(); return; }
-            document.getElementById('in-t').textContent = 'Add it in 2 taps';
-            document.getElementById('in-s').innerHTML = window.mvHS().short;
-            document.getElementById('in-b').style.display = 'none'; setTimeout(shut, 7000);
+            window.mvInHint(o);   // no one-tap install in this browser: the same drop-down shows where to tap
           };
         };
         setTimeout(tryShow, 2500);
@@ -1608,13 +1617,7 @@ body:has(#sh.on) #inpop.on,body:has(#lb.on) #inpop.on{transform:translateY(calc(
         if (window.__mvInstall) { var ev = window.__mvInstall; window.__mvInstall = null; ev.prompt(); return; }
         var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         if (ios && window.mvGuideOn(code)) return window.mvGuide();
-        // a small dark tip that points at the exact button: Safari's Share (bottom) on iPhone, the ⋮ menu (top right) on Android
-        var old = document.getElementById('ahtip'); if (old) old.remove();
-        var share = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-3px;margin:0 2px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-        var hs = window.mvHS(), tip = document.createElement('div'); tip.id = 'ahtip'; tip.className = 'ahtip ' + (hs.up ? 'up' : 'down');
-        tip.innerHTML = hs.tip;
-        tip.onclick = function(){ tip.remove(); }; document.body.appendChild(tip);
-        setTimeout(function(){ if (tip.parentNode) tip.remove(); }, 12000);
+        window.mvInHint();   // no one-tap install here: the drop-down shows where to tap (Robbie 12 Dec: no top-right bubbles)
       };
       var hvv = document.getElementById('hvv'), hvs = document.getElementById('hvs');
       if (hvv) { var shape = function(){ if (hvv.videoWidth) hvv.parentNode.classList.toggle('tall', hvv.videoHeight > hvv.videoWidth); }; hvv.addEventListener('loadedmetadata', shape); shape();

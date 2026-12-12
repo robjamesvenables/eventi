@@ -24239,6 +24239,8 @@ async function msHandleCode(code){
 // New member: one question per screen, the same feel as checking a member in (msFlow) - made for a busy floor.
 // Name and WhatsApp are the only must-haves; offers is one tap; birthday can be skipped.
 // Joined at = the venue they're at, tier = Member (a manager can make someone VIP on their profile), email can be added on the profile.
+// Names always start with a capital letter ("rob" -> "Rob"), the rest as typed (Robbie 12 Dec)
+function msCapName(t){ return String(t || '').trim().replace(/\s+/g, ' ').split(' ').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(' '); }
 function msSignUp(code, known, digital, fromApp){
   const here = msVenue();
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -24287,7 +24289,7 @@ function msSignUp(code, known, digital, fromApp){
   const save = async (withBd) => {
     if(busy) return; busy = true;
     const go = o.querySelector('.mf-go'); if(go){ go.disabled = true; go.textContent = 'Saving…'; }
-    const row = { name: v.name, phone: v.phone, email: '', birthday: withBd && v.d && v.m ? String(v.m).padStart(2,'0') + '-' + String(v.d).padStart(2,'0') : '', joined_venue: here, tier: 'member', consent: v.offers, created_by: myProfile ? myProfile.id : null };
+    const row = { name: msCapName(v.name), phone: v.phone, email: '', birthday: withBd && v.d && v.m ? String(v.m).padStart(2,'0') + '-' + String(v.d).padStart(2,'0') : '', joined_venue: here, tier: 'member', consent: v.offers, created_by: myProfile ? myProfile.id : null };
     const ins = await sb.from('members').insert(row).select('*').single();
     if(ins.error || !ins.data){ console.warn(ins.error); busy = false; if(go){ go.disabled = false; go.textContent = digital ? 'Make their card' : (fromApp || msBillVisit()) ? 'Sign up' : 'Sign up & check in'; } toast('Not saved - please try again'); return; }
     const m = ins.data;
@@ -24374,7 +24376,7 @@ function mcTop(o){
 }
 const mcMem = id => MS.members.find(x => String(x.id) === String(id));
 const mcOffersShown = () => MC.S.wa || !!(MC.S.email || '').trim();
-const mcFirst = () => MC.S.first || 'the guest';
+const mcFirst = () => MC.S.first ? msCapName(MC.S.first) : 'the guest';
 function mcWelcome(code){
   return `Hi ${mcFirst()}! Welcome to ${mcClub()}.\n\nHere's your app, with your card and perks. Tap to open:\n${mcLink(code)}\n\nKeep this message. If your phone ever forgets you (a new phone, a different browser or private browsing), just tap the link again.`;
 }
@@ -24536,7 +24538,7 @@ async function mcSave(){
   const S = MC.S; if(S.saving) return false; S.saving = true;
   try{
     if(!S.memberId){
-      const row = { name:(S.first + ' ' + (S.last || '')).trim(), phone:S.phone, email:(S.email || '').trim(), birthday:S.d && S.m ? String(S.m).padStart(2, '0') + '-' + String(S.d).padStart(2, '0') : '',
+      const row = { name:msCapName((S.first + ' ' + (S.last || '')).trim()), phone:S.phone, email:(S.email || '').trim(), birthday:S.d && S.m ? String(S.m).padStart(2, '0') + '-' + String(S.d).padStart(2, '0') : '',
         joined_venue:msVenue(), tier:'member', consent:mcOffersShown() ? S.offers !== false : false, created_by:myProfile ? myProfile.id : null };
       const ins = await sb.from('members').insert(row).select('*').single();
       if(ins.error || !ins.data) throw ins.error || new Error('not saved');

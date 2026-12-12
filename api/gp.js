@@ -173,7 +173,7 @@ async function gstat(req, res){
   const gd = require('./_guides').get(String((req.query && req.query.g) || '').toLowerCase());
   if (gd && gd.company && String(gd.company) !== String(kr.company_id)) return L.send(res, 200, { ok: true, member: false, other: true });
   const m = (await L.db('members?select=name&id=eq.' + encodeURIComponent(kr.member_id)).catch(() => []))[0] || {};
-  return L.send(res, 200, { ok: true, member: true, first: String(m.name || '').trim().split(/\s+/)[0].slice(0, 30) });
+  return L.send(res, 200, { ok: true, member: true, first: String(m.name || '').trim().split(/\s+/)[0].slice(0, 30).replace(/^./, c => c.toUpperCase()) });
 }
 
 // ── Roster live link: /r/<token> shows one department's roster (this week and next), no login ──
@@ -285,7 +285,7 @@ async function find(req, res){
     }
   }
   if (!own) return L.send(res, 500, { ok: false });
-  return L.send(res, 200, { ok: true, n: 1, code: own.code, first: String(hit[0].name || '').trim().split(/\s+/)[0].slice(0, 30) });   // first name only, for "Activated! Welcome, Sarah"
+  return L.send(res, 200, { ok: true, n: 1, code: own.code, first: String(hit[0].name || '').trim().split(/\s+/)[0].slice(0, 30).replace(/^./, c => c.toUpperCase()) });   // first name only, for "Activated! Welcome, Sarah"
 }
 
 // ── A guest page broke on a member's phone: log it for the Owner page (Health) and ping the owner ──

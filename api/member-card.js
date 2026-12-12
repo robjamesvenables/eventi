@@ -211,7 +211,7 @@ module.exports = async (req, res) => {
     visits.forEach(v => { const n = v.venue || 'Other'; byVenue[n] = (byVenue[n] || 0) + 1; });
     let favourite = Object.keys(byVenue).sort((a, b) => byVenue[b] - byVenue[a])[0] || '';
     if (isDemo && GP.DEMO_RENAME[favourite.toLowerCase()]) favourite = GP.DEMO_RENAME[favourite.toLowerCase()];
-    const parts = String(m.name || '').trim().split(/\s+/);
+    const parts = String(m.name || '').trim().split(/\s+/).map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w);   // names always start with a capital
     const first = parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '');
     const tier = m.tier === 'vip' ? 'vip' : 'member';
     // One-app hotels (Trans, 12 Dec): a company linked to a Hotel Guide shows that hotel's full members page

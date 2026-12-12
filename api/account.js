@@ -46,6 +46,11 @@ module.exports = async (req, res) => {
       return L.send(res, 200, { ok: true, profile: L.publicProfile(p) });
     }
 
+    if (b.action === 'plan') {
+      // What this company gets (Membership / Full Mavis). Read here because signed-in people can't read the plan column themselves.
+      const c = (await L.db('companies?select=plan&id=eq.' + encodeURIComponent(me.company_id)).catch(() => []))[0];
+      return L.send(res, 200, { ok: true, plan: c && c.plan === 'membership' ? 'membership' : 'full' });
+    }
     if (b.action === 'seen') {
       // "Last active" for the owner page - at most once every 10 minutes per person
       if (!me.last_seen || Date.now() - new Date(me.last_seen).getTime() > 10 * 60000) {

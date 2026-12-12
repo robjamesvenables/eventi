@@ -208,6 +208,17 @@ module.exports = async (req, res) => {
     const parts = String(m.name || '').trim().split(/\s+/);
     const first = parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '');
     const tier = m.tier === 'vip' ? 'vip' : 'member';
+    // One-app hotels (Trans, 12 Dec): a company linked to a Hotel Guide shows that hotel's full members page
+    // (the same content as its demo), with the real member's name, level and visits
+    try {
+      const GD = require('./_guides'), gs = GD.byCompany(co), gd = gs && GD.get(gs), tp = gd && gd.member && PR.get(gd.member);
+      if (tp) {
+        const yr = new Date(m.created_at || Date.now()).getFullYear();
+        const card = prospectCard(Object.assign({}, tp, { first: parts[0] || tp.first, tier, visits: visits.length, since: yr, favourite: favourite || tp.favourite }), code, null);
+        card.offers = m.consent !== false;
+        return L.send(res, 200, card);
+      }
+    } catch (e) { console.warn('guide member page', e && e.message); }
     // Same starting perks the app shows until a manager changes them (Membership > Perks, reward and venues)
     const savedPerks = set.member_perks && (set.member_perks.member || set.member_perks.vip) ? set.member_perks : null;
     const perksAll = savedPerks || { member: ['15% off food and drinks'], vip: ['15% off food and drinks'], icons: { member: ['pct'], vip: ['pct'] } };

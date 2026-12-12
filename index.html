@@ -24207,6 +24207,8 @@ async function msHandleCode(code){
     if(!m){ toast('That member was removed - sign them up again'); return msSignUp(code, true); }
     return msArrive(m.id);
   }
+  // A code from a Hotel Guide's "Join" button (the guest is showing their phone): straight to sign-up, then Done - no "not found", no visit (Robbie 12 Dec)
+  if(!data){ try{ const gi = await fetch('/api/gp?a=gis&code=' + encodeURIComponent(code), { cache:'no-store' }).then(r => r.json()); if(gi && gi.issued) return msSignUp(code, false, false, true); }catch(e){} }
   // Robbie 27 Nov: a TYPED code nobody has is almost always a typo (e.g. a code from a WhatsApp) - never jump straight to New member.
   // Scanned keyrings are unchanged: a new keyring from the box still goes straight to sign-up.
   if(typed && !data){
@@ -24224,11 +24226,11 @@ async function msHandleCode(code){
 // New member: one question per screen, the same feel as checking a member in (msFlow) - made for a busy floor.
 // Name and WhatsApp are the only must-haves; offers is one tap; birthday can be skipped.
 // Joined at = the venue they're at, tier = Member (a manager can make someone VIP on their profile), email can be added on the profile.
-function msSignUp(code, known, digital){
+function msSignUp(code, known, digital, fromApp){
   const here = msVenue();
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const steps = [];
-  if(!digital && MS.members.some(x => !MS.keyrings[x.id])) steps.push('new');
+  if(!digital && !fromApp && MS.members.some(x => !MS.keyrings[x.id])) steps.push('new');
   steps.push('name', 'phone', 'offers', 'bday');
   let o = document.getElementById('ms-flow');
   if(!o){ o = document.createElement('div'); o.id = 'ms-flow'; document.body.appendChild(o); }
@@ -24237,7 +24239,7 @@ function msSignUp(code, known, digital){
   const v = { name:'', first:'', last:'', phone:'', offers:null, d:'', m:'' };
   let at = 0, busy = false;
   const close = () => { o.style.display = 'none'; mvBackDone('msflow'); };
-  const top = () => `<div class="mf-top">${at > 0 ? `<button class="mf-bk" data-a="back">${BACK}<span>Back</span></button>` : `<span class="mf-pl">${digital ? 'Digital card' : 'New keyring'}</span>`}<div class="mf-dots">${steps.map((_, i) => `<b class="${i <= at ? 'on' : ''}"></b>`).join('')}</div><button class="mf-x" data-a="x" title="Close">${X}</button></div>`;
+  const top = () => `<div class="mf-top">${at > 0 ? `<button class="mf-bk" data-a="back">${BACK}<span>Back</span></button>` : `<span class="mf-pl">${digital ? 'Digital card' : fromApp ? 'Joining from their app' : 'New keyring'}</span>`}<div class="mf-dots">${steps.map((_, i) => `<b class="${i <= at ? 'on' : ''}"></b>`).join('')}</div><button class="mf-x" data-a="x" title="Close">${X}</button></div>`;
   const draw = () => {
     const k = steps[at]; let cls = 'n', h = '', go = 'Next', alt = '';
     if(k === 'new'){
@@ -24260,7 +24262,7 @@ function msSignUp(code, known, digital){
       cls = 'w';
       h = `<div class="mf-mid mf-form"><div class="mf-k" style="color:#64748B">NICE TO HAVE</div><div class="mf-big">Birthday?</div><div class="mf-sub">So we can wish them a happy birthday. Day and month only.</div>
         <div class="mf-bd"><select id="mf-d"><option value="">Day</option>${Array.from({ length:31 }, (_, i) => `<option${String(i + 1) === v.d ? ' selected' : ''}>${i + 1}</option>`).join('')}</select><select id="mf-m"><option value="">Month</option>${months.map((x, i) => `<option value="${i + 1}"${String(i + 1) === v.m ? ' selected' : ''}>${x}</option>`).join('')}</select></div></div>`;
-      go = digital ? 'Make their card' : msBillVisit() ? 'Sign up' : 'Sign up & check in'; alt = '<button class="mf-skip" data-a="skipbd">Skip - no birthday</button>';
+      go = digital ? 'Make their card' : (fromApp || msBillVisit()) ? 'Sign up' : 'Sign up & check in'; alt = '<button class="mf-skip" data-a="skipbd">Skip - no birthday</button>';
     }
     o.className = cls;
     o.innerHTML = top() + h + (go ? `<button class="mf-go" data-a="go">${go}</button>` : '') + alt;
@@ -24274,15 +24276,21 @@ function msSignUp(code, known, digital){
     const go = o.querySelector('.mf-go'); if(go){ go.disabled = true; go.textContent = 'Saving…'; }
     const row = { name: v.name, phone: v.phone, email: '', birthday: withBd && v.d && v.m ? String(v.m).padStart(2,'0') + '-' + String(v.d).padStart(2,'0') : '', joined_venue: here, tier: 'member', consent: v.offers, created_by: myProfile ? myProfile.id : null };
     const ins = await sb.from('members').insert(row).select('*').single();
-    if(ins.error || !ins.data){ console.warn(ins.error); busy = false; if(go){ go.disabled = false; go.textContent = digital ? 'Make their card' : msBillVisit() ? 'Sign up' : 'Sign up & check in'; } toast('Not saved - please try again'); return; }
+    if(ins.error || !ins.data){ console.warn(ins.error); busy = false; if(go){ go.disabled = false; go.textContent = digital ? 'Make their card' : (fromApp || msBillVisit()) ? 'Sign up' : 'Sign up & check in'; } toast('Not saved - please try again'); return; }
     const m = ins.data;
     const k = known ? await sb.from('member_keyrings').update({ member_id: m.id }).eq('code', code).select() : await sb.from('member_keyrings').insert({ code, member_id: m.id }).select();
     if(k.error || !k.data || !k.data.length){ console.warn(k.error); toast('Member saved, but this keyring belongs to another venue'); }
     else MS.keyrings[m.id] = code;
     MS.members.push(m);
-    if(!digital) msStockTake();
+    if(!digital && !fromApp) msStockTake();
     close(); msRender();
     if(digital && MS.keyrings[m.id] === code) setTimeout(() => dcShow({ name:m.name, tier:m.tier, code, since:m.created_at, phone:m.phone, id:m.id }), 60);
+    else if(fromApp) setTimeout(() => {   // joined from their phone: just Done - their app has already turned into their member card
+      const first = String(m.name || '').split(' ')[0] || 'They';
+      o.className = 'w'; o.innerHTML = `<div class="mf-mid" style="text-align:center"><div style="width:84px;height:84px;border-radius:50%;background:#E8F6EE;color:#2E8B57;display:grid;place-items:center;margin:0 auto 18px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="mf-big">${msEsc(first)} is now a member</div><div class="mf-sub">Their app on their phone has updated by itself.</div></div><button class="mf-go" data-a="done">Done</button>`;
+      o.style.display = 'flex'; o.onclick = e => { if(e.target.closest('[data-a="done"]')) close(); };
+      mvBackOpen('msflow', () => { o.style.display = 'none'; });
+    }, 60);
     else setTimeout(() => msFlow(m.id, { pending:true, fresh:true }), 60);   // just joined with a new keyring: What they get → Count this as a visit? (no Welcome)
   };
   o.onclick = async e => {

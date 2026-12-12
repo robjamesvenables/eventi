@@ -142,9 +142,26 @@ async function gcode(req, res){
     let c = ''; const r = require('crypto').randomBytes(6); for (let j = 0; j < 6; j++) c += GC_AB[r[j] % GC_AB.length];
     if (P.keyOf(c)) continue;
     const ex = await L.db('member_keyrings?select=code&code=eq.' + c);
-    if (!ex.length) return L.send(res, 200, { ok: true, code: c });
+    if (!ex.length) {
+      // Remember it was made by this app, so the Front desk knows it's a guest joining from their phone (straight to sign-up, no "not found")
+      try { const key = 'gissued:' + slug, row = (await L.db('owner_settings?select=value&key=eq.' + encodeURIComponent(key)))[0];
+        let list = []; try { let x = row && row.value; while (typeof x === 'string') x = JSON.parse(x); if (Array.isArray(x)) list = x; } catch (e) {}
+        list.unshift({ c, at: new Date().toISOString() }); list = list.slice(0, 3000);
+        await L.db('owner_settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key, value: list } }); } catch (e) {}
+      return L.send(res, 200, { ok: true, code: c });
+    }
   }
   return L.send(res, 200, { ok: false });
+}
+// gis: was this code made by a Hotel Guide's Join button? (the Front desk asks, so a guest joining from their phone goes straight to sign-up)
+async function gis(req, res){
+  const code = String((req.query && req.query.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  res.setHeader('Cache-Control', 'no-store');
+  if (!code) return L.send(res, 400, { ok: false });
+  const rows = await L.db('owner_settings?select=key,value&key=like.gissued:*').catch(() => []);
+  for (const r of rows) { let x = r.value; try { while (typeof x === 'string') x = JSON.parse(x); } catch (e) { x = []; }
+    if (Array.isArray(x) && x.some(i => i && i.c === code)) return L.send(res, 200, { ok: true, issued: true }); }
+  return L.send(res, 200, { ok: true, issued: false });
 }
 async function gstat(req, res){
   const code = String((req.query && req.query.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
@@ -315,6 +332,7 @@ module.exports = async (req, res) => {
     if (a === 'gsub') return await gsub(req, res);
     if (a === 'gcode') return await gcode(req, res);
     if (a === 'gstat') return await gstat(req, res);
+    if (a === 'gis') return await gis(req, res);
     if (a === 'img') return await photo(req, res);
     if (a === 'hit') return await hit(req, res);
     if (a === 'offers') return await offers(req, res);

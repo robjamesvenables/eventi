@@ -587,8 +587,13 @@ button.t:active{transform:scale(.97)}
         };
         var mq = (/[?&]m=([A-Z0-9]{4,16})/i.exec(location.search) || [])[1];   // arrived from a member link (/k/CODE): this app is their members card
         if (mq) { mq = mq.toUpperCase(); put(mk, mq); try { history.replaceState(history.state, '', location.pathname); } catch (e) {} }
-        var mine = get(mk); if (mine) { memberView(mine); return; }
-        var check = function(code, cb){ fetch('/api/gp?a=gstat&code=' + encodeURIComponent(code), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(r){ if (r && r.member) cb(r); }).catch(function(){}); };
+        var mine = get(mk);
+        if (mine) {   // check it's still a member of THIS hotel (a code from a test venue or another hotel is forgotten, and the guide shows again)
+          memberView(mine);
+          fetch('/api/gp?a=gstat&g=' + encodeURIComponent(slug) + '&code=' + encodeURIComponent(mine), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(r){ if (r && r.ok && !r.member) { try { localStorage.removeItem(mk); } catch (e) {} location.reload(); } }).catch(function(){});
+          return;
+        }
+        var check = function(code, cb){ fetch('/api/gp?a=gstat&g=' + encodeURIComponent(slug) + '&code=' + encodeURIComponent(code), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(r){ if (r && r.member) cb(r); }).catch(function(){}); };
         var welcome = function(code, r){
           put(mk, code); clearInterval(window.__gjPoll);
           var o = document.getElementById('gjs'); if (!o) { o = document.createElement('div'); o.id = 'gjs'; document.body.appendChild(o); }

@@ -150,8 +150,11 @@ async function gstat(req, res){
   const code = String((req.query && req.query.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
   res.setHeader('Cache-Control', 'no-store');
   if (!code) return L.send(res, 400, { ok: false });
-  const kr = (await L.db('member_keyrings?select=member_id&code=eq.' + encodeURIComponent(code)))[0];
+  const kr = (await L.db('member_keyrings?select=member_id,company_id&code=eq.' + encodeURIComponent(code)))[0];
   if (!kr || !kr.member_id) return L.send(res, 200, { ok: true, member: false });
+  // A guide linked to a hotel company only counts its own members (a code from a test venue or another hotel doesn't open this app)
+  const gd = require('./_guides').get(String((req.query && req.query.g) || '').toLowerCase());
+  if (gd && gd.company && String(gd.company) !== String(kr.company_id)) return L.send(res, 200, { ok: true, member: false, other: true });
   const m = (await L.db('members?select=name&id=eq.' + encodeURIComponent(kr.member_id)).catch(() => []))[0] || {};
   return L.send(res, 200, { ok: true, member: true, first: String(m.name || '').trim().split(/\s+/)[0].slice(0, 30) });
 }

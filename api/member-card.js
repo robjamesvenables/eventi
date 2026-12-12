@@ -95,7 +95,7 @@ const cleanContact = c => { c = c || {}; return { phone: String(c.phone || '').r
 // Sales sample keyrings sent to venues whose demo page isn't made yet: a friendly "being set up" page with their name, never an error
 const PENDING = { S5PCJX: 'Spice Islands',
   F4VELA: 'La Favela' };
-function prospectCard(pro, code, ov){
+function prospectCard(pro, code, ov, gslug){
   const now = localNow('Asia/Makassar');
   // Linked to the back office (the demo company saved this prospect's page there): what the team saved, else the built-in demo
   if (ov) { const pg = ov.page || {};
@@ -134,7 +134,13 @@ function prospectCard(pro, code, ov){
     rows: pro.newbie.rows.slice(0, 6).map(r => ({ icon: String(r.icon || '').slice(0, 10), title: String(r.title || '').slice(0, 40), text: String(r.text || '').slice(0, 160) })) } : null;
   const wall = (Array.isArray(pro.wall) ? pro.wall : []).slice(0, 20).map(p => ({ club: !!p.club, by: String(p.by || '').slice(0, 40), ini: String(p.ini || '').slice(0, 3), when: String(p.when || '').slice(0, 30),
     text: String(p.text || '').slice(0, 300), img: dimg(p.img), clap: Math.max(0, +p.clap || 0), fire: Math.max(0, +p.fire || 0) })).filter(p => p.text);
-  return { ok: true, kind: pro.kind === 'padel' ? 'padel' : '', ourRooms, roomsTitle: String(pro.roomsTitle || '').slice(0, 30), roomsWa: waOf(pro.roomsWa), bookTop: bt, coaches, newbie: nb, wall, soloWa: waOf(pro.soloWa), guide: /^[a-z0-9-]{2,30}$/.test(pro.guide || '') ? pro.guide : '', brand: pro.brand, logo: pro.logo, icon: pro.icon || '', hotels: oth ? oth.list : hotels, hotelsBold: oth ? oth.bold : false, hotelsTitle: oth ? oth.title : '', code, first: pro.first, tier: pro.tier, visits: pro.visits, favourite: pro.favourite, gp,
+  // One-app hotels: the Hotel Guide's own bits the members page doesn't have (Robbie 12 Dec) - the lift floor guide and what's on the doorstep
+  let gx = null;
+  try { const GD = require('./_guides'), g = GD.get(gslug || GD.byMember(code));
+    if (g && g.company) gx = { floors: (g.floors || []).slice(0, 12).map(f => ({ lv: String(f.lv || '').slice(0, 6), title: String(f.title || '').slice(0, 60), line: String(f.line || '').slice(0, 90) })),
+      nearby: (g.nearby || []).slice(0, 6).map(n => ({ img: dimg(n.img), title: String(n.title || '').slice(0, 50), line: String(n.line || '').slice(0, 70) })),
+      trips: (g.trips || []).slice(0, 8).map(t => [String(t[0] || '').slice(0, 40), String(t[1] || '').slice(0, 40)]) }; } catch (e) {}
+  return { ok: true, guideX: gx, kind: pro.kind === 'padel' ? 'padel' : '', ourRooms, roomsTitle: String(pro.roomsTitle || '').slice(0, 30), roomsWa: waOf(pro.roomsWa), bookTop: bt, coaches, newbie: nb, wall, soloWa: waOf(pro.soloWa), guide: /^[a-z0-9-]{2,30}$/.test(pro.guide || '') ? pro.guide : '', brand: pro.brand, logo: pro.logo, icon: pro.icon || '', hotels: oth ? oth.list : hotels, hotelsBold: oth ? oth.bold : false, hotelsTitle: oth ? oth.title : '', code, first: pro.first, tier: pro.tier, visits: pro.visits, favourite: pro.favourite, gp,
     since: pro.since, perks: pro.perks, perkIcons: pro.perkIcons, offers: true, reviewAsk: rv ? { venue: rv.name, date: addDays(now.date, -1), when: 'yesterday', demo: true } : null,
     birthdayWeek: false, tonight, week, menus: { food: [], drinks: [] }, venues, stay: https(pro.stay), stayWa: waOf(pro.stayWa), stayPhone: phoneOf(pro.stayPhone), contact: cleanContact(pro.contact),
     reward: pro.reward ? { target: pro.reward.target, text: pro.reward.text, done: Math.min(pro.visits, pro.reward.target), left: Math.max(0, pro.reward.target - pro.visits), round: 0 } : null };
@@ -214,7 +220,7 @@ module.exports = async (req, res) => {
       const GD = require('./_guides'), gs = GD.byCompany(co), gd = gs && GD.get(gs), tp = gd && gd.member && PR.get(gd.member);
       if (tp) {
         const yr = new Date(m.created_at || Date.now()).getFullYear();
-        const card = prospectCard(Object.assign({}, tp, { first: parts[0] || tp.first, tier, visits: visits.length, since: yr, favourite: favourite || tp.favourite }), code, null);
+        const card = prospectCard(Object.assign({}, tp, { first: parts[0] || tp.first, tier, visits: visits.length, since: yr, favourite: favourite || tp.favourite }), code, null, gs);
         card.offers = m.consent !== false;
         return L.send(res, 200, card);
       }

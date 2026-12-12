@@ -145,4 +145,5 @@ G.surabaya = {
 // One-app hotels (Robbie 12 Dec): a guide with company: '<Mavis company id>' is ALSO that hotel's members app.
 // Member links (/k/CODE) for that company open inside the guide, so guests only ever have one icon.
 const byCompany = id => { for (const k in G) if (G[k].company && String(G[k].company) === String(id)) return k; return ''; };
-module.exports = { get: slug => G[String(slug || '').toLowerCase()] || null, byCompany };
+const byMember = code => { for (const k in G) if (G[k].member && String(G[k].member) === String(code)) return k; return ''; };
+module.exports = { get: slug => G[String(slug || '').toLowerCase()] || null, byCompany, byMember };

@@ -8298,7 +8298,8 @@ function mvTraining(){
 function fdOnly(){ return !!(myProfile && myProfile.role === 'frontdesk' && !myProfile.is_owner); }
 async function appLoadPlan(){
   appPlan = 'full';
-  try{ if(myCompany && typeof myCompany.plan !== 'undefined'){ if(myCompany.plan === 'membership') appPlan = 'membership'; } else if(myCompany && myCompany.id){ const d = await accountApi({ action:'plan' }).catch(() => null); if(d && d.plan === 'membership') appPlan = 'membership'; } }catch(e){}   // the plan comes from the server (signed-in people can't read that column)
+  window.appGuide = '';
+  try{ if(myCompany && myCompany.id){ const d = await accountApi({ action:'plan' }).catch(() => null); if(d && d.plan === 'membership') appPlan = 'membership'; if(d && d.guide) window.appGuide = d.guide; } }catch(e){}   // plan + their hotel app come from the server (signed-in people can't read the plan column)   // the plan comes from the server (signed-in people can't read that column)
   try{ if(/[?&]plan=membership\b/.test(location.search)) appPlan = 'membership'; }catch(e){}
   if(mvIsTestVenue()) appPlan = 'membership';   // the test venue (Mama San Test) is always a Membership-only client (Robbie 25 Nov)   // look only: see the membership-only app (open app.getmavis.co/?plan=membership)
   document.body.classList.toggle('mv-mem', appPlan === 'membership');
@@ -24024,6 +24025,7 @@ window.msScanOpen = async function(opts){
   o.innerHTML = `<div class="ms-cam"><video id="ms-video" playsinline muted></video><div class="ms-frame"><i></i><i></i><i></i><i></i><span class="ms-line"></span></div>
     <div class="ms-camtop"><b>${msEsc(opts.title || 'Scan a member')}</b><span id="ms-camtxt">${msEsc(opts.hint || 'Point the camera at the QR code')}</span></div>
     <button class="ms-camx" onclick="msScanClose()" title="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    ${opts.skipNew ? `<button class="ms-no4" onclick="msScanClose(); setTimeout(() => mcStart('name'), 60)">No code? Sign them up without</button>` : ''}
     ${opts.no4 ? `<button class="ms-no4" onclick="msNo4()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Nothing to scan? Type their last 4 digits</button>` : ''}
     <div class="ms-type"><input id="ms-typed" placeholder="Or type the code" autocomplete="off" autocapitalize="characters" maxlength="16"><button onclick="msTyped()">Go</button></div></div>`;
   o.style.display = 'flex';
@@ -24500,7 +24502,11 @@ async function mcStart(view, s){
   mvBackOpen('mc0', () => { if(MC.S.fromScan && !MC.stack.length) return mcBackToScan(); mcClose(true); });   // phone's own back button too
   mcGo(view, false);
 }
-window.mcNew = () => mcStart('name');
+window.mcNew = () => {
+  // A hotel with its own app (Trans): new members join from their phone - scan the code their app shows, then sign-up (Robbie 12 Dec)
+  if(window.appGuide) return msScanOpen({ title:'New member', hint:'Scan the code on their phone (Join in the app), or type it' , skipNew:true });
+  return mcStart('name');
+};
 // Keep the box being typed in on screen when the phone keyboard opens
 document.addEventListener('focusin', ev => { const t = ev.target; if(t && t.closest && t.closest('#mc') && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) setTimeout(() => { try{ t.scrollIntoView({ block:'center', behavior:'smooth' }); }catch(e){} }, 320); });
 window.mcHave = () => mcStart('have');

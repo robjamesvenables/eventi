@@ -49,7 +49,8 @@ module.exports = async (req, res) => {
     if (b.action === 'plan') {
       // What this company gets (Membership / Full Mavis). Read here because signed-in people can't read the plan column themselves.
       const c = (await L.db('companies?select=plan&id=eq.' + encodeURIComponent(me.company_id)).catch(() => []))[0];
-      return L.send(res, 200, { ok: true, plan: c && c.plan === 'membership' ? 'membership' : 'full' });
+      let guide = ''; try { guide = require('./_guides').byCompany(me.company_id) || ''; } catch (e) {}
+      return L.send(res, 200, { ok: true, plan: c && c.plan === 'membership' ? 'membership' : 'full', guide });
     }
     if (b.action === 'seen') {
       // "Last active" for the owner page - at most once every 10 minutes per person

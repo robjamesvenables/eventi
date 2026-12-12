@@ -181,6 +181,18 @@ button.t:active{transform:scale(.97)}
 .svrow{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:18px 16px 0;background:#fff;border:0;border-radius:16px;padding:13px 14px;font:inherit;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .svrow i{width:38px;height:38px;border-radius:11px;background:var(--top);color:#fff;display:grid;place-items:center;flex:none}
 .svrow b{display:block;font-size:15px;font-weight:800}.svrow small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+#gjoin{outline:2.5px solid #C9A24A;outline-offset:-2.5px}#gjoin i{background:#1C1C1E;color:#C9A24A}
+#gjs{position:fixed;inset:0;z-index:2147483003;background:#1C1C1E;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(64px + env(safe-area-inset-top)) 26px 30px;overflow-y:auto;font-family:inherit}
+#gjs .x{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
+#gjs img.l{width:68px;height:68px;border-radius:16px;object-fit:cover;background:#fff}
+#gjs .k{color:#C9A24A;font-weight:800;letter-spacing:.16em;font-size:12px;margin-top:12px}
+#gjs h2{font-size:27px;font-weight:800;margin:28px 0 8px;line-height:1.2}#gjs p{color:#B9B2A6;font-size:15.5px;margin:0 0 24px;line-height:1.45}
+#gjs .q{background:#fff;padding:16px;border-radius:18px;width:236px;height:236px;box-sizing:content-box}#gjs .q svg{width:100%;height:100%;display:block}
+#gjs .c{margin-top:16px;font-size:22px;font-weight:800;letter-spacing:.18em}#gjs .s{color:#8D867A;font-size:13.5px;margin-top:18px;line-height:1.5}
+#gjs .wt{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#B9B2A6;font-size:13px}#gjs .wt i{width:8px;height:8px;border-radius:50%;background:#2DD4BF;animation:gjp 1.4s infinite}
+@keyframes gjp{50%{opacity:.25}}
+#gjs.ok{background:#C9A24A;color:#1B1410;justify-content:center}#gjs.ok p{color:#3B2F1F}#gjs .go{margin-top:8px;border:0;border-radius:14px;background:#1B1410;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:15px 26px;cursor:pointer}
+#gmem{position:fixed;inset:0;z-index:2147483004;background:#fff}#gmem iframe{width:100%;height:100%;border:0;display:block}
 #npop{position:fixed;inset:0;touch-action:none;overscroll-behavior:contain;background:rgba(10,16,24,.35);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;animation:npf .2s ease}
 #npop.out{opacity:0;transition:opacity .2s}
 #npop .np-sh{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));color:#0F1E2E;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:npu .28s cubic-bezier(.2,.8,.2,1)}
@@ -544,6 +556,57 @@ button.t:active{transform:scale(.97)}
           o.onclick = function(e){ if (e.target === o) { save(st.n + 1); shut(); } };
           o.querySelector('.np-yes').onclick = function(){ save(2); shut(); al.onclick(); };   // the phone's own question comes up now
         }, 4500);
+      } catch (e) {}
+    })();
+    // One app (Robbie / Alex 12 Dec): "Join Trans Members" near the bottom. Tap -> a code for reception to scan at the Front desk
+    // (same as a new keyring). The moment they're a member, this same app becomes their members page - no second download.
+    (function(){
+      try {
+        var jk = 'mvgjoin:' + slug, mk = 'mvgmem:' + slug, get = function(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, put = function(k, v){ try { localStorage.setItem(k, v); } catch (e) {} };
+        var brand = d.memberName || 'Members', logo = d.icon ? d.icon + '-192.png' : (d.logo || '');
+        var memberView = function(code){   // the app is now their members page
+          if (document.getElementById('gmem')) return;
+          var m = document.createElement('div'); m.id = 'gmem';
+          m.innerHTML = '<iframe src="/k/' + encodeURIComponent(code) + '?home=1&inapp=1" title="Membership" allow="clipboard-write"></iframe>';
+          document.body.appendChild(m); document.documentElement.style.overflow = 'hidden';
+          ['inpop', 'npop', 'gjs'].forEach(function(id){ var e = document.getElementById(id); if (e) e.remove(); });
+        };
+        var mine = get(mk); if (mine) { memberView(mine); return; }
+        var check = function(code, cb){ fetch('/api/gp?a=gstat&code=' + encodeURIComponent(code), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(r){ if (r && r.member) cb(r); }).catch(function(){}); };
+        var welcome = function(code, r){
+          put(mk, code); clearInterval(window.__gjPoll);
+          var o = document.getElementById('gjs'); if (!o) { o = document.createElement('div'); o.id = 'gjs'; document.body.appendChild(o); }
+          o.className = 'ok';
+          o.innerHTML = '<div style="font-size:56px">🎉</div><h2>Welcome to ' + esc(brand) + (r.first ? ', ' + esc(r.first) : '') + '!</h2><p>This app is now your member card.<br>Same icon, nothing to download.</p><button class="go" type="button">Open my membership</button>';
+          o.querySelector('.go').onclick = function(){ memberView(code); };
+        };
+        var pending = get(jk); if (pending) check(pending, function(r){ welcome(pending, r); });   // made a member while the app was closed
+        var ft = root.querySelector('#svrow') || root.querySelector('#mvalert') || root.querySelector('.foot'); if (!ft || document.getElementById('gjoin')) return;
+        var b = document.createElement('button'); b.type = 'button'; b.id = 'gjoin'; b.className = 'svrow';
+        b.innerHTML = '<i>' + svg('<path d="M2 8l4 11h12l4-11-6 4-4-7-4 7z"/>', 18) + '</i><span><b>Join ' + esc(brand) + '</b><small>Invited by reception? Tap here.</small></span>';
+        ft.parentNode.insertBefore(b, ft);
+        var shut = function(){ clearInterval(window.__gjPoll); var o = document.getElementById('gjs'); if (o && o.className !== 'ok') o.remove(); };
+        var show = function(code){
+          var o = document.getElementById('gjs'); if (o) o.remove();
+          o = document.createElement('div'); o.id = 'gjs'; o.setAttribute('role', 'dialog');
+          o.innerHTML = '<button class="x" type="button" aria-label="Close">✕</button>' + (logo ? '<img class="l" src="' + esc(logo) + '" alt="">' : '') + '<div class="k">' + esc(String(d.brand || '').toUpperCase()) + '</div>' +
+            '<h2>Join ' + esc(brand) + '</h2><p>Show this code to reception</p><div class="q" id="gjq"></div><div class="c">' + esc(code) + '</div>' +
+            '<div class="wt"><i></i>Waiting for reception…</div><div class="s">Reception scans it and this app<br>becomes your member card.</div>';
+          document.body.appendChild(o);
+          try { history.pushState({ gj: 1 }, ''); } catch (e) {}   // phone back button closes it, never leaves the app
+          o.querySelector('.x').onclick = function(){ if (history.state && history.state.gj) history.back(); else shut(); };
+          var draw = function(){ var q = document.getElementById('gjq'); if (!q || !window.qrcode) return; try { var g = qrcode(0, 'M'); g.addData('https://app.getmavis.co/k/' + code); g.make(); q.innerHTML = g.createSvgTag({ cellSize: 6, margin: 0, scalable: true }); } catch (e) {} };
+          if (window.qrcode) draw(); else { var qs = document.createElement('script'); qs.src = '/lib/qrcode-generator-1.4.4.js'; qs.onload = draw; document.head.appendChild(qs); }
+          clearInterval(window.__gjPoll); window.__gjPoll = setInterval(function(){ if (!document.getElementById('gjs')) return clearInterval(window.__gjPoll); check(code, function(r){ welcome(code, r); }); }, 3000);
+        };
+        window.addEventListener('popstate', function(){ var o = document.getElementById('gjs'); if (o && o.className !== 'ok') shut(); });
+        b.onclick = function(){
+          var c = get(jk); if (c) return show(c);
+          b.style.opacity = '.6';
+          fetch('/api/gp?a=gcode&g=' + encodeURIComponent(slug), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(r){
+            b.style.opacity = ''; if (!r || !r.ok || !r.code) return; put(jk, r.code); show(r.code);
+          }).catch(function(){ b.style.opacity = ''; });
+        };
       } catch (e) {}
     })();
     // Laptop / desktop: the guide in the middle over a blurred hotel photo, the hotel on the left, a QR to open it on a phone on the right

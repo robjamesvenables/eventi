@@ -130,6 +130,32 @@ async function gsub(req, res){
   return L.send(res, 200, { ok: true, saved: true, on: !off });
 }
 
+// ── One app: Hotel Guide -> Member (Robbie / Alex 12 Dec) ──
+// gcode: a fresh unused member code for this phone - shown as a QR on "Join", scanned at the Front desk like a new keyring.
+// gstat: has reception made this code a member yet? (the guide checks every few seconds while the QR is up, and on every open)
+const GC_AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function gcode(req, res){
+  const slug = String((req.query && req.query.g) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+  if (!slug || !require('./_guides').get(slug)) return L.send(res, 400, { ok: false });
+  const P = require('./_prospects');
+  for (let i = 0; i < 8; i++) {
+    let c = ''; const r = require('crypto').randomBytes(6); for (let j = 0; j < 6; j++) c += GC_AB[r[j] % GC_AB.length];
+    if (P.keyOf(c)) continue;
+    const ex = await L.db('member_keyrings?select=code&code=eq.' + c);
+    if (!ex.length) return L.send(res, 200, { ok: true, code: c });
+  }
+  return L.send(res, 200, { ok: false });
+}
+async function gstat(req, res){
+  const code = String((req.query && req.query.code) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  res.setHeader('Cache-Control', 'no-store');
+  if (!code) return L.send(res, 400, { ok: false });
+  const kr = (await L.db('member_keyrings?select=member_id&code=eq.' + encodeURIComponent(code)))[0];
+  if (!kr || !kr.member_id) return L.send(res, 200, { ok: true, member: false });
+  const m = (await L.db('members?select=name&id=eq.' + encodeURIComponent(kr.member_id)).catch(() => []))[0] || {};
+  return L.send(res, 200, { ok: true, member: true, first: String(m.name || '').trim().split(/\s+/)[0].slice(0, 30) });
+}
+
 // ── Roster live link: /r/<token> shows one department's roster (this week and next), no login ──
 const RS_DEF_SHIFTS = [{ id: 'm', name: 'Morning', a: '08:00', b: '16:00', c: 'teal' }, { id: 'e', name: 'Evening', a: '16:00', b: '00:00', c: 'indigo' }, { id: 's', name: 'Split', a: '11:00', b: '15:00', a2: '18:00', b2: '23:00', c: 'amber' }];
 const rsParse = v => { if (!v) return null; if (typeof v === 'object') return v; try { return JSON.parse(v); } catch (e) { return null; } };
@@ -284,6 +310,8 @@ module.exports = async (req, res) => {
     }
     if (a === 'sub') return await subscribe(req, res);
     if (a === 'gsub') return await gsub(req, res);
+    if (a === 'gcode') return await gcode(req, res);
+    if (a === 'gstat') return await gstat(req, res);
     if (a === 'img') return await photo(req, res);
     if (a === 'hit') return await hit(req, res);
     if (a === 'offers') return await offers(req, res);

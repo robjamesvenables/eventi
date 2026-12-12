@@ -77,7 +77,7 @@ G.trans = {
 // The Trans Luxury Hotel Surabaya (19 Nov): photo tiles at the top, a lift-style floor guide, no keyring box (the members app is sold separately)
 const s2 = n => '/demo-guest/p-sby2-' + n + '.jpg', s3 = n => '/demo-guest/p-sby3-' + n + '.jpg';
 G.surabaya = {
-  brand: 'The Trans Luxury Hotel Surabaya', logo: '/demo-guest/p-sby-logo-w.png', icon: '/demo-guest/p-sby-icon', appName: 'The Trans',   // the name under the icon on the phone - one app: guide now, member card later (Alex, 12 Dec)
+  brand: 'The Trans Luxury Hotel Surabaya', logo: '/demo-guest/p-sby-logo-w.png', icon: '/demo-guest/p-sby-icon', appName: 'The Trans', memberName: 'Trans Members',   // the name under the icon on the phone - one app: guide now, member card later (Alex, 12 Dec)
   member: 'T6RSBY', nokey: true, short: 'The Trans Surabaya',
   theme: { top: '#1C1C1E', acc: '#C9A96E', pg: '#ECE9E4' },
   title: 'Welcome to<br>The Trans Surabaya', sub: 'Everything for your stay, one tap away.',

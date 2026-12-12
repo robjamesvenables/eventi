@@ -31,6 +31,14 @@ module.exports = async (req, res) => {
     const pro = P.get(code);
     if (pro) v = { brand: pro.brand, img: imgOf(pro) };
     else if (code.length >= 4) { try { v = await realOf(code); } catch (e) { v = null; } }
+    // One-app hotel: this member's link opens their hotel's app (the guide), which shows their members page inside it
+    if (!pro && code.length >= 4 && !/[?&]inapp=1/.test(req.url || '') && String((req.query && req.query.inapp) || '') !== '1') {
+      try {
+        const kk = (await L.db('member_keyrings?select=company_id&code=eq.' + encodeURIComponent(code)).catch(() => []))[0];
+        const slug = kk && require('./_guides').byCompany(kk.company_id);
+        if (slug) { res.statusCode = 302; res.setHeader('Cache-Control', 'no-store'); res.setHeader('Location', '/g/' + slug + '?m=' + code); res.end(); return; }
+      } catch (e) {}
+    }
     let out = HTML;
     if (v) {
       const title = v.brand + ' Members Club';

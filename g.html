@@ -194,7 +194,7 @@ button.t:active{transform:scale(.97)}
 @keyframes gjp{50%{opacity:.25}}
 #gjs.ok .bx{background:#C9A24A;color:#1B1410;padding-top:30px}#gjs.ok h2{font-size:25px;margin-top:10px}#gjs.ok p{color:#3B2F1F;font-size:15px;margin-top:8px}
 #gjs .go{margin-top:20px;width:100%;border:0;border-radius:14px;background:#1B1410;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:15px;cursor:pointer}
-#gmem{position:fixed;inset:0;z-index:2147483004;background:#fff}#gmem iframe{width:100%;height:100%;border:0;display:block}
+#gmem{position:fixed;inset:0;z-index:2147483000;background:#fff}#mvg{z-index:2147483002!important}#gmem iframe{width:100%;height:100%;border:0;display:block}
 #npop{position:fixed;inset:0;touch-action:none;overscroll-behavior:contain;background:rgba(10,16,24,.35);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;animation:npf .2s ease}
 #npop.out{opacity:0;transition:opacity .2s}
 #npop .np-sh{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));color:#0F1E2E;box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:npu .28s cubic-bezier(.2,.8,.2,1)}
@@ -490,7 +490,7 @@ button.t:active{transform:scale(.97)}
 
         if (document.getElementById('inpop') || window.__gShown) return; window.__gShown = true; window.__gLate = null; clearTimeout(window.__gFallback);
         var o = document.createElement('div'); o.id = 'inpop'; o.setAttribute('role', 'dialog');
-        o.innerHTML = '<div class="in-row"><img src="' + esc(d.icon ? d.icon + '-192.png' : (d.logo || '')) + '" alt=""><div><b id="in-t">Add the guide to your phone?</b><span id="in-s">Everything for your stay, one tap away. No app store needed.</span></div></div>' +
+        o.innerHTML = '<div class="in-row"><img src="' + esc(d.icon ? d.icon + '-192.png' : (d.logo || '')) + '" alt=""><div><b id="in-t">Add this app to your phone?</b><span id="in-s">Everything for your stay, one tap away. No app store needed.</span></div></div>' +
           '<div class="in-btns" id="in-b"><button type="button" class="in-not">Not now</button><button type="button" class="in-yes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>Add</button></div>';
         document.body.appendChild(o); requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.classList.add('on'); }); });
         var shut = function(){ o.classList.remove('on'); setTimeout(function(){ o.remove(); }, 450); };
@@ -574,8 +574,10 @@ button.t:active{transform:scale(.97)}
           var m = document.createElement('div'); m.id = 'gmem';
           m.innerHTML = '<iframe src="/k/' + encodeURIComponent(code) + '?home=1&inapp=1" title="Membership" allow="clipboard-write"></iframe>';
           document.body.appendChild(m); document.documentElement.style.overflow = 'hidden';
-          ['inpop', 'npop', 'gjs'].forEach(function(id){ var e = document.getElementById(id); if (e) e.remove(); });
+          ['npop', 'gjs'].forEach(function(id){ var e = document.getElementById(id); if (e) e.remove(); });   // the 'Add this app' drop-down stays on top: members can add the app too (Robbie 12 Dec)
         };
+        var mq = (/[?&]m=([A-Z0-9]{4,16})/i.exec(location.search) || [])[1];   // arrived from a member link (/k/CODE): this app is their members card
+        if (mq) { mq = mq.toUpperCase(); put(mk, mq); try { history.replaceState(history.state, '', location.pathname); } catch (e) {} }
         var mine = get(mk); if (mine) { memberView(mine); return; }
         var check = function(code, cb){ fetch('/api/gp?a=gstat&code=' + encodeURIComponent(code), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(r){ if (r && r.member) cb(r); }).catch(function(){}); };
         var welcome = function(code, r){

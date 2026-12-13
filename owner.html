@@ -320,6 +320,8 @@ tr.click:hover td{background:#F8FAFC}
   .hq-t{min-height:0;height:clamp(96px,15vh,132px);padding:14px 14px 12px}.hq-tic{width:40px;height:40px;border-radius:12px}.hq-tic svg{width:21px;height:21px}.hq-ttx b{margin-top:8px;font-size:15px}
 }
 @media (max-width:900px){.hv-k{grid-template-columns:1fr 1fr}.hv-two{grid-template-columns:1fr}.hv-bars{gap:5px}.hv-bars small{font-size:10.5px}.hq-tsb{flex:1}.hq-topbar .brand{font-size:22px}}
+.hq-cday{padding:7px 0}.hq-cday.free .hq-cdl{margin:0}.hq-cdl span em{font-style:normal;color:rgba(255,255,255,.45);font-weight:700}
+.hq-cwh{padding:12px 18px}.hq-cwh b{font-size:34px}
 .open-app{background:#0D9488;color:#fff;border-color:#0D9488;white-space:nowrap}.open-app.off{background:#F1F5F9;color:#94A3B8;border-color:#E2E8F0}.sup-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 </style>
 </head>
@@ -1116,13 +1118,13 @@ function hqCalHtml(){
   const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const E = (c.events || []).map(e => { const st = e.allDay ? new Date(e.start + 'T00:00:00').getTime() : new Date(e.start).getTime(); return Object.assign({ st, en: st + Math.max(e.mins, 1) * 60000 }, e); });
   let out = '';
-  for(let d = 0; d < 4; d++){
+  for(let d = 0; d < 7; d++){
     const ds = new Date(t0); ds.setDate(ds.getDate() + d); const a = ds.getTime(), b = new Date(a).setDate(new Date(a).getDate() + 1);
     const L = E.filter(e => e.st < b && e.en > a && (d > 0 || e.allDay || e.en > now.getTime())).sort((x, y) => (y.allDay - x.allDay) || (x.st - y.st));
-    out += `<div class="hq-cday${d===0?' today':''}"><div class="hq-cdl"><b>${d===0?'Today':d===1?'Tomorrow':ds.toLocaleDateString('en-GB',{weekday:'long'})}</b><span>${ds.getDate()} ${ds.toLocaleDateString('en-GB',{month:'short'})}</span></div>`;
+    out += `<div class="hq-cday${d===0?' today':''}${L.length?'':' free'}"><div class="hq-cdl"><b>${d===0?'Today':d===1?'Tomorrow':ds.toLocaleDateString('en-GB',{weekday:'long'})}</b><span>${L.length?'':'<em>Free</em> · '}${ds.getDate()} ${ds.toLocaleDateString('en-GB',{month:'short'})}</span></div>`;
     out += L.length ? L.map(e => { const soon = d === 0 && !e.allDay && e.st - now.getTime() < 3 * 3600000;
       return `<div class="hq-ev${soon?' soon':''}${e.allDay?' all':''}"><i></i><div><b>${esc(e.t)}</b><small>${e.allDay ? 'All day' : new Date(e.st).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) + ' – ' + new Date(e.en).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`; }).join('')
-      : '<div class="hq-none">Free</div>';
+      : '';
     out += '</div>';
   }
   return body(out);

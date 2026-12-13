@@ -298,6 +298,7 @@ tr.click:hover td{background:#F8FAFC}
 .mi-b{flex:1;min-height:0;position:relative}.mi-b iframe{width:100%;height:100%;border:0;display:block;background:#F6F7F9}
 .mi-links{display:none;height:100%;overflow:auto;padding:22px}
 @media (max-width:900px){.mi-h{padding:14px 14px 0}.mi-links{padding:16px 14px}}
+.hq-t.terra{background:#B5573A}.hq-t.terra:hover{background:#A04B31}.hq-t.terra .hq-tic{color:#FFE4D6}
 .open-app{background:#0D9488;color:#fff;border-color:#0D9488;white-space:nowrap}.open-app.off{background:#F1F5F9;color:#94A3B8;border-color:#E2E8F0}.sup-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 </style>
 </head>
@@ -512,7 +513,7 @@ function renderClients(){
   const chip = (k,l,n) => `<button class="chip${clientFilter===k?' on':''}" onclick="clientFilter='${k}';renderClients()">${l} ${n}</button>`;
   $('main').innerHTML = `
     ${D.me && D.me.in ? `<div class="sup-bar"><span>You're still inside <b>${esc((clientById(D.me.in)||{}).name||'a client')}</b>'s app.</span><button class="btn sm" onclick="supportBack()">Back to my own</button></div>` : ''}
-    <h1>Clients</h1>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-right:56px"><h1>Clients</h1><button class="btn teal" style="padding:10px 16px;font-size:13.5px" onclick="newClient()">+ New client</button></div>
     <div class="sub">Tap a client to manage them. You only see summaries - never their events, chats or sales.</div>
     <div class="toolbar"><input class="search" id="csearch" placeholder="Search by name or Company ID" value="${esc(clientSearch)}" oninput="clientSearch=this.value;renderClientsKeepFocus()">
       ${chip('all','All',all.length)}${chip('active','Active',cnt('active'))}${chip('trial','Trial',cnt('trial'))}${chip('overdue','Overdue',cnt('overdue'))}${chip('paused','Paused',cnt('paused'))}</div>
@@ -942,11 +943,16 @@ const HQ_DEFAULT = [
   {t:'Mavis Launch', u:'https://trello.com/b/i7t3gzfR/mavis-launch', g:'Trello', p:1},
   {t:'Mavis Membership', u:'https://trello.com/b/SzM87Uqj/mavis-membership', g:'Trello'},
   {t:'The Trans Surabaya', u:'https://trello.com/b/ojEa6PSS/the-trans-surabaya-app-setup', g:'Trello'},
-  {t:'Mavis app', u:'https://app.getmavis.co', g:'Mavis', p:1, w:1},
-  {t:'Mavis website', u:'https://getmavis.vercel.app', g:'Mavis', p:1, w:1},
-  {t:'BASK Insights', u:'https://getmavis.vercel.app/bask-insights/#all', g:'Insights demos', w:1},
-  {t:"Lola's Insights", u:'https://getmavis.vercel.app/lolas-insights/#all', g:'Insights demos', w:1},
-  {t:"Boy'N'Cow Insights", u:'https://getmavis.vercel.app/intelligence/#all', g:'Insights demos', w:1},
+  {t:'Mavis Teams', u:'https://app.getmavis.co', g:'Mavis', s:'apps', p:1, w:1},
+  {t:'Mavis website', u:'https://getmavis.vercel.app', g:'Mavis', s:'apps', p:1, w:1},
+  {t:'Mavis tour page', u:'https://getmavis.vercel.app/tour/', g:'Mavis', s:'apps'},
+  {t:'Mavis Membership page', u:'https://getmavis.vercel.app/membership/', g:'Membership', s:'apps'},
+  {t:'The Trans demo', u:'https://getmavis.vercel.app/trans/', g:'Membership', s:'apps'},
+  {t:'BASK Insights', u:'https://getmavis.vercel.app/bask-insights/#all', g:'Insights demos', s:'apps', w:1},
+  {t:"Lola's Insights", u:'https://getmavis.vercel.app/lolas-insights/#all', g:'Insights demos', s:'apps', w:1},
+  {t:"Boy'N'Cow Insights", u:'https://getmavis.vercel.app/intelligence/#all', g:'Insights demos', s:'apps', w:1},
+  {t:'Sundari website', u:'https://sundari-website-murex.vercel.app', g:'Sundari', s:'work', w:1},
+  {t:'Sundari bookings', u:'https://app.getmavis.co/spa-bookings.html', g:'Sundari', s:'work'},
   {t:'Gmail', u:'https://mail.google.com', g:'Email & calendar', p:1},
   {t:'Zoho Mail', u:'https://mail.zoho.com', g:'Email & calendar'},
   {t:'Google Calendar', u:'https://calendar.google.com', g:'Email & calendar', p:1},
@@ -975,7 +981,14 @@ const HQ_DEFAULT = [
   {t:'Instagram', u:'https://www.instagram.com', g:'Mavis', s:'mkt'}
 ].map((l,i)=>Object.assign({id:'d'+i, s:'links'}, l));
 let HQL = null, hqEdit = false, hqQ = '', HQLIVE = null, hqNoteT = null;
-function hqLinks(){ const v = D.settings && D.settings.hq_links; return Array.isArray(v) ? v : HQ_DEFAULT; }
+function hqLinks(){ const v = D.settings && D.settings.hq_links; if(!Array.isArray(v)) return HQ_DEFAULT;
+  if(!v.some(l => l.s === 'apps' || l.s === 'work')){   // list saved before 13 Dec: move Mavis links to Mavis apps, add Working on
+    const D2 = HQ_DEFAULT.filter(d => d.s === 'apps' || d.s === 'work');
+    v.forEach(l => { const d = D2.find(x => x.u === l.u); if(d){ l.s = d.s; l.g = d.g; } });
+    D2.forEach(d => { if(!v.some(l => l.u === d.u)) v.push(Object.assign({}, d, { id: 'm' + d.id })); });
+    hqSave({ hq_links: v }, true);
+  }
+  return v; }
 async function hqSave(patch, quiet){
   const d = await api('settings_save', { settings: patch });
   if(!d.ok){ toast(d.message || 'Not saved - try again'); return false; }
@@ -1022,6 +1035,7 @@ function hqIconKey(u){
   if(/github/.test(h)) return 'code';
   if(/supabase/.test(h)) return 'db';
   if(/\/marketing\//.test(x)) return 'up2';
+  if(/booking/.test(x)) return 'cal';
   if(/insights|intelligence/.test(x)) return 'line';
   if(/getmavis/.test(h)) return 'm';
   if(/vercel/.test(h)) return 'up';
@@ -1127,16 +1141,16 @@ function hqTilesHtml(){
   const T = [
     ['All links', L.length+' links', TI('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'), 'gold', '', 'hqLinksPop()'],
     ['Quick links', L.filter(l=>l.p).length+' pinned', TI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), '', '', 'hqQuickPop()'],
+    ['Mavis apps', L.filter(l=>l.s==='apps').length+' links · Teams, Membership, Insights', TI('<path d="M5 19V6l7 8 7-8v13"/>'), '', '', "hqSecPop('apps')"],
+    ['Working on', hqGroups('work').map(g=>g.n).join(' · ') || 'Nothing yet', TI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'), 'terra', '', "hqSecPop('work')"],
     ['Marketing Intelligence', 'Weekly reports · SEO & Meta', TI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'), 'teal', '', 'hqMiOpen()'],
     ['Health', e24 ? e24+' problem'+(e24>1?'s':'')+' today' : 'No problems today', TI('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'), '', e24||'', "go('health')"],
     ['My sites', S ? (up===S.length ? up+' of '+S.length+' up' : (S.length-up)+' down') : 'Checking…', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), '', S ? (up===S.length ? 'ok' : 'down') : '', 'hqSitesPop()'],
     ['Clients', live.length+' client'+(live.length===1?'':'s')+(trials?' · '+trials+' on trial':''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', '', "go('clients')"],
     ['Money', od.length ? moneyShort(odSum)+' overdue' : 'Nothing overdue', TI('<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>'), '', od.length||'', "go('money')"],
     ['Enquiries', nq ? nq+' new' : 'No new ones', TI('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), '', nq||'', "go('enquiries')"],
-    ['Guest alerts', ph ? ph+' phone'+(ph===1?'':'s')+' turned on' : 'Hotel guide phones', TI('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'), '', '', "go('alerts')"],
     ['Notes', notes ? notes.split('\n')[0].slice(0,40) : 'Tap and talk', TI('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'), '', '', 'hqNotesPop()'],
-    ['Website visits', HQLIVE && HQLIVE.visits ? HQLIVE.visits.length+' this week' : 'Last 7 days', TI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), '', '', 'hqVisitsPop()'],
-    ['New client', 'Set up a venue', TI('<path d="M12 5v14M5 12h14"/>'), 'new', '', 'newClient()']
+    ['Website visits', HQLIVE && HQLIVE.visits ? HQLIVE.visits.length+' this week' : 'Last 7 days', TI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), '', '', 'hqVisitsPop()']
   ];
   return T.map(t => `<button class="hq-t ${t[3]}" onclick="${t[5]}">${t[4]==='ok'?'<span class="hq-tok"></span>':t[4]==='down'?'<span class="hq-tbd">!</span>':t[4]?`<span class="hq-tbd">${t[4]}</span>`:''}<span class="hq-tic">${t[2]}</span><span class="hq-ttx"><b>${t[0]}</b><small>${esc(t[1])}</small></span></button>`).join('');
 }
@@ -1176,7 +1190,8 @@ function hqMiDraw(){
 function hqMiPost(m){ const f = $('mi-f'); try{ f.contentWindow.postMessage(m, 'https://getmavis.vercel.app'); }catch(e){} }
 function hqMiVen(id){ miV = id; try{ localStorage.setItem('hqMiV', id); }catch(e){} hqMiPost({ mi:'venue', id }); hqMiDraw(); }
 function hqMiTab(t){ miT = t; if(t !== 'links') hqMiPost({ mi:'view', v:t }); hqMiDraw(); }
-let hqMkt = false;
+let hqMkt = false, hqSec = '';
+function hqSecPop(sec){ hqLinksPop(); hqSec = sec; hqPopDraw(); }
 // All links pop-up: bookmarks and marketing in one place
 let hqPQ = '';
 function hqGroups(sec){ const L = hqLinks().filter(l => (l.s||'links') === sec), G = []; L.forEach(l => { let g = G.find(x => x.n === l.g); if(!g) G.push(g = { n: l.g, L: [] }); g.L.push(l); }); return G; }
@@ -1191,11 +1206,15 @@ function hqPopDraw(){
     ${mk && !q ? `<div class="hq-todo"><div class="hq-sub">THIS WEEK</div>
       ${td.map((x, i) => `<label class="hq-ck${x.d?' done':''}"><input type="checkbox" ${x.d?'checked':''} onchange="hqTodo(${gi},${i},'tick')"><span>${esc(x.t)}</span><button class="hq-x" onclick="event.preventDefault();hqTodo(${gi},${i},'del')" aria-label="Remove">×</button></label>`).join('') || '<div class="empty" style="padding:4px 0">Nothing yet.</div>'}
       <div style="display:flex;gap:8px;margin-top:6px"><input class="in" id="hq-td-${gi}" placeholder="Add a job…" onkeydown="if(event.key==='Enter')hqTodo(${gi},-1,'add')"><button class="btn" onclick="hqTodo(${gi},-1,'add')">Add</button></div></div>` : ''}</div></div>`; };
-  const links = hqMkt ? '' : hqGroups('links').map((g, i) => grp(g, i, false)).join(''), mkt = hqGroups('mkt').map((g, i) => grp(g, i, true)).join('');
-  $('hq-pop').innerHTML = `<div class="hq-ph"><h3>${hqMkt ? 'Marketing Intelligence' : 'All links'}</h3><button class="hq-close" onclick="closeModal()" aria-label="Close">×</button></div>
+  const SEC = { apps:'Mavis apps', work:'Working on' };
+  const one = s => hqGroups(s).map((g, i) => grp(g, i, false)).join('');
+  const links = hqMkt ? '' : hqSec ? one(hqSec) : one('links') + ['apps','work'].map(k => { const h = one(k); return h ? `<div class="hq-mkh">${SEC[k].toUpperCase()}</div>${h}` : ''; }).join(''),
+    mkt = hqSec ? '' : hqGroups('mkt').map((g, i) => grp(g, i, true)).join('');
+  $('hq-pop').innerHTML = `<div class="hq-ph"><h3>${hqMkt ? 'Marketing Intelligence' : hqSec === 'apps' ? 'Mavis apps' : hqSec === 'work' ? 'Working on' : 'All links'}</h3><button class="hq-close" onclick="closeModal()" aria-label="Close">×</button></div>
     ${hqMkt ? `<a class="hq-mibig" href="https://getmavis.vercel.app/marketing/" target="_blank" rel="noopener"><span>${TI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>')}</span><div><b>Open Marketing Intelligence</b><small>Drop this week's screenshots and build the report</small></div></a>` : ''}
     <div class="hq-pbar"><input class="in" id="hq-pq" placeholder="Find a link…" value="${esc(hqPQ)}" oninput="hqPQ=this.value;hqPopDraw();const i=$('hq-pq');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
       <button class="btn teal" onclick="hqLinkEdit('')">+ Add link</button><button class="btn${hqEdit?' navy':''}" onclick="hqEdit=!hqEdit;hqPopDraw()">${hqEdit?'Done':'Edit'}</button></div>
+    ${hqSec === 'apps' ? '<div class="muted" style="font-size:13px;font-weight:600;margin-top:12px">To work inside a client\'s own back office, open Clients and tap "Open their app".</div>' : ''}
     ${links}${mkt ? `<div class="hq-mkh">${hqMkt ? 'SEO & META LINKS' : 'MARKETING · SEO & META'}</div>${mkt}` : ''}${!links && !mkt ? '<div class="empty">No link with that name.</div>' : ''}`;
 }
 async function hqTodo(gi, i, how){
@@ -1206,18 +1225,18 @@ async function hqTodo(gi, i, how){
   if(await hqSave({ hq_todo: T }, true)) hqPopDraw();
 }
 function hqLinkEdit(id, sec){
-  const L = hqLinks(), l = L.find(x => x.id === id) || { id: '', t: '', u: 'https://', g: '', s: sec || (hqMkt ? 'mkt' : 'links') };
+  const L = hqLinks(), l = L.find(x => x.id === id) || { id: '', t: '', u: 'https://', g: '', s: sec || (hqMkt ? 'mkt' : hqSec || 'links') };
   const groups = [...new Set(L.filter(x => (x.s||'links') === (l.s||'links')).map(x => x.g))];
-  const keepMkt = hqMkt; modal(`<h3 style="margin:0 0 4px">${id ? 'Edit link' : 'Add a link'}</h3>
+  const keepMkt = hqMkt, keepSec = hqSec; modal(`<h3 style="margin:0 0 4px">${id ? 'Edit link' : 'Add a link'}</h3>
     <label class="lbl">Name</label><input class="in" id="hl-t" value="${esc(l.t)}" placeholder="Search Console">
     <label class="lbl">Address</label><div style="display:flex;gap:10px;align-items:center"><span id="hl-ic">${hqIcon(l.u, 40)}</span><input class="in" id="hl-u" value="${esc(l.u)}" oninput="$('hl-ic').innerHTML=hqIcon(this.value,40)"></div>
     <div class="muted" style="font-size:12px;margin-top:6px">The icon picks itself from the address.</div>
-    ${id ? '' : `<label class="lbl">Where</label><select class="in" id="hl-s" onchange="this.dataset.v=this.value"><option value="links">My links</option><option value="mkt" ${l.s==='mkt'?'selected':''}>Marketing (a client)</option></select>`}
+    ${`<label class="lbl">Where</label><select class="in" id="hl-s" onchange="this.dataset.v=this.value"><option value="links">My links</option><option value="apps" ${l.s==='apps'?'selected':''}>Mavis apps</option><option value="work" ${l.s==='work'?'selected':''}>Working on</option><option value="mkt" ${l.s==='mkt'?'selected':''}>Marketing (a client)</option></select>`}
     <label class="lbl">Group or client</label><input class="in" id="hl-g" list="hl-gl" value="${esc(l.g)}" placeholder="${(l.s||'links') === 'mkt' ? "Boy'N'Cow Group" : 'Trello'}"><datalist id="hl-gl">${groups.map(g => `<option value="${esc(g)}">`).join('')}</datalist>
     <label class="hq-ck" style="margin-top:12px"><input type="checkbox" id="hl-p" ${l.p?'checked':''}><span>Show on Today (Quick links)</span></label>
     <label class="hq-ck"><input type="checkbox" id="hl-w" ${l.w?'checked':''}><span>Check if it's down (My sites)</span></label>
     <div class="foot" style="justify-content:space-between">${id ? `<button class="btn red" onclick="hqLinkDel('${esc(id)}',this)">Delete</button>` : '<span></span>'}<span style="display:flex;gap:8px"><button class="btn" onclick="hqLinksPop()">Cancel</button><button class="btn teal" onclick="hqLinkSave('${esc(id)}',$('hl-s')?$('hl-s').value:'${l.s||'links'}')">Save</button></span></div>`);
-  hqMkt = keepMkt;
+  hqMkt = keepMkt; hqSec = keepSec;
 }
 async function hqLinkSave(id, sec){
   let t = $('hl-t').value.trim(), u = $('hl-u').value.trim(), g = $('hl-g').value.trim();
@@ -1236,7 +1255,7 @@ async function hqLinkDel(id, btn){
 // ---------- modal ----------
 function modal(html){ closeModal(); const bg=document.createElement('div'); bg.className='modal-bg'; bg.id='modal-bg'; bg.innerHTML=`<div class="modal">${html}</div>`;
   bg.addEventListener('click',e=>{ if(e.target===bg) closeModal(); }); document.body.appendChild(bg); hqPushBack(); }
-function closeModal(){ const m=$('modal-bg'); if(m) m.remove(); ncConfirmed=false; hqMkt=false; if(PAGE==='home' && $('hq-tiles')) $('hq-tiles').innerHTML = hqTilesHtml(); }
+function closeModal(){ const m=$('modal-bg'); if(m) m.remove(); ncConfirmed=false; hqMkt=false; hqSec=''; if(PAGE==='home' && $('hq-tiles')) $('hq-tiles').innerHTML = hqTilesHtml(); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('modal-bg')) closeModal(); else if($('inv-bg')) closeInvoice(); else closeDrawer(); } });
 
 // ---------- start ----------

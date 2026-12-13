@@ -1203,7 +1203,7 @@ function hqTilesHtml(){
     <span class="hq-ttx"><b>${nA ? nA+' need'+(nA===1?'s':'')+' your attention' : 'All good'}</b><small>${nA ? (HQ_A||[]).concat([]).slice(0,2).map(a=>String(a.t).replace(/<[^>]+>/g,'')).join(' · ') : 'Nothing needs you right now'}</small></span></button>`;
   const T = [
     ['Marketing Intelligence', 'Weekly reports · SEO & Meta', TI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'), 'teal', '', 'hqMiOpen()'],
-    ['Working on', hqGroups('work').map(g=>g.n).join(' · ') || 'Nothing yet', TI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'), 'plum', '', "hqSecPop('work')"],
+    ['Working on', (()=>{ const W = hqGroups('work').map(g=>g.n); return !W.length ? 'Nothing yet' : W.length===1 ? W[0] : W.length+' projects · '+W[0]+' + '+(W.length-1)+' more'; })(), TI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'), 'plum', '', "hqSecPop('work')"],
     ['All links', L.length+' links', TI('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'), 'gold', '', 'hqLinksPop()'],
     ['Quick links', L.filter(l=>l.p).length+' pinned', TI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), '', '', 'hqQuickPop()'],
     ['Mavis apps', L.filter(l=>l.s==='apps').length+' links · Teams, Membership, Insights', TI('<path d="M5 19V6l7 8 7-8v13"/>'), '', '', "hqSecPop('apps')"],
@@ -1267,10 +1267,8 @@ function hqLinksPop(){
 function hqPopDraw(){
   const q = hqPQ.trim().toLowerCase(), f = l => !q || (l.t+' '+l.g+' '+hqHost(l.u)).toLowerCase().includes(q), T = (D.settings && D.settings.hq_todo) || {};
   const grp = (g, gi, mk) => { const L = g.L.filter(f); if(!L.length && q) return ''; const td = Array.isArray(T[g.n]) ? T[g.n] : [];
-    return `<div class="hq-grp"><div class="hq-sub">${esc(g.n.toUpperCase())}</div><div class="${mk && !q ? 'hq-mk' : ''}"><div class="hq-tiles">${L.map(hqTile).join('')}</div>
-    ${mk && !q ? `<div class="hq-todo"><div class="hq-sub">THIS WEEK</div>
-      ${td.map((x, i) => `<label class="hq-ck${x.d?' done':''}"><input type="checkbox" ${x.d?'checked':''} onchange="hqTodo(${gi},${i},'tick')"><span>${esc(x.t)}</span><button class="hq-x" onclick="event.preventDefault();hqTodo(${gi},${i},'del')" aria-label="Remove">×</button></label>`).join('') || '<div class="empty" style="padding:4px 0">Nothing yet.</div>'}
-      <div style="display:flex;gap:8px;margin-top:6px"><input class="in" id="hq-td-${gi}" placeholder="Add a job…" onkeydown="if(event.key==='Enter')hqTodo(${gi},-1,'add')"><button class="btn" onclick="hqTodo(${gi},-1,'add')">Add</button></div></div>` : ''}</div></div>`; };
+    return `<div class="hq-grp"><div class="hq-sub">${esc(g.n.toUpperCase())}</div><div><div class="hq-tiles">${L.map(hqTile).join('')}</div>
+    </div></div>`; };
   const SEC = { apps:'Mavis apps', work:'Working on' };
   const one = s => hqGroups(s).map((g, i) => grp(g, i, false)).join('');
   const links = hqMkt ? '' : hqSec ? one(hqSec) : one('links') + ['apps','work'].map(k => { const h = one(k); return h ? `<div class="hq-mkh">${SEC[k].toUpperCase()}</div>${h}` : ''; }).join(''),

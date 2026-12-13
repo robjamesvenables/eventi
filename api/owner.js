@@ -290,7 +290,7 @@ module.exports = async (req, res) => {
       const since = new Date(Date.now() - 7 * 86400000).toISOString();
       const [cal, sites, visits] = await Promise.all([
         st.hq_cal ? HQ.calendar(st.hq_cal).catch(e => ({ error: 'Calendar could not load' })) : null,
-        HQ.sites((Array.isArray(st.hq_links) ? st.hq_links : []).filter(l => l && l.w).map(l => ({ t: l.t, u: l.u }))),
+        HQ.sites((Array.isArray(st.hq_links) ? st.hq_links : (Array.isArray(b.sites) ? b.sites : [])).filter(l => l && l.w && typeof l.u === 'string').map(l => ({ t: String(l.t || '').slice(0, 60), u: l.u.slice(0, 300) }))),
         L.db('page_visits?select=page,country,city,created_at&created_at=gte.' + encodeURIComponent(since) + '&or=(city.is.null,city.neq.Council%20Bluffs)&order=created_at.desc&limit=5000').catch(() => null)
       ]);
       return L.send(res, 200, { ok: true, cal, sites, visits });

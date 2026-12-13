@@ -287,6 +287,17 @@ tr.click:hover td{background:#F8FAFC}
 .modal-bg{padding:28px}
 .modal{max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);border-radius:24px}
 @media (max-width:900px){.pg-bg,.modal-bg{padding:12px}.pg{border-radius:20px;height:calc(100vh - 24px);height:calc(100dvh - 24px)}.modal{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:20px}.pg-x{top:12px;right:12px}}
+.pg.mi{display:flex;flex-direction:column;background:#F6F7F9}
+.mi-h{background:#1E3A5F;color:#fff;padding:18px 22px 0;flex:none}
+.mi-r1{display:flex;align-items:center;gap:12px}.mi-r1 h3{margin:0;font-size:20px}.mi-ic{width:42px;height:42px;border-radius:12px;background:#0D9488;display:grid;place-items:center}.mi-ic svg{width:22px;height:22px;color:#fff}
+.mi-x{margin-left:auto;width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:24px;cursor:pointer}
+.mi-vens{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.mi-ven{display:flex;align-items:center;gap:8px;padding:6px 13px 6px 6px;border-radius:999px;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer}
+.mi-ven i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}.mi-ven.on{background:#fff;color:var(--navy)}.mi-ven.on i{background:#0D9488;color:#fff}
+.mi-ven em{font-style:normal;font-size:10px;font-weight:800;background:var(--gold2);color:var(--navy);border-radius:999px;padding:1px 7px}
+.mi-tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}.mi-tab{padding:12px 16px;border:none;background:none;color:rgba(255,255,255,.65);font-size:14px;font-weight:700;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}.mi-tab.on{color:#fff;border-color:var(--gold2)}
+.mi-b{flex:1;min-height:0;position:relative}.mi-b iframe{width:100%;height:100%;border:0;display:block;background:#F6F7F9}
+.mi-links{display:none;height:100%;overflow:auto;padding:22px}
+@media (max-width:900px){.mi-h{padding:14px 14px 0}.mi-links{padding:16px 14px}}
 .open-app{background:#0D9488;color:#fff;border-color:#0D9488;white-space:nowrap}.open-app.off{background:#F1F5F9;color:#94A3B8;border-color:#E2E8F0}.sup-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FEF3C7;border:1px solid #FCD34D;color:#92400E;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
 </style>
 </head>
@@ -531,7 +542,7 @@ function renderClientsKeepFocus(){ const pos=$('csearch').selectionStart; render
 // ---------- ONE CLIENT (side panel) ----------
 function closeDrawer(){ const d=$('drawer-bg'); if(d) d.remove(); }
 function hqPushBack(){ try{ history.pushState({hqPop:1},''); }catch(e){} }
-window.addEventListener('popstate',()=>{ if($('modal-bg')) closeModal(); else if($('inv-bg') && typeof closeInvoice==='function') closeInvoice(); else if($('drawer-bg')) closeDrawer(); else if($('pg-bg')) hqPageClose(); });
+window.addEventListener('popstate',()=>{ if($('mi-bg')) hqMiClose(); else if($('modal-bg')) closeModal(); else if($('inv-bg') && typeof closeInvoice==='function') closeInvoice(); else if($('drawer-bg')) closeDrawer(); else if($('pg-bg')) hqPageClose(); });
 // Their venues by name: untick one and it's hidden from their app and back office - kept, so ticking it again brings it all back (Robbie 26 Nov)
 async function venLoad(id, hidden){
   const box = $('cv-ven'); if(!box || box.dataset.co !== id) return;
@@ -1116,7 +1127,7 @@ function hqTilesHtml(){
   const T = [
     ['All links', L.length+' links', TI('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'), 'gold', '', 'hqLinksPop()'],
     ['Quick links', L.filter(l=>l.p).length+' pinned', TI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), '', '', 'hqQuickPop()'],
-    ['Marketing Intelligence', hqGroups('mkt').map(g=>g.n).slice(0,2).join(' · ') || 'SEO & Meta', TI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'), 'teal', '', 'hqMktPop()'],
+    ['Marketing Intelligence', 'Weekly reports · SEO & Meta', TI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'), 'teal', '', 'hqMiOpen()'],
     ['Health', e24 ? e24+' problem'+(e24>1?'s':'')+' today' : 'No problems today', TI('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'), '', e24||'', "go('health')"],
     ['My sites', S ? (up===S.length ? up+' of '+S.length+' up' : (S.length-up)+' down') : 'Checking…', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), '', S ? (up===S.length ? 'ok' : 'down') : '', 'hqSitesPop()'],
     ['Clients', live.length+' client'+(live.length===1?'':'s')+(trials?' · '+trials+' on trial':''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', '', "go('clients')"],
@@ -1137,6 +1148,34 @@ function hqVisitsPop(){ hqPop('Website visits · last 7 days', TI('<path d="M4 2
 function hqNotesPop(){ hqPop('Notes <span id="hq-ns" class="muted" style="font-size:13px;font-weight:700;margin-left:8px"></span>', TI('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
   `<div class="hq-note"><textarea class="hq-notes" id="hq-notes" placeholder="Tap and talk…" oninput="hqNoteDirty()">${esc((D.settings&&D.settings.hq_notes)||'')}</textarea></div>`); setTimeout(()=>{ const n=$('hq-notes'); if(n) n.focus(); }, 50); }
 function hqMktPop(){ hqLinksPop(); hqMkt = true; hqPopDraw(); }
+// Marketing Intelligence inside HQ (13 Dec): HQ draws the venues and tabs, the work area is the Marketing Intelligence page
+const MI_URL = 'https://getmavis.vercel.app/marketing/', MI_V = [['demo','SC','Sol Cantina',1],['bnc','BN',"Boy'N'Cow"],['luca','LU','LUCA'],['tgb','GB','The Grumpy Butcher']];
+const MI_T = [['new','New report'],['past','Past reports'],['links','SEO & Meta links'],['set','Venue settings'],['how','How it works']];
+let miV = 'bnc', miT = 'new';
+try{ miV = localStorage.getItem('hqMiV') || 'bnc'; }catch(e){}
+function hqMiOpen(){
+  const bg = document.createElement('div'); bg.id = 'mi-bg'; bg.className = 'pg-bg';
+  bg.innerHTML = `<div class="pg mi"><div class="mi-h"><div class="mi-r1"><span class="mi-ic">${TI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>')}</span><h3>Marketing Intelligence</h3><button class="mi-x" onclick="hqMiClose()" aria-label="Close">×</button></div>
+    <div class="mi-vens" id="mi-vens"></div><div class="mi-tabs" id="mi-tabs"></div></div>
+    <div class="mi-b"><iframe id="mi-f" title="Marketing Intelligence" src="${MI_URL}?embed=1&v=${miV}&view=${miT==='links'?'new':miT}"></iframe><div id="mi-links" class="mi-links"></div></div></div>`;
+  bg.addEventListener('click', e => { if(e.target === bg) hqMiClose(); });
+  document.body.appendChild(bg); document.body.style.overflow = 'hidden'; hqPushBack(); hqMiDraw();
+}
+function hqMiClose(){ const b = $('mi-bg'); if(b) b.remove(); document.body.style.overflow = ''; }
+function hqMiDraw(){
+  $('mi-vens').innerHTML = MI_V.map(v => `<button class="mi-ven${v[0]===miV?' on':''}" onclick="hqMiVen('${v[0]}')"><i>${v[1]}</i>${esc(v[2])}${v[3]?'<em>DEMO</em>':''}</button>`).join('');
+  $('mi-tabs').innerHTML = MI_T.map(t => `<button class="mi-tab${t[0]===miT?' on':''}" onclick="hqMiTab('${t[0]}')">${t[1]}</button>`).join('');
+  const L = $('mi-links'), f = $('mi-f');
+  if(miT === 'links'){
+    const name = (MI_V.find(v => v[0] === miV) || [])[2], G = hqGroups('mkt'), g = G.find(x => x.n.toLowerCase().replace(/[^a-z]/g,'').includes(String(name).toLowerCase().replace(/[^a-z]/g,'')));
+    L.innerHTML = `<div class="hq-sub" style="font-size:14px;color:var(--navy);margin-bottom:12px">${esc(name.toUpperCase())} · SEO &amp; META</div>` + (g ? `<div class="hq-tiles">${g.L.map(hqTile).join('')}</div>` : `<div class="empty">No links for ${esc(name)} yet. Add them in All links → + Add link → Marketing.</div>`) +
+      (G.length ? `<div class="hq-sub" style="margin-top:22px;font-size:13px;color:var(--navy)">ALL CLIENTS</div>` + G.map(x => `<div style="margin-top:12px"><div class="muted" style="font-weight:800;font-size:12.5px;margin-bottom:8px">${esc(x.n)}</div><div class="hq-tiles">${x.L.map(hqTile).join('')}</div></div>`).join('') : '');
+    L.style.display = 'block'; f.style.display = 'none';
+  } else { L.style.display = 'none'; f.style.display = 'block'; }
+}
+function hqMiPost(m){ const f = $('mi-f'); try{ f.contentWindow.postMessage(m, 'https://getmavis.vercel.app'); }catch(e){} }
+function hqMiVen(id){ miV = id; try{ localStorage.setItem('hqMiV', id); }catch(e){} hqMiPost({ mi:'venue', id }); hqMiDraw(); }
+function hqMiTab(t){ miT = t; if(t !== 'links') hqMiPost({ mi:'view', v:t }); hqMiDraw(); }
 let hqMkt = false;
 // All links pop-up: bookmarks and marketing in one place
 let hqPQ = '';

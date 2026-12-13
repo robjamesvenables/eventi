@@ -11,7 +11,9 @@
 //  errors_clear
 //  support_open { company_id }  -> Robbie steps into a client's app (only while their Mavis Support switch is on)
 //  support_back                 -> back to his own company
+//  hq_live                      -> Mavis HQ: Google Calendar "coming up", site checks, web visits (last 7 days)
 const L = require('./_lib');
+const HQ = require('./_hq');
 
 const BILL_FIELDS = ['bill_attn', 'bill_address', 'bill_email', 'bill_phone'];
 const clean = (v, max) => String(v == null ? '' : v).trim().slice(0, max || 200);
@@ -153,10 +155,12 @@ module.exports = async (req, res) => {
     }
 
     if (b.action === 'settings_save') {
-      const allowed = ['business', 'bank', 'qris'];
+      const allowed = ['business', 'bank', 'qris', 'hq_links', 'hq_notes', 'hq_cal', 'hq_todo'];
       const s = b.settings || {};
       for (const k of allowed) {
         if (s[k] === undefined) continue;
+        if (/^hq_/.test(k) && JSON.stringify(s[k]).length > 200000) return L.send(res, 400, { ok: false, message: 'Too big to save.' });
+        if (k === 'hq_cal' && s[k] && !/^https:\/\/calendar\.google\.com\/calendar\/ical\/[^\s]+\.ics$/.test(s[k])) return L.send(res, 400, { ok: false, message: 'Paste the Google Calendar address that ends in .ics' });
         if (k === 'qris' && s[k] && (typeof s[k] !== 'string' || !s[k].startsWith('data:image/') || s[k].length > 900000)) return L.send(res, 400, { ok: false, message: 'That QRIS picture could not be used - try a smaller one.' });
         await L.db('owner_settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates' }, body: { key: k, value: s[k], updated_at: new Date().toISOString() } });
       }
@@ -281,6 +285,17 @@ module.exports = async (req, res) => {
       if (!b.test) { const log = await rd('galog:' + slug); log.unshift({ at: new Date().toISOString(), title, body: text, sent, total: subs.length }); await L.db('owner_settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key: 'galog:' + slug, value: log.slice(0, 60) } }); }
       return L.send(res, 200, { ok: sent > 0, sent, total: subs.length, gone: gone.length, message: sent ? '' : 'Could not reach any phone' });
     }
+    if (b.action === 'hq_live') {
+      const st = await getSettings();
+      const since = new Date(Date.now() - 7 * 86400000).toISOString();
+      const [cal, sites, visits] = await Promise.all([
+        st.hq_cal ? HQ.calendar(st.hq_cal).catch(e => ({ error: 'Calendar could not load' })) : null,
+        HQ.sites((Array.isArray(st.hq_links) ? st.hq_links : []).filter(l => l && l.w).map(l => ({ t: l.t, u: l.u }))),
+        L.db('page_visits?select=page,country,city,created_at&created_at=gte.' + encodeURIComponent(since) + '&or=(city.is.null,city.neq.Council%20Bluffs)&order=created_at.desc&limit=5000').catch(() => null)
+      ]);
+      return L.send(res, 200, { ok: true, cal, sites, visits });
+    }
+
     if (b.action === 'errors_clear') {
       await L.db('app_errors?id=gt.0', { method: 'DELETE' });
       return L.send(res, 200, { ok: true });

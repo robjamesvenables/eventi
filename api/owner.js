@@ -158,7 +158,7 @@ module.exports = async (req, res) => {
     }
 
     if (b.action === 'settings_save') {
-      const allowed = ['business', 'bank', 'qris', 'hq_links', 'hq_notes', 'hq_cal', 'hq_todo', 'hq_services'];
+      const allowed = ['business', 'bank', 'qris', 'hq_links', 'hq_notes', 'hq_cal', 'hq_todo', 'hq_services', 'hq_test'];
       const s = b.settings || {};
       for (const k of allowed) {
         if (s[k] === undefined) continue;

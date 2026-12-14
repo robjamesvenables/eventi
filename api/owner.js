@@ -8,6 +8,7 @@
 //  invoice_create { company_id, period_label, qty, unit_price, due }
 //  invoice_update { id, status?, paid_method?, due? }
 //  invoice_delete { id }        (drafts only)
+//  client_delete { company_id }  (only clients never used: no paid bills, nobody logged in)
 //  errors_clear
 //  support_open { company_id }  -> Robbie steps into a client's app (only while their Mavis Support switch is on)
 //  support_back                 -> back to his own company
@@ -221,6 +222,24 @@ module.exports = async (req, res) => {
       if (!inv) return L.send(res, 404, { ok: false });
       if (inv.status !== 'draft') return L.send(res, 400, { ok: false, message: 'Only drafts can be deleted - mark it as cancelled instead.' });
       await L.db('invoices?id=eq.' + encodeURIComponent(b.id), { method: 'DELETE' });
+      return L.send(res, 200, { ok: true });
+    }
+
+    // Delete a client that was never really used - a demo or test (Robbie 14 Dec). Refused if anyone logged in or a bill was paid.
+    if (b.action === 'client_delete') {
+      const co = (await L.db('companies?select=id,name&id=eq.' + encodeURIComponent(b.company_id)))[0];
+      if (!co) return L.send(res, 404, { ok: false, message: 'Client not found.' });
+      if (co.id === me.company_id) return L.send(res, 400, { ok: false, message: "You can't delete your own company." });
+      const paid = await L.db('invoices?select=id&status=eq.paid&company_id=eq.' + co.id);
+      if (paid.length) return L.send(res, 400, { ok: false, message: 'This client has paid bills, so it stays for your records. Pause it instead.' });
+      const ps = await L.db('profiles?select=id,role,last_login,user_id&company_id=eq.' + co.id);
+      if (ps.some(p => p.last_login || p.user_id) || ps.some(p => p.role !== 'superadmin')) return L.send(res, 400, { ok: false, message: 'Someone has used this client\'s app, so it stays. Pause it instead.' });
+      try {
+        if (ps.length) { const ids = ps.map(p => p.id).join(','); await L.db('invites?profile_id=in.(' + ids + ')', { method: 'DELETE' }).catch(() => {}); await L.db('profiles?id=in.(' + ids + ')', { method: 'DELETE' }); }
+        await L.db('invoices?company_id=eq.' + co.id, { method: 'DELETE' });
+        await L.db('app_settings?company_id=eq.' + co.id, { method: 'DELETE' }).catch(() => {});
+        await L.db('companies?id=eq.' + co.id, { method: 'DELETE' });
+      } catch (e) { return L.send(res, 500, { ok: false, message: 'Could not delete it fully - tell Claude: ' + String(e.message || e).slice(0, 120) }); }
       return L.send(res, 200, { ok: true });
     }
 

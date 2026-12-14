@@ -113,6 +113,17 @@ tr.click:hover td{background:#F8FAFC}
 .nbt{display:flex;gap:6px}.nbt button{border:1px solid #E2E8F0;background:#fff;border-radius:8px;padding:5px 10px;font:700 12.5px inherit;font-family:inherit;cursor:pointer;color:#0F1E2E}
 .nbe{margin-top:10px;min-height:160px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;color:#3F2A0A;outline:none;overflow-wrap:anywhere}
 .nbe:focus{border-color:#F59E0B;box-shadow:0 0 0 3px #FEF3C7}.nbe:empty:before{content:attr(data-ph);color:#B45309;opacity:.6}
+.cm-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:56px}
+.cm-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}.cm-nums>div{background:#fff;border-radius:14px;padding:16px 18px}
+.cm-nums b{font-size:24px;font-weight:800;display:block}.cm-nums small{font-size:12.5px;color:var(--ink3);font-weight:600}.cm-nums .g b{color:#15803D}.cm-nums .a b{color:#B45309}.cm-nums .r b{color:#DC2626}
+.cm-row{background:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;cursor:pointer;border:1.5px solid transparent}.cm-row:hover{border-color:var(--teal)}
+.cm-nm{flex:1;min-width:0}.cm-nm b{font-size:15px}.cm-nm small{display:block;font-size:12px;color:var(--ink3);margin-top:1px}
+.cm-pr{width:150px;text-align:right;font-weight:800;font-size:14px}.cm-pr small{display:block;font-weight:600;color:var(--ink3);font-size:11.5px}
+.cm-st{width:170px}.cm-act{width:120px;text-align:right}
+.pill.cm-ok{background:#DCFCE7;color:#15803D}.pill.cm-due{background:#FEF3C7;color:#B45309}.pill.cm-od{background:#FEE2E2;color:#B91C1C}
+.cm-all{background:none;border:none;font:700 13px Inter,sans-serif;color:var(--teal);cursor:pointer}
+.cm-inv{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:9px 11px;background:#F8FAFC;border-radius:10px;margin-top:8px;cursor:pointer;flex-wrap:wrap}
+@media (max-width:700px){.cm-nums{grid-template-columns:1fr 1fr 1fr;gap:8px}.cm-nums>div{padding:12px}.cm-nums b{font-size:17px}.cm-row{flex-wrap:wrap;gap:10px}.cm-nm{flex:1 1 calc(100% - 60px)}.cm-pr{width:auto;text-align:left;flex:1}.cm-st{width:auto}.cm-act{width:100%;text-align:left}.cm-act:empty{display:none}.cm-act .btn{width:100%;justify-content:center}}
 .svc-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .svc{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;user-select:none}
 .svc input{display:none}.svc .bx{flex:0 0 20px;height:20px;border-radius:6px;border:2px solid #CBD5E1;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
@@ -560,27 +571,46 @@ function renderHome(){
 // ---------- CLIENTS ----------
 function renderClients(){
   const all = D.clients.filter(c=>!c.is_mine);
-  const cnt = k => all.filter(c=>statusOf(c).k===k).length;
   const q = clientSearch.trim().toLowerCase();
-  const list = all.filter(c => (clientFilter==='all' || statusOf(c).k===clientFilter) && (!q || (c.name+' '+c.code).toLowerCase().includes(q)));
-  const chip = (k,l,n) => `<button class="chip${clientFilter===k?' on':''}" onclick="clientFilter='${k}';renderClients()">${l} ${n}</button>`;
+  const list = all.filter(c => !q || (c.name+' '+c.code).toLowerCase().includes(q));
+  const t = monthTotals(), sent = D.invoices.filter(i=>invState(i).k==='sent'), od = D.invoices.filter(i=>invState(i).k==='overdue');
+  const sum = a => a.filter(i=>i.currency!=='USD').reduce((s,i)=>s+Number(i.total||0),0);
+  const nInv = D.invoices.filter(i=>i.status!=='void').length;
   $('main').innerHTML = `
     ${D.me && D.me.in ? `<div class="sup-bar"><span>You're still inside <b>${esc((clientById(D.me.in)||{}).name||'a client')}</b>'s app.</span><button class="btn sm" onclick="supportBack()">Back to my own</button></div>` : ''}
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-right:56px"><h1>Clients</h1><button class="btn teal" style="padding:10px 16px;font-size:13.5px" onclick="newClient()">+ New client</button></div>
-    <div class="sub">Tap a client to manage them. You only see summaries - never their events, chats or sales.</div>
-    <div class="toolbar"><input class="search" id="csearch" placeholder="Search by name or Company ID" value="${esc(clientSearch)}" oninput="clientSearch=this.value;renderClientsKeepFocus()">
-      ${chip('all','All',all.length)}${chip('active','Active',cnt('active'))}${chip('trial','Trial',cnt('trial'))}${chip('overdue','Overdue',cnt('overdue'))}${chip('paused','Paused',cnt('paused'))}</div>
-    ${list.length ? `<div class="tablewrap"><table>
-      <tr><th>CLIENT</th><th>STATUS</th><th>VENUES</th><th>STAFF</th><th>LAST ACTIVE</th><th>PRICE / MONTH</th><th>PAID UNTIL</th><th>THEIR APP</th></tr>
-      ${list.map(c=>{ const st=statusOf(c); const pu=daysUntil(c.paid_until); return `<tr class="click" onclick="openClient('${c.id}')">
-        <td><div class="cl">${avatar(c)}<div><b>${esc(c.name)}</b><small>${esc(c.code)}</small>${svcTags(c)}</div></div></td>
-        <td><span class="pill ${st.cls}">${st.label}</span></td>
-        <td>${c.venues_paid}</td><td>${c.staff}</td>
-        <td class="${daysSince(c.last_active)>=7?'warn':'muted'}">${ago(c.last_active)}</td>
-        <td>${money(c.price, c.currency)}</td>
-        <td class="${pu!=null&&pu<0?'bad':pu!=null&&pu<=7?'warn':'muted'}">${c.paid_until?day(c.paid_until):'—'}${pu!=null&&pu<=7&&c.status!=='paused'?'<br><small style="font-weight:800">Bill due</small>':''}</td><td>${openBtn(c)}</td></tr>`; }).join('')}
-    </table></div>` : `<div class="card empty" style="text-align:center;padding:30px">${all.length?'Nobody matches that.':'No clients yet - tap <b>+ New client</b> to add your first.'}</div>`}`;
+    <div class="cm-top"><h1>Clients</h1><span style="flex:1"></span><button class="btn" onclick="openSettings()">⚙ Bank &amp; QRIS</button><button class="btn teal" onclick="newClient()">+ New client</button></div>
+    <div class="sub">Everyone you work with and what they owe you. Tap a client for the details.</div>
+    <div class="cm-nums"><div class="g"><b>${moneyShort(t.paid)}</b><small>Paid this month</small></div><div class="a"><b>${moneyShort(sum(sent))}</b><small>Waiting · ${sent.length} bill${sent.length===1?'':'s'}</small></div><div class="r"><b>${moneyShort(sum(od))}</b><small>Overdue · ${od.length} bill${od.length===1?'':'s'}</small></div></div>
+    ${all.length > 6 ? `<input class="search" id="csearch" style="width:100%;margin-bottom:12px" placeholder="Search by name or Company ID" value="${esc(clientSearch)}" oninput="clientSearch=this.value;renderClientsKeepFocus()">` : ''}
+    ${list.length ? list.map(c => { const n = cmNext(c); return `<div class="cm-row" onclick="openClient('${c.id}')">${avatar(c)}
+      <div class="cm-nm"><b>${esc(c.name)}</b><small>${esc(c.code)} · ${c.venues_paid||1} venue${(c.venues_paid||1)===1?'':'s'}</small>${svcTags(c)}</div>
+      <div class="cm-pr">${money(c.price, c.currency)}<small>a month</small></div>
+      <div class="cm-st"><span class="pill ${n.cls}">${n.label}</span></div>
+      <div class="cm-act" onclick="event.stopPropagation()">${n.btn||''}</div></div>`; }).join('')
+      : `<div class="card empty" style="text-align:center;padding:30px">${all.length?'Nobody matches that.':'No clients yet - tap <b>+ New client</b> to add your first.'}</div>`}
+    ${nInv ? `<div style="text-align:center;margin-top:14px"><button class="cm-all" onclick="go('money')">All invoices (${nInv}) ›</button></div>` : ''}`;
 }
+// What's next for a client, in one pill + one button (Robbie 14 Dec: clients and money in one place)
+function cmLast(c){ return D.invoices.filter(i=>i.company_id===c.id && i.status!=='void').sort((x,y)=>String(y.issued||y.created_at).localeCompare(String(x.issued||x.created_at)))[0]; }
+function cmNext(c){
+  const i = cmLast(c), s = i && invState(i), pu = daysUntil(c.paid_until);
+  if(c.status==='paused') return {label:'Paused', cls:'p-paused'};
+  if(s && s.k==='overdue') return {label:s.label, cls:'cm-od', btn:`<button class="btn teal sm" onclick="markPaid('${i.id}')">Mark paid</button>`};
+  if(s && s.k==='sent') return {label:'Bill sent · due '+day(i.due), cls:'cm-due', btn:`<button class="btn teal sm" onclick="markPaid('${i.id}')">Mark paid</button>`};
+  if(s && s.k==='draft') return {label:'Bill not sent yet', cls:'cm-due', btn:`<button class="btn navy sm" onclick="openInvoice('${i.id}')">Open bill</button>`};
+  if(pu!=null && pu>7) return {label:'Paid until '+day(c.paid_until)+' ✓', cls:'cm-ok'};
+  if(c.status==='trial'){ const d = daysUntil(c.trial_ends); if(d!=null && d>7) return {label:'Trial · '+d+' days left', cls:'p-trial'}; }
+  return {label: pu!=null && pu<0 ? 'Bill due' : (pu!=null ? 'Bill due soon' : 'Bill due'), cls:'cm-due', btn:`<button class="btn navy sm" onclick="newInvoice('${c.id}')">Send bill</button>`};
+}
+// A client can only be deleted if it was never really used: no paid bills, nobody ever logged in (Robbie 14 Dec: tidy demo clients away)
+const cmCanDelete = c => !c.is_mine && !D.invoices.some(i=>i.company_id===c.id && i.status==='paid') && !(c.superadmins||[]).some(a=>a.has_login) && (c.staff||0) <= (c.superadmins||[]).length;
+function deleteClient(id){ const c = clientById(id); if(!c) return;
+  modal(`<h3>Delete ${esc(c.name)}?</h3><div class="hint">This removes the client and any unpaid bills. It can't be undone.</div>
+    <div class="foot"><button class="btn" onclick="closeModal()">Keep it</button><button class="btn red" onclick="deleteClientGo('${id}')">Yes, delete</button></div>`); }
+async function deleteClientGo(id){ const d = await api('client_delete', { company_id:id }); if(!d.ok){ toast(d.message || 'Not deleted'); return; }
+  const M = Object.assign({}, (D.settings && D.settings.hq_services) || {}); if(M[id]){ delete M[id]; await hqSave({ hq_services: M }, true); }
+  closeModal(); closeDrawer(); await load(); toast('Deleted ✓'); }
+function renderClientsKeepFocus(){ const pos=$('csearch').selectionStart; renderClients(); const i=$('csearch'); i.focus(); i.setSelectionRange(pos,pos); }
 // Mavis Support (Robbie 26 Nov): lit = their switch is on, tap to go straight into their app; grey = they've locked it
 function openBtn(c){ if(!svcApp(svcOf(c)) && !(c.superadmins||[]).length) return '<span class="muted" style="font-size:12px">No app</span>'; return c.support ? `<button class="btn sm open-app" onclick="event.stopPropagation();openApp('${c.id}')">Open their app</button>` : `<button class="btn sm open-app off" onclick="event.stopPropagation();toast('${esc(c.name).replace(/'/g,"\\'")} has switched Mavis Support off')" title="Locked by the client">🔒 Locked</button>`; }
 async function openApp(id){
@@ -591,7 +621,6 @@ async function openApp(id){
   location.href = '/';
 }
 async function supportBack(){ const d = await api('support_back'); if(!d.ok){ toast(d.message || 'Please try again'); return; } try{ localStorage.removeItem('mvSupportIn'); }catch(e){} await load(); renderClients(); toast('Back in your own app ✓'); }
-function renderClientsKeepFocus(){ const pos=$('csearch').selectionStart; renderClients(); const i=$('csearch'); i.focus(); i.setSelectionRange(pos,pos); }
 
 // ---------- ONE CLIENT (side panel) ----------
 function closeDrawer(){ const d=$('drawer-bg'); if(d) d.remove(); }
@@ -626,47 +655,42 @@ function openClient(id){
   const roleNames = {superadmin:'Super Admin',director:'Director',manager:'Manager',supervisor:'Supervisor',teammember:'Team Member',dailyworker:'Daily Worker'};
   hqPushBack(); const bg = document.createElement('div'); bg.className='bg'; bg.id='drawer-bg';
   bg.addEventListener('click', e=>{ if(e.target===bg) closeDrawer(); });
-  const invs = D.invoices.filter(i=>i.company_id===c.id).slice(0,5);
+  const invs = D.invoices.filter(i=>i.company_id===c.id && i.status!=='void').slice(0,5);
   setTimeout(() => venLoad(c.id), 0);
   bg.innerHTML = `<div class="drawer">
     <div class="dh">${avatar(c,56)}<div style="min-width:0"><div style="font-size:18px;font-weight:800">${esc(c.name)}</div>
       <div style="font-size:12px;color:rgba(255,255,255,.65)">Company ID ${esc(c.code)} · client since ${c.created_at?new Date(c.created_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'—'}</div>
-      <span class="pill ${st.cls}" style="margin-top:6px">${st.label}</span><div style="margin-top:10px">${openBtn(c)}</div></div>
+      ${svcApp(svcOf(c)) || (c.superadmins||[]).length ? `<div style="margin-top:10px">${openBtn(c)}</div>` : ''}</div>
       <button class="x" onclick="closeDrawer()">×</button></div>
     <div class="db">
-      <div class="card" style="padding:14px 16px"><h2>SUPER ADMINS</h2>
+      <div class="card" style="padding:14px 16px"><h2>BILLING</h2>
+        <div class="row">Monthly price<span style="display:flex;gap:6px"><select class="in" style="max-width:80px" onchange="saveClient('${c.id}',{currency:this.value})"><option ${c.currency==='IDR'?'selected':''}>IDR</option><option ${c.currency==='USD'?'selected':''}>USD</option></select><input class="in" inputmode="numeric" value="${Number(c.price).toLocaleString('en-US')}" oninput="var d=this.value.replace(/[^0-9]/g,'');this.value=d?Number(d).toLocaleString('en-US'):''" onchange="saveClient('${c.id}',{price:this.value.replace(/[^0-9.]/g,'')})"></span></div>
+        <div class="row">Venues<div class="stepper"><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)-1}})">−</button><b>${c.venues_paid||1}</b><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)+1}})">+</button></div></div>
+        <div class="row">Paid until<input class="in" type="date" style="max-width:170px" value="${c.paid_until||''}" onchange="saveClient('${c.id}',{paid_until:this.value})"></div>
+        <div class="row">Status<select class="in" style="max-width:170px" onchange="saveClient('${c.id}',{status:this.value})">${['active','trial','paused'].map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div>
+        ${c.status==='trial'?`<div class="row">Trial ends<input class="in" type="date" style="max-width:170px" value="${c.trial_ends||''}" onchange="saveClient('${c.id}',{trial_ends:this.value})"></div>`:''}
+        ${invs.map(i=>{ const s=invState(i); return `<div class="cm-inv" onclick="openInvoice('${i.id}')"><span><b>${esc(i.number)}</b> <span class="muted">${esc(i.period_label||'')}</span></span><span style="display:flex;gap:8px;align-items:center">${money(i.total,i.currency)} <span class="pill ${s.cls}">${s.label}</span></span></div>`; }).join('')}
+        <div style="margin-top:12px">${(n => n.btn ? n.btn : `<button class="btn sm" onclick="newInvoice('${c.id}')">Make a bill</button>`)(cmNext(c))}</div>
+      </div>
+      <div class="card" style="padding:14px 16px"><h2>WHAT THEY GET</h2>${svcGrid('cv-svc', svcOf(c), `svcSave('${c.id}')`)}<div id="cv-ven" data-co="${c.id}"></div></div>
+      <div class="card" style="padding:14px 16px"><h2>CONTACT</h2>
+        ${[['bill_attn','Name'],['bill_phone','WhatsApp'],['bill_email','Email'],['bill_address','Address']].map(([k,l])=>`<label class="lbl" style="margin-top:8px">${l}</label><input class="in" value="${esc(c[k])}" onchange="saveClient('${c.id}',{${k}:this.value},true)">`).join('')}
+      </div>
+      <div class="card nb"><div class="nbh"><h2>MY NOTES <small>only you see these</small></h2><div class="nbt"><button type="button" title="Bold" onmousedown="event.preventDefault();document.execCommand('bold')"><b>B</b></button><button type="button" title="Heading" onmousedown="event.preventDefault();document.execCommand('formatBlock',false,'h3')">Title</button><button type="button" title="List" onmousedown="event.preventDefault();document.execCommand('insertUnorderedList')">• List</button><button type="button" title="Normal text" onmousedown="event.preventDefault();document.execCommand('formatBlock',false,'div')">Aa</button></div></div>
+        <div class="nbe" id="cv-notes" contenteditable="true" data-ph="e.g. Signed 14 Dec. 12 months, one month's notice after 3." oninput="noteDirty('${c.id}')" onblur="noteSave('${c.id}')">${noteHtml(c.notes)}</div><div class="nbs" id="cv-ns"></div></div>
+      ${(svcApp(svcOf(c)) || (c.superadmins||[]).length) ? `<div class="card" style="padding:14px 16px"><h2>THEIR APP</h2>
         ${c.superadmins.length ? c.superadmins.map(a=>`<div class="row"><span style="min-width:0"><b>${esc(a.name)}</b>${a.active?'':' <span class="pill p-paused">off</span>'}<br>
           <span class="muted" style="font-size:12px;word-break:break-all">${esc(a.username)} · ${a.has_login ? 'last in ' + ago(a.last_active).toLowerCase() : '<span class="warn">hasn\'t logged in yet</span>'}</span></span>
-          <button class="btn sm" onclick="sendLogin('${a.id}')">Send login link</button></div>`).join('') : `<div class="empty">${svcApp(svcOf(c)) ? 'No Super Admin.' : 'Billing only - no app login.'}</div>`}
-      </div>
-      <div class="card" style="padding:14px 16px"><h2>PLAN</h2>
-        <div style="font-size:13px;font-weight:700;margin:4px 0 2px">What they get</div>${svcGrid('cv-svc', svcOf(c), `svcSave('${c.id}')`)}
-        <div class="row">Status<select class="in" onchange="saveClient('${c.id}',{status:this.value})">${['active','trial','paused'].map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div>
-        ${c.status==='trial'?`<div class="row">Trial ends<input class="in" type="date" value="${c.trial_ends||''}" onchange="saveClient('${c.id}',{trial_ends:this.value})"></div>`:''}
-        <div class="row">Venues<div class="stepper"><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)-1}})">−</button><b>${c.venues_paid||1}</b><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)+1}})">+</button></div></div>
-        <div id="cv-ven" data-co="${c.id}"></div>
-        <div class="row">Monthly price<span style="display:flex;gap:6px"><select class="in" style="max-width:80px" onchange="saveClient('${c.id}',{currency:this.value})"><option ${c.currency==='IDR'?'selected':''}>IDR</option><option ${c.currency==='USD'?'selected':''}>USD</option></select><input class="in" inputmode="numeric" value="${Number(c.price).toLocaleString('en-US')}" oninput="var d=this.value.replace(/[^0-9]/g,'');this.value=d?Number(d).toLocaleString('en-US'):''" onchange="saveClient('${c.id}',{price:this.value.replace(/[^0-9.]/g,'')})"></span></div>
-        
-        <div class="row">Paid until<span style="display:flex;gap:8px;align-items:center"><input class="in" type="date" value="${c.paid_until||''}" onchange="saveClient('${c.id}',{paid_until:this.value})"><button class="btn teal sm" onclick="newInvoice('${c.id}')">Make invoice</button></span></div>
-        ${(()=>{ const pu=daysUntil(c.paid_until); return pu!=null&&pu<=7&&c.status!=='paused' ? `<div class="billdue">⏰ ${pu<0?'Paid until '+day(c.paid_until)+' - next month\'s bill is overdue':'Paid until '+day(c.paid_until)+' - time to send next month\'s bill'}</div>` : ''; })()}
-      </div>
-      <div class="card nb"><div class="nbh"><h2>YOUR NOTES <small>only you see these</small></h2><div class="nbt"><button type="button" title="Bold" onmousedown="event.preventDefault();document.execCommand('bold')"><b>B</b></button><button type="button" title="Heading" onmousedown="event.preventDefault();document.execCommand('formatBlock',false,'h3')">Title</button><button type="button" title="List" onmousedown="event.preventDefault();document.execCommand('insertUnorderedList')">• List</button><button type="button" title="Normal text" onmousedown="event.preventDefault();document.execCommand('formatBlock',false,'div')">Aa</button></div></div>
-        <div class="nbe" id="cv-notes" contenteditable="true" data-ph="e.g. Masonry - Ben (owner) +62 ... Price agreed: 12m a month fixed for now. Wants: bookings + keyrings for 3 venues." oninput="noteDirty('${c.id}')" onblur="noteSave('${c.id}')">${noteHtml(c.notes)}</div><div class="nbs" id="cv-ns"></div></div>
-      <div class="card" style="padding:14px 16px"><h2>USAGE</h2>
-        <div class="row">Staff<span class="muted">${c.staff} · ${Object.entries(c.by_role).map(([r,n])=>n+' '+(roleNames[r]||r)).join(', ')||'—'}</span></div>
+          <button class="btn sm" onclick="sendLogin('${a.id}')">Send login link</button></div>`).join('') : '<div class="empty">No Super Admin.</div>'}
+        <div class="row">Staff<span class="muted">${c.staff}${Object.keys(c.by_role).length?' · '+Object.entries(c.by_role).map(([r,n])=>n+' '+(roleNames[r]||r)).join(', '):''}</span></div>
         <div class="row">Active today<span class="muted">${c.active_today}</span></div>
         <div class="row">Last active<span class="muted">${ago(c.last_active)}</span></div>
         <div class="row">Files stored<span class="muted">${bytes(c.storage_bytes)} of 25 GB</span></div>
-      </div>
-      <div class="card" style="padding:14px 16px"><h2>INVOICES</h2>
-        ${invs.length ? invs.map(i=>{ const s=invState(i); return `<div class="row" style="cursor:pointer" onclick="openInvoice('${i.id}')"><span><b>${esc(i.number)}</b> <span class="muted">${esc(i.period_label||'')}</span></span><span style="display:flex;gap:8px;align-items:center">${money(i.total,i.currency)} <span class="pill ${s.cls}">${s.label}</span></span></div>`; }).join('') : '<div class="empty">No invoices yet.</div>'}
-      </div>
-      <div class="card" style="padding:14px 16px"><h2>BILL TO</h2>
-        ${[['bill_attn','Contact name'],['bill_email','Email'],['bill_phone','WhatsApp number'],['bill_address','Address']].map(([k,l])=>`<label class="lbl" style="margin-top:8px">${l}</label><input class="in" value="${esc(c[k])}" onchange="saveClient('${c.id}',{${k}:this.value},true)">`).join('')}
-      </div>
+      </div>` : ''}
       <div style="display:flex;gap:8px;flex-wrap:wrap;padding-bottom:20px">
         <button class="btn" onclick="renameClient('${c.id}')">Rename</button>
-        ${c.status==='paused' ? `<button class="btn teal" onclick="pauseClient('${c.id}',false)">Resume client</button>` : `<button class="btn red" onclick="pauseClient('${c.id}',true)">Pause client</button>`}
+        ${c.status==='paused' ? `<button class="btn teal" onclick="pauseClient('${c.id}',false)">Resume</button>` : `<button class="btn" onclick="pauseClient('${c.id}',true)">Pause</button>`}
+        ${cmCanDelete(c) ? `<button class="btn red" onclick="deleteClient('${c.id}')">Delete</button>` : ''}
       </div>
     </div></div>`;
   document.body.appendChild(bg);
@@ -785,15 +809,9 @@ function renderMoney(){
   const list = D.invoices.filter(i => moneyFilter==='all' ? i.status!=='void' : invState(i).k===moneyFilter);
   const chip = (k,l,n) => `<button class="chip${moneyFilter===k?' on':''}" onclick="moneyFilter='${k}';renderMoney()">${l}${n!=null?' '+n:''}</button>`;
   $('main').innerHTML = `
-    <h1>Money</h1><div class="sub">${new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'})} · you collect by bank transfer / QRIS, Mavis keeps the record</div>
-    <div class="kpis">
-      <div class="kpi money"><div class="n">${moneyShort(t.billed)}</div><div class="l">Billed this month</div><div class="bar"><span style="width:${t.billed?Math.round(t.paid/t.billed*100):0}%"></span></div></div>
-      <div class="kpi"><div class="n good">${moneyShort(t.paid)}</div><div class="l">Paid this month</div></div>
-      <div class="kpi"><div class="n warn">${moneyShort(sum(waiting))}</div><div class="l">Waiting · ${waiting.length} invoice${waiting.length===1?'':'s'}</div></div>
-      <div class="kpi"><div class="n bad">${moneyShort(sum(overdue))}</div><div class="l">Overdue · ${overdue.length} invoice${overdue.length===1?'':'s'}</div></div>
-    </div>
+    <div class="cm-top"><button class="btn sm" onclick="go('clients')">‹ Clients</button><h1>All invoices</h1></div><div class="sub">Every bill you've sent - for your records and your accountant.</div>
     <div class="toolbar" style="margin-top:0">${chip('all','All')}${chip('draft','Drafts',D.invoices.filter(i=>i.status==='draft').length)}${chip('sent','Waiting',waiting.length)}${chip('overdue','Overdue',overdue.length)}${chip('paid','Paid',D.invoices.filter(i=>i.status==='paid').length)}
-      <span style="margin-left:auto"></span><button class="btn" onclick="openSettings()">⚙ Your details, bank & QRIS</button><button class="btn teal" onclick="newInvoice()">+ New invoice</button></div>
+      <span style="margin-left:auto"></span><button class="btn teal" onclick="newInvoice()">+ New invoice</button></div>
     ${list.length ? `<div class="tablewrap"><table>
       <tr><th>INVOICE</th><th>CLIENT</th><th>FOR</th><th>AMOUNT</th><th>DUE</th><th>STATUS</th><th></th><th></th></tr>
       ${list.map(i=>{ const c=clientById(i.company_id)||{name:'(deleted)'}; const s=invState(i); return `<tr class="click" onclick="openInvoice('${i.id}')">
@@ -825,7 +843,7 @@ function niTotal(){ const c=clientById($('ni-c').value); const t=(parseInt($('ni
 async function createInvoice(){
   const d = await api('invoice_create', { company_id:$('ni-c').value, description:$('ni-desc').value.trim(), period_label:$('ni-period').value, qty:$('ni-qty').value, unit_price:$('ni-price').value.replace(/[^0-9.]/g,''), due:$('ni-due').value });
   if(!d.ok){ toast(d.message||'Not created'); return; }
-  closeModal(); closeDrawer(); await load(); go('money'); openInvoice(d.invoice.id);
+  closeModal(); closeDrawer(); await load(); go('clients'); openInvoice(d.invoice.id);
 }
 function markPaid(id){
   const i=D.invoices.find(x=>x.id===id);
@@ -1263,8 +1281,7 @@ function hqTilesHtml(){
     ['Mavis apps', L.filter(l=>l.s==='apps').length+' links · Teams, Membership, Insights', TI('<path d="M5 19V6l7 8 7-8v13"/>'), '', '', "hqSecPop('apps')"],
     ['Health', e24 ? e24+' problem'+(e24>1?'s':'')+' today' : 'No problems today', TI('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'), '', e24||'', "go('health')"],
     ['My sites', S ? (up===S.length ? up+' of '+S.length+' up' : (S.length-up)+' down') : 'Checking…', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), '', S ? (up===S.length ? 'ok' : 'down') : '', 'hqSitesPop()'],
-    ['Clients', live.length+' client'+(live.length===1?'':'s')+(trials?' · '+trials+' on trial':''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', '', "go('clients')"],
-    ['Money', od.length ? moneyShort(odSum)+' overdue' : 'Nothing overdue', TI('<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>'), '', od.length||'', "go('money')"],
+    ['Clients', live.length+' client'+(live.length===1?'':'s')+(od.length ? ' · '+moneyShort(odSum)+' overdue' : ''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', od.length||'', "go('clients')"],
     ['Enquiries', nq ? nq+' new' : 'No new ones', TI('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), '', nq||'', "go('enquiries')"],
     ['Notes', notes ? notes.split('\n').filter(Boolean).slice(0,2).join(' · ').slice(0,90) : 'Tap and talk', TI('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'), '', '', 'hqNotesPop()'],
     ['Website visits', HQLIVE && HQLIVE.visits ? (()=>{ const t=new Date(); t.setHours(0,0,0,0); return HQLIVE.visits.filter(v=>new Date(v.created_at).getTime()>=t.getTime()-6*86400000).length+' this week'; })() : 'Last 7 days', TI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), '', '', 'hqVisitsPop()']

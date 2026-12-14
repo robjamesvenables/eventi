@@ -69,6 +69,7 @@ h1{font-size:24px;margin:0}
 .chip{padding:8px 13px;border-radius:999px;background:white;border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
 .chip.on{background:var(--navy);border-color:var(--navy);color:white}
 .tablewrap{overflow-x:auto}
+@media (max-width:700px){.inv-tbl{min-width:0!important}.inv-tbl th:nth-child(7),.inv-tbl td:nth-child(7),.inv-tbl th:nth-child(1),.inv-tbl td:nth-child(1),.inv-tbl th:nth-child(3),.inv-tbl td:nth-child(3),.inv-tbl th:nth-child(5),.inv-tbl td:nth-child(5),.inv-tbl th:nth-child(8),.inv-tbl td:nth-child(8){display:none}.inv-tbl td,.inv-tbl th{padding-left:8px;padding-right:8px}}
 table{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:820px}
 th{font-size:11px;letter-spacing:.06em;color:var(--ink3);text-align:left;font-weight:800;padding:0 14px;white-space:nowrap}
 td{background:white;padding:12px 14px;font-size:13.5px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
@@ -831,7 +832,7 @@ function renderMoney(){
     <div class="cm-top"><button class="btn sm" onclick="go('clients')">‹ Clients</button><h1>All invoices</h1></div><div class="sub">Every bill you've sent - for your records and your accountant.</div>
     <div class="toolbar" style="margin-top:0">${chip('all','All')}${chip('draft','Drafts',D.invoices.filter(i=>i.status==='draft').length)}${chip('sent','Waiting',waiting.length)}${chip('overdue','Overdue',overdue.length)}${chip('paid','Paid',D.invoices.filter(i=>i.status==='paid').length)}
       <span style="margin-left:auto"></span><button class="btn teal" onclick="newInvoice()">+ New invoice</button></div>
-    ${list.length ? `<div class="tablewrap"><table>
+    ${list.length ? `<div class="tablewrap"><table class="inv-tbl">
       <tr><th>INVOICE</th><th>CLIENT</th><th>FOR</th><th>AMOUNT</th><th>DUE</th><th>STATUS</th><th></th><th></th></tr>
       ${list.map(i=>{ const c=clientById(i.company_id)||{name:'(deleted)'}; const s=invState(i); return `<tr class="click" onclick="openInvoice('${i.id}')">
         <td><b>${esc(i.number)}</b></td><td>${esc(c.name)}</td><td class="muted">${esc(i.period_label||'')}${i.qty>1?' · '+i.qty+' venues':''}</td>
@@ -1300,7 +1301,7 @@ function hqTilesHtml(){
     ['Mavis apps', L.filter(l=>l.s==='apps').length+' links · Teams, Membership, Insights', TI('<path d="M5 19V6l7 8 7-8v13"/>'), '', '', "hqSecPop('apps')"],
     ['Health', e24 ? e24+' problem'+(e24>1?'s':'')+' today' : 'No problems today', TI('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'), '', e24||'', "go('health')"],
     ['My sites', S ? (up===S.length ? up+' of '+S.length+' up' : (S.length-up)+' down') : 'Checking…', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), '', S ? (up===S.length ? 'ok' : 'down') : '', 'hqSitesPop()'],
-    ['Clients', live.length+' client'+(live.length===1?'':'s')+(od.length ? ' · '+moneyShort(odSum)+' overdue' : ''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', od.length||'', "go('clients')"],
+    ['Clients', (n => n+' live client'+(n===1?'':'s'))(live.filter(cmLive).length)+(od.length ? ' · '+moneyShort(odSum)+' overdue' : ''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', od.length||'', "go('clients')"],
     ['Enquiries', nq ? nq+' new' : 'No new ones', TI('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), '', nq||'', "go('enquiries')"],
     ['Notes', notes ? notes.split('\n').filter(Boolean).slice(0,2).join(' · ').slice(0,90) : 'Tap and talk', TI('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'), '', '', 'hqNotesPop()'],
     ['Website visits', HQLIVE && HQLIVE.visits ? (()=>{ const t=new Date(); t.setHours(0,0,0,0); return HQLIVE.visits.filter(v=>new Date(v.created_at).getTime()>=t.getTime()-6*86400000).length+' this week'; })() : 'Last 7 days', TI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), '', '', 'hqVisitsPop()']
@@ -1368,7 +1369,7 @@ function hqPopDraw(){
     <div class="hq-pbar"><input class="in" id="hq-pq" placeholder="Find a link…" value="${esc(hqPQ)}" oninput="hqPQ=this.value;hqPopDraw();const i=$('hq-pq');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
       <button class="btn teal" onclick="hqLinkEdit('')">+ Add link</button><button class="btn${hqEdit?' navy':''}" onclick="hqEdit=!hqEdit;hqPopDraw()">${hqEdit?'Done':'Edit'}</button></div>
     ${hqSec === 'apps' ? '<div class="muted" style="font-size:13px;font-weight:600;margin-top:12px">To work inside a client\'s own back office, open Clients and tap "Open their app".</div>' : ''}
-    ${links}${mkt ? `<div class="hq-mkh">${hqMkt ? 'SEO & META LINKS' : 'MARKETING · SEO & META'}</div>${mkt}` : ''}${!links && !mkt ? '<div class="empty">No link with that name.</div>' : ''}`;
+    ${links}${mkt ? `<div class="hq-mkh">${hqMkt ? 'SEO & META LINKS' : 'MARKETING · SEO & META'}</div>${mkt}` : ''}${!links && !mkt ? `<div class="empty">${hqPQ.trim() ? 'No link with that name.' : 'No links here yet - tap + Add link.'}</div>` : ''}`;
 }
 async function hqTodo(gi, i, how){
   const g = hqGroups('mkt')[gi]; if(!g) return; const T = JSON.parse(JSON.stringify((D.settings && D.settings.hq_todo) || {})); const L = Array.isArray(T[g.n]) ? T[g.n] : (T[g.n] = []);

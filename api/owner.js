@@ -104,7 +104,8 @@ module.exports = async (req, res) => {
 
     if (b.action === 'create') {
       const code = L.slug(b.code).replace(/-/g, '').slice(0, 12);
-      if (!code || !clean(b.name) || !clean(b.first) || !clean(b.email)) return L.send(res, 400, { ok: false, reason: 'missing', message: 'Please fill in the venue name, Company ID, Super Admin first name and email.' });
+      const noapp = b.noapp === true;   // billing-only client (e.g. Insights + Design): no Super Admin login is made
+      if (!code || !clean(b.name) || !clean(b.first) || (!noapp && !clean(b.email))) return L.send(res, 400, { ok: false, reason: 'missing', message: 'Please fill in the venue name, Company ID, Super Admin first name and email.' });
       if ((await L.db('companies?select=id&code=eq.' + code)).length) return L.send(res, 409, { ok: false, reason: 'code taken', message: 'That Company ID is already used - pick another.' });
       const trialDays = Math.max(0, Math.min(90, parseInt(b.trial_days, 10) || 0));
       const body = {
@@ -119,6 +120,7 @@ module.exports = async (req, res) => {
       const co = (await L.db('companies', { method: 'POST', body }))[0];
       // What they get (Membership / Full Mavis) - set separately so creating a client still works before the plan column exists
       if (['full', 'membership'].includes(b.plan)) { try { await L.db('companies?id=eq.' + co.id, { method: 'PATCH', body: { plan: b.plan } }); co.plan = b.plan; } catch (e) {} }
+      if (noapp) return L.send(res, 200, { ok: true, company: co });
       const username = await uniqueUsername(code, b.first, b.last);
       const p = (await L.db('profiles', { method: 'POST', body: { company_id: co.id, username, first_name: clean(b.first, 60), last_name: clean(b.last, 60), role: 'superadmin', email: clean(b.email).toLowerCase() } }))[0];
       const token = await makeInvite(p.id, me.id);
@@ -155,7 +157,7 @@ module.exports = async (req, res) => {
     }
 
     if (b.action === 'settings_save') {
-      const allowed = ['business', 'bank', 'qris', 'hq_links', 'hq_notes', 'hq_cal', 'hq_todo'];
+      const allowed = ['business', 'bank', 'qris', 'hq_links', 'hq_notes', 'hq_cal', 'hq_todo', 'hq_services'];
       const s = b.settings || {};
       for (const k of allowed) {
         if (s[k] === undefined) continue;

@@ -113,6 +113,14 @@ tr.click:hover td{background:#F8FAFC}
 .nbt{display:flex;gap:6px}.nbt button{border:1px solid #E2E8F0;background:#fff;border-radius:8px;padding:5px 10px;font:700 12.5px inherit;font-family:inherit;cursor:pointer;color:#0F1E2E}
 .nbe{margin-top:10px;min-height:160px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;color:#3F2A0A;outline:none;overflow-wrap:anywhere}
 .nbe:focus{border-color:#F59E0B;box-shadow:0 0 0 3px #FEF3C7}.nbe:empty:before{content:attr(data-ph);color:#B45309;opacity:.6}
+.svc-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.svc{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;user-select:none}
+.svc input{display:none}.svc .bx{flex:0 0 20px;height:20px;border-radius:6px;border:2px solid #CBD5E1;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.svc b{font-size:13.5px;display:block}.svc small{font-size:12px;color:var(--ink3)}
+.svc.on{background:#F8FAFC;border-color:var(--sc)}.svc.on .bx{border-color:var(--sc);background:var(--sc)}.svc.on .bx:after{content:'✓'}
+.svc.off{opacity:.45;cursor:default}
+.svc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}.svc-tags i{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;color:#fff;background:var(--sc)}
+@media (max-width:560px){.svc-g{grid-template-columns:1fr}}
 .nbe h3{font-size:17px;margin:6px 0 2px}.nbe ul{margin:4px 0;padding-left:20px}.nbs{font-size:12px;color:var(--ink3);margin-top:6px;min-height:14px}
 .note{width:100%;min-height:90px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:10px 12px;font-size:14px;color:#78350F;resize:vertical;outline:none}
 .modal-bg{position:fixed;inset:0;background:rgba(15,30,46,.55);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -565,7 +573,7 @@ function renderClients(){
     ${list.length ? `<div class="tablewrap"><table>
       <tr><th>CLIENT</th><th>STATUS</th><th>VENUES</th><th>STAFF</th><th>LAST ACTIVE</th><th>PRICE / MONTH</th><th>PAID UNTIL</th><th>THEIR APP</th></tr>
       ${list.map(c=>{ const st=statusOf(c); const pu=daysUntil(c.paid_until); return `<tr class="click" onclick="openClient('${c.id}')">
-        <td><div class="cl">${avatar(c)}<div><b>${esc(c.name)}</b><small>${esc(c.code)}</small></div></div></td>
+        <td><div class="cl">${avatar(c)}<div><b>${esc(c.name)}</b><small>${esc(c.code)}</small>${svcTags(c)}</div></div></td>
         <td><span class="pill ${st.cls}">${st.label}</span></td>
         <td>${c.venues_paid}</td><td>${c.staff}</td>
         <td class="${daysSince(c.last_active)>=7?'warn':'muted'}">${ago(c.last_active)}</td>
@@ -574,7 +582,7 @@ function renderClients(){
     </table></div>` : `<div class="card empty" style="text-align:center;padding:30px">${all.length?'Nobody matches that.':'No clients yet - tap <b>+ New client</b> to add your first.'}</div>`}`;
 }
 // Mavis Support (Robbie 26 Nov): lit = their switch is on, tap to go straight into their app; grey = they've locked it
-function openBtn(c){ return c.support ? `<button class="btn sm open-app" onclick="event.stopPropagation();openApp('${c.id}')">Open their app</button>` : `<button class="btn sm open-app off" onclick="event.stopPropagation();toast('${esc(c.name).replace(/'/g,"\\'")} has switched Mavis Support off')" title="Locked by the client">🔒 Locked</button>`; }
+function openBtn(c){ if(!svcApp(svcOf(c)) && !(c.superadmins||[]).length) return '<span class="muted" style="font-size:12px">No app</span>'; return c.support ? `<button class="btn sm open-app" onclick="event.stopPropagation();openApp('${c.id}')">Open their app</button>` : `<button class="btn sm open-app off" onclick="event.stopPropagation();toast('${esc(c.name).replace(/'/g,"\\'")} has switched Mavis Support off')" title="Locked by the client">🔒 Locked</button>`; }
 async function openApp(id){
   const c = clientById(id); toast('Opening ' + (c ? c.name : 'their app') + '…');
   const d = await api('support_open', { company_id:id });
@@ -629,10 +637,10 @@ function openClient(id){
       <div class="card" style="padding:14px 16px"><h2>SUPER ADMINS</h2>
         ${c.superadmins.length ? c.superadmins.map(a=>`<div class="row"><span style="min-width:0"><b>${esc(a.name)}</b>${a.active?'':' <span class="pill p-paused">off</span>'}<br>
           <span class="muted" style="font-size:12px;word-break:break-all">${esc(a.username)} · ${a.has_login ? 'last in ' + ago(a.last_active).toLowerCase() : '<span class="warn">hasn\'t logged in yet</span>'}</span></span>
-          <button class="btn sm" onclick="sendLogin('${a.id}')">Send login link</button></div>`).join('') : '<div class="empty">No Super Admin.</div>'}
+          <button class="btn sm" onclick="sendLogin('${a.id}')">Send login link</button></div>`).join('') : `<div class="empty">${svcApp(svcOf(c)) ? 'No Super Admin.' : 'Billing only - no app login.'}</div>`}
       </div>
       <div class="card" style="padding:14px 16px"><h2>PLAN</h2>
-        <div class="row">What they get<select class="in" onchange="saveClient('${c.id}',{plan:this.value})"><option value="full" ${c.plan!=='membership'?'selected':''}>Full Mavis</option><option value="membership" ${c.plan==='membership'?'selected':''}>Membership only</option></select></div>
+        <div style="font-size:13px;font-weight:700;margin:4px 0 2px">What they get</div>${svcGrid('cv-svc', svcOf(c), `svcSave('${c.id}')`)}
         <div class="row">Status<select class="in" onchange="saveClient('${c.id}',{status:this.value})">${['active','trial','paused'].map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div>
         ${c.status==='trial'?`<div class="row">Trial ends<input class="in" type="date" value="${c.trial_ends||''}" onchange="saveClient('${c.id}',{trial_ends:this.value})"></div>`:''}
         <div class="row">Venues<div class="stepper"><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)-1}})">−</button><b>${c.venues_paid||1}</b><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)+1}})">+</button></div></div>
@@ -709,6 +717,19 @@ async function copy(t, btn){ try{ await navigator.clipboard.writeText(t); }catch
 // ---------- NEW CLIENT ----------
 const slug = v => String(v||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 let codeTouched=false;
+// What they get (Robbie 14 Dec): tick the Mavis services. Teams or Membership = an app login; neither = just the client + invoices
+const SVC = [['teams','Teams','Staff app: feed, chat, rota, SOPs','#0F1E2E'],['membership','Membership','Keyrings + guest page','#0D9488'],['insights','Insights','Owner dashboard','#C4973B'],['design','Design','Websites, SEO, socials','#64748B'],['bookings','Bookings','Coming soon','#B5573A',1]];
+function svcOf(c){ const M = (D.settings && D.settings.hq_services) || {}; if(Array.isArray(M[c.id])) return M[c.id];
+  return c.plan === 'membership' ? ['membership'] : c.plan === 'full' ? ['teams','membership'] : (c.superadmins && c.superadmins.length ? ['teams','membership'] : []); }
+const svcApp = L => L.includes('teams') || L.includes('membership');
+function svcGrid(pre, sel, on){ return `<div class="svc-g" id="${pre}">${SVC.map(([k,n,d,col,soon]) => `<label class="svc${sel.includes(k)?' on':''}${soon?' off':''}" style="--sc:${col}"><input type="checkbox" value="${k}" ${sel.includes(k)?'checked':''} ${soon?'disabled':''} onchange="this.parentNode.classList.toggle('on',this.checked);${on}"><span class="bx"></span><span><b>${n}</b><small>${d}</small></span></label>`).join('')}</div>`; }
+const svcPicked = pre => [...document.querySelectorAll('#'+pre+' input:checked')].map(i => i.value);
+const svcTags = c => { const L = svcOf(c); return L.length ? `<span class="svc-tags">${SVC.filter(x=>L.includes(x[0])).map(x=>`<i style="--sc:${x[3]}">${x[1]}</i>`).join('')}</span>` : ''; };
+function ncSvc(){ const app = svcApp(svcPicked('nc-svc')); $('nc-noapp').style.display = app ? 'none' : 'block'; ncPreview(); $('nc-em-lbl').innerHTML = app ? 'Super Admin email' : 'Email <span style="color:var(--ink3);font-weight:600">· optional</span>'; }
+async function svcSave(id){ const L = svcPicked('cv-svc'), M = Object.assign({}, (D.settings && D.settings.hq_services) || {}); M[id] = L;
+  if(!await hqSave({ hq_services: M }, true)) return;
+  const c = clientById(id); const plan = L.includes('teams') ? 'full' : L.includes('membership') ? 'membership' : null;
+  if(plan && c && c.plan !== plan) await saveClient(id, { plan }, true); else toast('Saved ✓'); }
 function newClient(){
   codeTouched=false;
   modal(`<h3>New client</h3><div class="hint">Creates their own private Mavis and a login link for their Super Admin.</div>
@@ -716,8 +737,9 @@ function newClient(){
     <label class="lbl">Company ID <span style="color:var(--gold)">· permanent</span></label><input class="in" id="nc-code" maxlength="12" style="text-transform:uppercase" placeholder="e.g. SOUTH" oninput="ncPreview('code')">
     <div class="hint">Starts everyone's username. Use the company or group, not the venue's brand - it can't be changed later.</div>
     <div class="grid2"><div><label class="lbl">Super Admin first name</label><input class="in" id="nc-first" oninput="ncPreview()"></div><div><label class="lbl">Surname</label><input class="in" id="nc-last" oninput="ncPreview()"></div></div>
-    <label class="lbl">Super Admin email</label><input class="in" id="nc-email" type="email" placeholder="name@example.com">
-    <label class="lbl">What they get</label><select class="in" id="nc-plan"><option value="membership" selected>Membership</option><option value="full">Full Mavis</option></select>
+    <label class="lbl" id="nc-em-lbl">Super Admin email</label><input class="in" id="nc-email" type="email" placeholder="name@example.com">
+    <label class="lbl">What they get <span style="color:var(--ink3);font-weight:600">· tick all that apply</span></label>${svcGrid('nc-svc', ['membership'], 'ncSvc()')}
+    <div id="nc-noapp" style="display:none;font-size:12px;color:#B45309;font-weight:700;margin-top:8px">No Teams or Membership ticked: no app login is made, just the client and invoices.</div>
     <div class="preview" id="nc-prev" style="display:none"></div>
     <div class="grid2"><div><label class="lbl">Monthly price</label><div style="display:flex;gap:6px"><select class="in" id="nc-cur" style="width:90px"><option>IDR</option><option>USD</option></select><input class="in" id="nc-price" inputmode="numeric" placeholder="e.g. 5,000,000" oninput="var d=this.value.replace(/[^0-9]/g,'');this.value=d?Number(d).toLocaleString('en-US'):''"></div></div>
       <div><label class="lbl">Venues</label><input class="in" id="nc-venues" type="number" min="1" value="1"></div></div>
@@ -731,7 +753,7 @@ function ncPreview(which){
   if(which==='code') codeTouched = !!$('nc-code').value.trim();
   if(which==='name' && !codeTouched) $('nc-code').value = (slug($('nc-name').value).split('-').filter(w=>!['THE','PT','CV'].includes(w))[0]||'').slice(0,12);
   const code = slug($('nc-code').value).replace(/-/g,'').slice(0,12), pv=$('nc-prev');
-  if(!code){ pv.style.display='none'; return; }
+  if(!code || ($('nc-svc') && !svcApp(svcPicked('nc-svc')))){ pv.style.display='none'; return; }
   pv.style.display='block';
   pv.innerHTML = 'Super Admin logs in as <b style="color:var(--ink)">' + ([code, slug($('nc-first').value), slug($('nc-last').value)].filter(Boolean).join('-') || code) + '</b><br>Staff will be <b style="color:var(--ink)">' + code + '-FIRSTNAME-SURNAME</b>';
 }
@@ -739,16 +761,20 @@ let ncConfirmed=false;
 async function createClient(){
   const v=id=>$(id).value.trim(), err=m=>$('nc-err').textContent=m||'';
   const body={ name:v('nc-name'), code:slug(v('nc-code')).replace(/-/g,'').slice(0,12), first:v('nc-first'), last:v('nc-last'), email:v('nc-email'),
-    currency:v('nc-cur'), price:v('nc-price').replace(/[^0-9.]/g,''), venues:v('nc-venues'), plan:v('nc-plan'), trial_days:v('nc-trial'), bill_phone:v('nc-phone'), bill_email:v('nc-email'), bill_attn:(v('nc-first')+' '+v('nc-last')).trim() };
-  if(!body.name||!body.code||!body.first||!body.email) return err('Please fill in the venue name, Company ID, Super Admin first name and email.');
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) return err("That email doesn't look right.");
+    currency:v('nc-cur'), price:v('nc-price').replace(/[^0-9.]/g,''), venues:v('nc-venues'), plan:null, trial_days:v('nc-trial'), bill_phone:v('nc-phone'), bill_email:v('nc-email'), bill_attn:(v('nc-first')+' '+v('nc-last')).trim() };
+  const svc = svcPicked('nc-svc'), app = svcApp(svc);
+  body.plan = svc.includes('teams') ? 'full' : svc.includes('membership') ? 'membership' : null; body.noapp = !app;
+  if(!svc.length) return err('Tick at least one thing they get.');
+  if(!body.name||!body.code||!body.first||(app&&!body.email)) return err(app ? 'Please fill in the venue name, Company ID, Super Admin first name and email.' : 'Please fill in the name, Company ID and first name.');
+  if(body.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) return err("That email doesn't look right.");
   if(!ncConfirmed){ ncConfirmed=true; err(''); $('nc-go').textContent='Yes, create '+body.code; $('nc-go').classList.replace('teal','navy');
     $('nc-err').innerHTML='<span style="color:var(--ink)">Check: Company ID <b>'+body.code+'</b> is permanent. Tap again to create.</span>'; return; }
   ncConfirmed=false; $('nc-go').disabled=true; $('nc-go').textContent='Creating…';
   const d = await api('create', body);
   $('nc-go').disabled=false;
   if(!d.ok){ $('nc-go').textContent='Create client'; $('nc-go').classList.replace('navy','teal'); return err(d.message||'Not created - please try again'); }
-  await load(); showLoginLink(d.profile, d.token, false); toast(body.name+' created ✓');
+  const M = Object.assign({}, (D.settings && D.settings.hq_services) || {}); M[d.company.id] = svc; await hqSave({ hq_services: M }, true);
+  await load(); if(d.token) showLoginLink(d.profile, d.token, false); else closeModal(); toast(body.name+' created ✓');
 }
 
 // ---------- MONEY ----------

@@ -220,7 +220,11 @@ module.exports = async (req, res) => {
       const GD = require('./_guides'), gs = GD.byCompany(co), gd = gs && GD.get(gs), tp = gd && gd.member && PR.get(gd.member);
       if (tp) {
         const yr = new Date(m.created_at || Date.now()).getFullYear();
-        const card = prospectCard(Object.assign({}, tp, { first: parts[0] || tp.first, tier, visits: visits.length, since: yr, favourite: favourite || tp.favourite }), code, null, gs);
+        // The visit card follows the hotel's back office (Membership > Perks, reward and venues): visits box empty = no card (Robbie 15 Dec, Christmas launch without it)
+        // Perks too, once the hotel has saved its own list: the guest sees exactly what the Front desk sees on Check perks
+        const myPerks = set.member_perks && (set.member_perks.member || set.member_perks.vip) ? set.member_perks : null;
+        const rwOv = Object.prototype.hasOwnProperty.call(page, 'reward') || myPerks ? Object.assign({ page: Object.prototype.hasOwnProperty.call(page, 'reward') ? { reward: page.reward } : {} }, myPerks ? { perks: myPerks } : {}) : null;
+        const card = prospectCard(Object.assign({}, tp, { first: parts[0] || tp.first, tier, visits: visits.length, since: yr, favourite: favourite || tp.favourite }), code, rwOv, gs);
         card.offers = m.consent !== false;
         // "How was your visit?" only after a real visit in the last 2 days (never the demo's made-up "last night")
         const today = localNow(tp.tz || 'Asia/Makassar').date, lastV = visits.filter(v => v.visit_date && v.visit_date >= addDays(today, -2) && v.visit_date <= today).sort((a, b) => String(b.visit_date).localeCompare(String(a.visit_date)))[0];

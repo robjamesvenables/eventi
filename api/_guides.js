@@ -132,7 +132,7 @@ G.surabaya = {
     { know: ['Free for hotel guests'], find: { where: 'Ground floor', how: 'By the lobby' }, name: 'Kids Club', img: s3('kids'), opens: '08:00', closes: '20:00', title: 'Kids Club', line: 'Creativity and adventure in every moment', chips: ['Soft play', 'Ball pit', 'Games', 'Ground floor'] }
   ],
   offers: [
-    { img: s2('hampers'), title: 'Festive hampers', line: 'Cookies, chocolates and coffee in a Trans gift box', price: '20% off until 10 December' },
+    { img: s2('hampers'), title: 'Festive hampers', line: 'Cookies, chocolates and coffee in a Trans gift box' }   /* '20% off until 10 December' ended (16 Dec) */,
     { img: s2('takehome'), title: 'A Feast to Take Home', line: 'Christmas dishes for your own table', price: 'From IDR 388,000++' }
   ],
   // nearby: photo cards, then a short list of further trips

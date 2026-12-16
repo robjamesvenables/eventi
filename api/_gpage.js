@@ -11,7 +11,7 @@ module.exports = (req, res) => {
     const g = G.get(slug);
     let out = HTML;
     if (g) {
-      const site = 'https://app.getmavis.co', ic = g.icon ? g.icon + '-192.png' : g.logo, img = site + (g.icon ? g.icon + '-512.png' : g.logo), title = g.brand + ' · Guest Guide';
+      const site = 'https://app.getmavis.co', ic = g.icon ? g.icon + '-192.png' : g.logo, img = site + (g.icon ? g.icon + '-512.png' : g.logo), title = g.brand + ' · Hotel Guide';
       const tags = '<title>' + esc(title) + '</title>' +
         '<meta property="og:title" content="' + esc(title) + '">' +
         '<meta property="og:description" content="' + esc("What's on, opening hours, offers and events") + '">' +
@@ -20,7 +20,7 @@ module.exports = (req, res) => {
         '<meta name="twitter:card" content="summary"><meta name="twitter:image" content="' + esc(img) + '">' +
         '<link rel="apple-touch-icon" href="' + esc(img) + '">' +
         '<link rel="manifest" href="/api/gp?a=gmf&amp;g=' + esc(slug) + '">';   // in the page from the start so Android offers Install straight away
-      out = out.replace('<title>Guest Guide</title>', tags)
+      out = out.replace('<title>Hotel Guide</title>', tags)
         .replace('<link rel="icon" type="image/png" href="/favicon-v6.png">', '<link rel="icon" type="image/png" href="' + esc(ic) + '">')
         .replace('<meta name="theme-color" content="#7A1F1F">', '<meta name="theme-color" content="' + esc((g.theme && g.theme.top) || '#7A1F1F') + '">');
     }

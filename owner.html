@@ -1311,7 +1311,7 @@ function hqTilesHtml(){
     ['All links', L.length+' links', TI('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'), 'gold', '', 'hqLinksPop()'],
     ['Quick links', L.filter(l=>l.p).length+' pinned', TI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), '', '', 'hqQuickPop()'],
     ['Mavis apps', L.filter(l=>l.s==='apps').length+' links · Teams, Membership, Insights', TI('<path d="M5 19V6l7 8 7-8v13"/>'), '', '', "hqSecPop('apps')"],
-    ['Apple updates', hqApple().bad ? 'Act now · '+hqApple().short : 'All good · iOS up to '+hqApple().known+' covered', TI('<path d="M12 7c-1.5-1.6-5-1.8-6.4 1.1-1.5 3.1.4 8.4 2.6 10.6 1 1 2 1.1 3 .5.5-.3 1.1-.3 1.6 0 1 .6 2 .5 3-.5 2.2-2.2 4.1-7.5 2.6-10.6C17 5.2 13.5 5.4 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/>'), '', hqApple().bad ? 'down' : 'ok', 'hqApplePop()'],
+    ['Apple updates', hqApple().bad ? 'Act now · '+hqApple().short : 'All good · iOS up to '+hqApple().known+' covered', IOS_IC, '', hqApple().bad ? 'down' : 'ok', 'hqApplePop()'],
     ['Health', e24 ? e24+' problem'+(e24>1?'s':'')+' today' : 'No problems today', TI('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'), '', e24||'', "go('health')"],
     ['My sites', S ? (up===S.length ? up+' of '+S.length+' up' : (S.length-up)+' down') : 'Checking…', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), '', S ? (up===S.length ? 'ok' : 'down') : '', 'hqSitesPop()'],
     ['Clients', (n => n+' live client'+(n===1?'':'s'))(live.filter(cmLive).length)+(od.length ? ' · '+moneyShort(odSum)+' overdue' : ''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', od.length||'', "go('clients')"],
@@ -1327,6 +1327,7 @@ function hqQuickPop(){ hqPop('Quick links', TI('<path d="M10 14a4 4 0 0 0 5.7 0l
 function hqSitesPop(){ hqPop('My sites', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), `<div id="hq-sites">${hqSitesHtml()}</div><div class="muted" style="font-size:12.5px;margin-top:10px;font-weight:600">Tick "Check if it's down" on any link in All links to add it here.</div>`); }
 function hqCalPop(){ hqPop('Calendar', TI('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'), `<div class="hq-cw" id="hq-cal">${hqCalHtml()}</div>`); }
 // Apple updates (16 Dec): green when the hotel guide's iPhone save steps cover every iOS seen; red when Apple's page or a guest shows a newer one
+const IOS_IC = '<svg width="28" height="22" viewBox="0 0 28 22" aria-label="iOS"><text x="14" y="16" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="14" letter-spacing="-.3" fill="currentColor">iOS</text></svg>';   // iOS badge for Apple updates (not Apple's logo)
 function hqApple(){ let w = D.settings && D.settings.apple_watch; try { while (typeof w === 'string') w = JSON.parse(w); } catch(e){} w = w || {}; const known = w.known || 27;
   const seen = Object.keys(w.seen||{}).map(Number).filter(v=>v>known).sort((a,b)=>b-a), ap = w.apple && w.apple.v > known ? w.apple.v : 0;
   const why = seen.length ? 'a guest opened the guide on iOS '+seen[0] : ap ? 'Apple released iOS '+ap : '';
@@ -1336,7 +1337,7 @@ function hqApplePop(){ const a = hqApple(), w = a.w, d = x => x ? new Date(x).to
   const C = [];
   if(a.ap) C.push(['🍏', `Apple released iOS ${esc((w.apple&&w.apple.full)||a.ap)}`, 'Seen on Apple\'s update page '+d(w.apple&&w.apple.at)]);
   a.seen.forEach(v => { const e = w.seen[v]||{}; C.push(['📱', `A guest opened the guide on iOS ${v}`, (e.n||1)+' phone'+((e.n||1)===1?'':'s')+' · first '+d(e.first)]); });
-  hqPop('Apple updates', TI('<path d="M12 7c-1.5-1.6-5-1.8-6.4 1.1-1.5 3.1.4 8.4 2.6 10.6 1 1 2 1.1 3 .5.5-.3 1.1-.3 1.6 0 1 .6 2 .5 3-.5 2.2-2.2 4.1-7.5 2.6-10.6C17 5.2 13.5 5.4 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/>'),
+  hqPop('Apple updates', IOS_IC,
   C.length ? C.map(c=>`<div class="alert" style="margin:0 0 10px"><div class="dot" style="background:#FEE2E2">${c[0]}</div><div><b>${c[1]}</b><div class="muted" style="font-size:13px;margin-top:2px">${c[2]}</div></div></div>`).join('') + '<div class="muted" style="font-size:13px;font-weight:600">Ask Claude to update the iPhone save steps in the hotel guide.</div>'
    : `<div class="alert" style="margin:0"><div class="dot" style="background:#DCFCE7">✓</div><div><b>No changes</b><div class="muted" style="font-size:13px;margin-top:2px">Last checked ${d(w.checked)}</div></div></div>`); }
 function hqAttnPop(){ hqPop('Needs your attention', TI('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/>'), `<div id="hq-issues">${hqIssuesHtml()}</div>`); }

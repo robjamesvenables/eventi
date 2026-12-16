@@ -1223,6 +1223,7 @@ function hqChipsHtml(){
 function hqIssuesHtml(){
   const A = (HQ_A || []).slice();
   if(HQLIVE) (HQLIVE.sites || []).filter(x => !x.up).forEach(x => A.unshift({ ico:'🔴', bg:'#FEE2E2', t:`${esc(x.t)} is down`, s:`${esc(hqHost(x.u))} isn't answering${x.code?' ('+x.code+')':''}`, btn:'Open', fn:`window.open('${esc(x.u)}','_blank')` }));
+  { const ap = hqApple(); if(ap.bad) A.unshift({ ico:'⚠️', bg:'#FEE2E2', t:`Apple: ${esc(ap.why)}`, s:'Check the iPhone save steps in the hotel guide', btn:'Open', fn:'hqApplePop()' }); }
   HQ_N = A.length;
   if(!A.length) return `<div class="hq-iss"><div class="hq-ih">Needs your attention</div><div class="hq-allok"><span class="hq-dot up"></span>All good - nothing needs you right now</div></div>`;
   return `<div class="hq-iss"><div class="hq-ih">Needs your attention <span>${A.length}</span></div>${A.map(a=>`<div class="hq-ii">${hqAIcon(a.ico)}<div style="min-width:0;flex:1"><b>${a.t}</b><small>${a.s}</small></div><button class="act" onclick="closeModal();${a.fn}">${a.btn}</button></div>`).join('')}</div>`;
@@ -1298,11 +1299,11 @@ function hqTilesHtml(){
   const L = hqLinks(), notes = String((D.settings&&D.settings.hq_notes)||'').trim();
   const now = new Date(), ev = HQLIVE && HQLIVE.cal && HQLIVE.cal.events ? HQLIVE.cal.events : null, t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const today = ev ? ev.filter(e => { const st = e.allDay ? new Date(e.start+'T00:00:00').getTime() : new Date(e.start).getTime(); return e.allDay ? st === t0 : (st >= t0 && st < t0+86400000 && st + e.mins*60000 > now.getTime()); }) : [];
-  const nA = (HQ_A||[]).length + (HQLIVE ? (HQLIVE.sites||[]).filter(x=>!x.up).length : 0);
+  const nA = (HQ_A||[]).length + (HQLIVE ? (HQLIVE.sites||[]).filter(x=>!x.up).length : 0) + (hqApple().bad ? 1 : 0);
   const calT = `<button class="hq-t cal" onclick="hqCalPop()"><span class="hq-cal-d"><small>${now.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase()}</small><b>${now.getDate()}</b><small>${now.toLocaleDateString('en-GB',{month:'long'})}</small></span>
     <span class="hq-cal-l"><em>TODAY</em>${!(D.settings&&D.settings.hq_cal) ? '<span class="hq-cal-n">Tap to connect Google Calendar</span>' : !ev ? '<span class="hq-cal-n">Loading…</span>' : today.length ? today.slice(0,3).map(e => `<span class="hq-cal-e"><i></i>${e.allDay?'All day':new Date(e.start).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${esc(e.t)}</span>`).join('') + (today.length>3?`<span class="hq-cal-n">+${today.length-3} more</span>`:'') : '<span class="hq-cal-n">Nothing else today</span>'}</span></button>`;
   const attT = `<button class="hq-t att terra${nA?' bad':' ok'}" onclick="hqAttnPop()"><span class="hq-tic">${nA ? TI('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/>') : TI('<path d="m5 12 5 5 9-10"/>')}</span>
-    <span class="hq-ttx"><b>${nA ? nA+' need'+(nA===1?'s':'')+' your attention' : 'All good'}</b><small>${nA ? (HQ_A||[]).concat([]).slice(0,2).map(a=>String(a.t).replace(/<[^>]+>/g,'')).join(' · ') : 'Nothing needs you right now'}</small></span></button>`;
+    <span class="hq-ttx"><b>${nA ? nA+' need'+(nA===1?'s':'')+' your attention' : 'All good'}</b><small>${nA ? (hqApple().bad ? ['Apple: '+hqApple().why] : []).concat((HQ_A||[]).map(a=>String(a.t).replace(/<[^>]+>/g,''))).slice(0,2).join(' · ') : 'Nothing needs you right now'}</small></span></button>`;
   const wk = (()=>{ const W = hqGroups('work').map(g=>g.n); return !W.length ? 'Nothing yet' : W.length+' project'+(W.length===1?'':'s'); })();
   const wkT = `<button class="hq-t rose" onclick="hqSecPop('work')"><span class="hq-tic">${TI('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>')}</span><span class="hq-ttx"><b>Working on</b><small>${esc(wk)}</small></span></button>`;
   const T = [
@@ -1310,6 +1311,7 @@ function hqTilesHtml(){
     ['All links', L.length+' links', TI('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'), 'gold', '', 'hqLinksPop()'],
     ['Quick links', L.filter(l=>l.p).length+' pinned', TI('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'), '', '', 'hqQuickPop()'],
     ['Mavis apps', L.filter(l=>l.s==='apps').length+' links · Teams, Membership, Insights', TI('<path d="M5 19V6l7 8 7-8v13"/>'), '', '', "hqSecPop('apps')"],
+    ['Apple updates', hqApple().bad ? 'Act now · '+hqApple().short : 'All good · iOS up to '+hqApple().known+' covered', TI('<path d="M12 7c-1.5-1.6-5-1.8-6.4 1.1-1.5 3.1.4 8.4 2.6 10.6 1 1 2 1.1 3 .5.5-.3 1.1-.3 1.6 0 1 .6 2 .5 3-.5 2.2-2.2 4.1-7.5 2.6-10.6C17 5.2 13.5 5.4 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/>'), '', hqApple().bad ? 'down' : 'ok', 'hqApplePop()'],
     ['Health', e24 ? e24+' problem'+(e24>1?'s':'')+' today' : 'No problems today', TI('<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>'), '', e24||'', "go('health')"],
     ['My sites', S ? (up===S.length ? up+' of '+S.length+' up' : (S.length-up)+' down') : 'Checking…', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), '', S ? (up===S.length ? 'ok' : 'down') : '', 'hqSitesPop()'],
     ['Clients', (n => n+' live client'+(n===1?'':'s'))(live.filter(cmLive).length)+(od.length ? ' · '+moneyShort(odSum)+' overdue' : ''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', od.length||'', "go('clients')"],
@@ -1324,6 +1326,16 @@ function hqQuickPop(){ hqPop('Quick links', TI('<path d="M10 14a4 4 0 0 0 5.7 0l
   `<div class="hq-tiles">${hqLinks().filter(l=>l.p).map(hqTile).join('') || '<div class="empty">Nothing pinned yet. Open All links → Edit → tick "Show in Quick links".</div>'}</div>`); }
 function hqSitesPop(){ hqPop('My sites', TI('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'), `<div id="hq-sites">${hqSitesHtml()}</div><div class="muted" style="font-size:12.5px;margin-top:10px;font-weight:600">Tick "Check if it's down" on any link in All links to add it here.</div>`); }
 function hqCalPop(){ hqPop('Calendar', TI('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'), `<div class="hq-cw" id="hq-cal">${hqCalHtml()}</div>`); }
+// Apple updates (16 Dec): green when the hotel guide's iPhone save steps cover every iOS seen; red when Apple's page or a guest shows a newer one
+function hqApple(){ let w = D.settings && D.settings.apple_watch; try { while (typeof w === 'string') w = JSON.parse(w); } catch(e){} w = w || {}; const known = w.known || 27;
+  const seen = Object.keys(w.seen||{}).map(Number).filter(v=>v>known).sort((a,b)=>b-a), ap = w.apple && w.apple.v > known ? w.apple.v : 0;
+  const why = seen.length ? 'a guest opened the guide on iOS '+seen[0] : ap ? 'Apple released iOS '+ap : '';
+  return { known, bad: !!why, why, short: seen.length ? 'iOS '+seen[0]+' on a guest\'s phone' : ap ? 'Apple released iOS '+ap : '', seen, ap, w }; }
+function hqApplePop(){ const a = hqApple(), w = a.w, d = x => x ? new Date(x).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : 'not yet';
+  hqPop('Apple updates', TI('<path d="M12 7c-1.5-1.6-5-1.8-6.4 1.1-1.5 3.1.4 8.4 2.6 10.6 1 1 2 1.1 3 .5.5-.3 1.1-.3 1.6 0 1 .6 2 .5 3-.5 2.2-2.2 4.1-7.5 2.6-10.6C17 5.2 13.5 5.4 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/>'),
+  `<div class="alert" style="margin:0 0 12px"><div class="dot" style="background:${a.bad?'#FEE2E2':'#DCFCE7'}">${a.bad?'⚠️':'✓'}</div><div><b>${a.bad ? 'Act now: '+esc(a.why) : 'All good'}</b><div class="muted" style="font-size:13px;margin-top:2px">${a.bad ? 'Ask Claude to check the iPhone "save to phone" steps in the hotel guide for this version.' : 'The hotel guide\'s iPhone save steps cover iOS 15 up to iOS '+a.known+'.'}</div></div></div>
+   <div class="mini"><span class="muted" style="min-width:170px">Weekly check of Apple's page</span><b>${d(w.checked)}</b>${w.apple?`<span class="muted">· newest iOS ${w.apple.v}</span>`:''}</div>
+   ${a.seen.map(v=>`<div class="mini"><span class="muted" style="min-width:170px">Guests on iOS ${v}</span><b>${(w.seen[v]||{}).n||0}</b><span class="muted">· first ${d((w.seen[v]||{}).first)}</span></div>`).join('')}`); }
 function hqAttnPop(){ hqPop('Needs your attention', TI('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/>'), `<div id="hq-issues">${hqIssuesHtml()}</div>`); }
 function hqVisitsPop(){ hqPop('Website visits <span class="muted" style="font-size:13px;font-weight:600;margin-left:6px">Mavis website · last 7 days</span>', TI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), `<div id="hq-vis">${hqVisitsHtml()}</div>`); }
 function hqNotesPop(){ hqPop('Notes <span id="hq-ns" class="muted" style="font-size:13px;font-weight:700;margin-left:8px"></span>', TI('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),

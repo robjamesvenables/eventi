@@ -333,6 +333,10 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
 (function(){
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__gInstall = e; if (window.__gLate) window.__gLate(); });   // a late offer (Chrome can wait ~30s on a first visit) still gets the pop-up
   // The phone helper starts straight away (same as the members app) - Chrome only offers 'Install' once it's running (Robbie 12 Dec)
+  // Apple updates watch (Robbie 16 Dec): the save steps cover iPhone up to IOS_KNOWN. A newer iPhone tells HQ once, so the steps get updated fast.
+  (function(){ var IOS_KNOWN = 27, m = /iPhone OS (\d+)/.exec(navigator.userAgent), v = m ? +m[1] : 0; if (!v || v <= IOS_KNOWN) return;
+    try { if (localStorage.getItem('mviosv') === String(v)) return; localStorage.setItem('mviosv', String(v)); } catch (e) {}
+    try { fetch('/api/gp?a=iosv&v=' + v + '&g=' + encodeURIComponent((location.pathname.split('/')[2] || '')), { method: 'POST', keepalive: true }).catch(function(){}); } catch (e) {} })();
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/k-sw.js', { scope: '/g/' }).catch(function(){}); } catch (e) {} }
   // Where "Add to Home Screen" lives in whichever browser the guest is in (iPhone can't install with one tap - Apple). One place for every app page.
   window.mvGuide = function(){

@@ -311,6 +311,24 @@ async function guestErr(req, res){
   await require('./_alert')(k ? k.company_id : null, 'guest page' + (demo ? ' (demo ' + code + ')' : ''));
   return res.status(204).end();
 }
+// Apple updates watch (16 Dec): owner_settings 'apple_watch' = { known, seen:{ver:{first,last,n}}, apple:{v,at}, checked }.
+// known = the newest iPhone version the hotel guide's save steps cover. Red in HQ when a guest or Apple's page shows a newer one.
+const IOS_KNOWN = 27;
+async function appleGet() { const r = (await L.db('owner_settings?select=value&key=eq.apple_watch').catch(() => []))[0]; let v = r && r.value; try { while (typeof v === 'string') v = JSON.parse(v); } catch (e) {} return Object.assign({ known: IOS_KNOWN, seen: {} }, v || {}, { known: IOS_KNOWN }); }
+async function appleSet(w) { await L.db('owner_settings', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: { key: 'apple_watch', value: w } }); }
+async function iosv(req, res) {   // a guest's iPhone is newer than the steps cover
+  const v = parseInt((req.query && req.query.v) || '', 10); if (!(v > IOS_KNOWN && v < 60)) return res.status(204).end();
+  const w = await appleGet(), now = new Date().toISOString(), k = String(v), e = w.seen[k] || { first: now, n: 0 };
+  e.last = now; e.n = (e.n || 0) + 1; e.g = String((req.query && req.query.g) || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30) || e.g; w.seen[k] = e;
+  await appleSet(w); return res.status(204).end();
+}
+async function applecheck(req, res) {   // weekly (Vercel cron, Mondays): the newest iOS on Apple's own security releases page
+  const w = await appleGet(); let top = 0;
+  try { const r = await fetch('https://support.apple.com/en-us/100100', { headers: { 'User-Agent': 'Mozilla/5.0 Mavis-HQ' } }); const t = await r.text();
+    (t.match(/iOS (\d{2})(?:\.\d+)*/g) || []).forEach(x => { const n = parseInt(x.slice(4), 10); if (n > top && n < 60) top = n; }); } catch (e) {}
+  w.checked = new Date().toISOString(); w.checkOk = top > 0; if (top) w.apple = { v: top, at: w.checked };
+  await appleSet(w); return L.send(res, 200, { ok: true, newest: top || null, known: IOS_KNOWN });
+}
 module.exports = async (req, res) => {
   try {
     const a = String((req.query && req.query.a) || '');
@@ -331,6 +349,8 @@ module.exports = async (req, res) => {
     }
     if (a === 'sub') return await subscribe(req, res);
     if (a === 'gsub') return await gsub(req, res);
+    if (a === 'iosv') return await iosv(req, res);
+    if (a === 'applecheck') return await applecheck(req, res);
     if (a === 'gcode') return await gcode(req, res);
     if (a === 'gstat') return await gstat(req, res);
     if (a === 'gis') return await gis(req, res);

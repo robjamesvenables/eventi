@@ -41,7 +41,7 @@ G.trans = {
       { img: tr('kids'), title: "Kids' party", line: "Games, cake and The Kids' Club", what: "a kids' party", sheet: "Plan your kids' party" },
       { img: tr('18couple'), title: 'Anniversary', line: 'A private table for two', what: 'an anniversary', sheet: 'Plan your anniversary' },
       { img: tr('courtyard'), title: 'Family gathering', line: 'Reunions and get-togethers', what: 'a family gathering', sheet: 'Plan your family gathering' },
-      { title: 'Something else', line: 'Tell us what you have in mind', what: 'an event', sheet: 'Plan your event' }
+      { title: 'Your own idea', line: 'We\'ll make it happen', what: 'an event', sheet: 'Plan your event' }
     ],
     guests: ['Under 20', '20 – 50', '50 – 100', '100 – 300', '300+'] },
   // Open today: the tiles. Tap one for its own page (photo, hours, what's there, offers, ask button).
@@ -116,7 +116,7 @@ G.surabaya = {
       { img: s3('ballroom-wedding'), title: 'Gala dinner', line: 'The Grand Ballroom', what: 'a gala dinner', sheet: 'Plan your gala dinner' },
       { img: '/demo-guest/p-sby-skylounge.jpg', title: 'Birthday dinner', line: 'At the 27th Sky Lounge', what: 'a birthday dinner', sheet: 'Plan your birthday dinner' },
       { img: s3('kids'), title: "Kids' party", line: 'Games, cake and the Kids Club', what: "a kids' party", sheet: "Plan your kids' party" },
-      { title: 'Something else', line: 'Tell us what you have in mind', what: 'an event', sheet: 'Plan your event' }
+      { title: 'Your own idea', line: 'We\'ll make it happen', what: 'an event', sheet: 'Plan your event' }
     ],
     guests: ['Under 20', '20 – 50', '50 – 100', '100 – 300', '300+'] },
   // open: each tile's own page (photo, hours, what's there)

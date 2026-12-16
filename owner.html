@@ -635,12 +635,15 @@ async function deleteClientGo(id){ const d = await api('client_delete', { compan
 function renderClientsKeepFocus(){ const pos=$('csearch').selectionStart; renderClients(); const i=$('csearch'); i.focus(); i.setSelectionRange(pos,pos); }
 // Mavis Support (Robbie 26 Nov): lit = their switch is on, tap to go straight into their app; grey = they've locked it
 function openBtn(c){ if(!svcApp(svcOf(c)) && !(c.superadmins||[]).length) return '<span class="muted" style="font-size:12px">No app</span>'; return c.support ? `<button class="btn sm open-app" onclick="event.stopPropagation();openApp('${c.id}')">Open their app</button>` : `<button class="btn sm open-app off" onclick="event.stopPropagation();toast('${esc(c.name).replace(/'/g,"\\'")} has switched Mavis Support off')" title="Locked by the client">🔒 Locked</button>`; }
+// Opens the client's app in a NEW tab, HQ stays open (Robbie 16 Dec). Membership-only clients open straight on Membership - no Teams flash.
 async function openApp(id){
   const c = clientById(id); toast('Opening ' + (c ? c.name : 'their app') + '…');
+  let w = null; try{ w = window.open('', '_blank'); }catch(e){}   // opened straight away on the tap, so the phone doesn't block it
   const d = await api('support_open', { company_id:id });
-  if(!d.ok){ toast(d.message || 'Could not open their app'); return; }
-  try{ localStorage.setItem('mvSupportIn', d.name || ''); localStorage.removeItem('mvPlan'); localStorage.removeItem('mvFd'); }catch(e){}
-  location.href = '/';
+  if(!d.ok){ try{ w && w.close(); }catch(e){} toast(d.message || 'Could not open their app'); return; }
+  const memOnly = c && !svcOf(c).includes('teams') && svcOf(c).includes('membership');
+  try{ localStorage.setItem('mvSupportIn', d.name || ''); if(memOnly){ localStorage.setItem('mvPlan', 'membership'); localStorage.setItem('mvFd', '0'); } else { localStorage.removeItem('mvPlan'); localStorage.removeItem('mvFd'); } }catch(e){}
+  if(w && !w.closed){ w.location.href = '/'; load().then(() => render()).catch(() => {}); } else location.href = '/';
 }
 async function supportBack(){ const d = await api('support_back'); if(!d.ok){ toast(d.message || 'Please try again'); return; } try{ localStorage.removeItem('mvSupportIn'); }catch(e){} await load(); renderClients(); toast('Back in your own app ✓'); }
 

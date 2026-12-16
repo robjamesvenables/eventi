@@ -320,7 +320,7 @@ module.exports = async (req, res) => {
       const g = require('./_guides').get(String((req.query && req.query.g) || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30));
       if (!g) return L.send(res, 404, { ok: false });
       const pro = g.member ? require('./_prospects').get(g.member) : null;
-      const acts = ((pro && pro.acts) || []).map(x => ({ title: x.title, line: x.line || '', every: x.every, start: x.start || '', end: x.end || '', venue: x.venue || '' }));
+      const acts = (g.noToday ? [] : (pro && pro.acts) || []).map(x => ({ title: x.title, line: x.line || '', every: x.every, start: x.start || '', end: x.end || '', venue: x.venue || '' }));
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
       return L.send(res, 200, Object.assign({ ok: true, acts }, g, { member: undefined }));
     }   // demo keyrings: guest page with the venue's own link preview

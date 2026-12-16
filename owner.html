@@ -123,10 +123,12 @@ tr.click:hover td{background:#F8FAFC}
 .cm-st{width:170px}.cm-act{width:120px;text-align:right}
 .pill.cm-ok{background:#DCFCE7;color:#15803D}.pill.cm-due{background:#FEF3C7;color:#B45309}.pill.cm-od{background:#FEE2E2;color:#B91C1C}
 .cm-h{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--ink3);margin:18px 2px 8px}.cm-h.live{color:#0F766E;margin-top:4px}
-.cm-row.live{background:#0F766E;border-color:#0F766E;color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.28)}.cm-row.live:hover{background:#0D6B64;border-color:#0D6B64}
-.cm-row.live .cm-nm small,.cm-row.live .cm-pr small{color:rgba(255,255,255,.72)}.cm-row.live .svc-tags i{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
-.cm-row.live .btn{background:#fff;border-color:#fff;color:#0F766E}
-.cm-row.test{opacity:.62;background:#F8FAFC}.cm-row.test:hover{opacity:.85;border-color:#CBD5E1}
+/* Live and Paused as two clear sections with a traffic-light dot; every client a plain white card (Robbie 16 Dec: the teal row looked like a banner) */
+.sx-h{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;letter-spacing:-.01em;color:#0F1E2E;margin:22px 2px 12px}
+.sx-h small{font-size:14px;font-weight:700;color:#64748B;margin-left:2px}
+.sx-dot{width:16px;height:16px;border-radius:50%;flex-shrink:0}.sx-dot.g{background:#16A34A;box-shadow:0 0 0 5px rgba(22,163,74,.16)}.sx-dot.a{background:#F59E0B;box-shadow:0 0 0 5px rgba(245,158,11,.18)}
+.sx-sep{height:1px;background:#E2E8F0;margin:22px 0 0}
+.cm-row.live,.cm-row.test{background:#fff;border-color:#E2E8F0;opacity:1}.cm-row.live:hover,.cm-row.test:hover{border-color:var(--teal)}
 .cm-none{font-size:13px;color:var(--ink3);padding:6px 2px 4px}
 .cm-sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#E2E8F0;border-radius:12px;padding:4px;margin-bottom:12px}
 .cm-sw button{border:none;background:none;border-radius:9px;padding:9px;font:700 13px Inter,sans-serif;color:var(--ink3);cursor:pointer}
@@ -600,8 +602,9 @@ function renderClients(){
       <div class="cm-st"><span class="pill ${n.cls}">${n.label}</span></div>
       <div class="cm-act" onclick="event.stopPropagation()">${lv ? (n.btn||'') : ''}</div></div>`; };
       const L = list.filter(cmLive), T = list.filter(c=>!cmLive(c));
-      return `<div class="cm-h live">LIVE CLIENTS · ${L.length}</div>${L.length ? L.map(row).join('') : '<div class="cm-none">No live clients yet.</div>'}
-        ${T.length ? `<div class="cm-h">TEST, DEMO &amp; PAUSED · ${T.length}</div>${T.map(row).join('')}` : ''}`; })()
+      const n2 = k => k + ' client' + (k === 1 ? '' : 's');
+      return `<div class="sx-h"><span class="sx-dot g"></span>Live<small>${n2(L.length)}</small></div>${L.length ? L.map(row).join('') : '<div class="cm-none">No live clients yet.</div>'}
+        ${T.length ? `<div class="sx-sep"></div><div class="sx-h"><span class="sx-dot a"></span>Paused, test &amp; demo<small>${n2(T.length)}</small></div>${T.map(row).join('')}` : ''}`; })()
       : `<div class="card empty" style="text-align:center;padding:30px">${all.length?'Nobody matches that.':'No clients yet - tap <b>+ New client</b> to add your first.'}</div>`}
     ${nInv ? `<div style="text-align:center;margin-top:14px"><button class="cm-all" onclick="go('money')">All invoices (${nInv}) ›</button></div>` : ''}`;
 }

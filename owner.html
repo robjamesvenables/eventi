@@ -107,6 +107,7 @@ tr.click:hover td{background:#F8FAFC}
 .cvv.on .ck{background:#0D9488;border-color:#0D9488}.cvv.on .ck:after{content:'✓';color:#fff;font-size:13px;font-weight:900}
 .cvv b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cvv small{color:#64748B;font-weight:600;font-size:12px;flex:none}
 .row .in{padding:7px 10px;width:auto;max-width:170px;text-align:right}
+.row>span{min-width:0}.row>span .in{min-width:0}   /* nothing pokes past the card edge on a phone (Robbie 16 Dec: Monthly price box) */
 .stepper{display:flex;align-items:center;gap:8px}
 .stepper button{width:30px;height:30px;border-radius:8px;background:#F1F5F9;border:none;font-weight:800;cursor:pointer}
 .billdue{background:#FFF7ED;color:#9A3412;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin:6px 0 2px}
@@ -690,7 +691,7 @@ function openClient(id){
     <div class="db">
       <div class="cm-sw"><button class="${!cmIsTest(c)?'on':''}" onclick="cmSetTest('${c.id}',false)">Real client</button><button class="${cmIsTest(c)?'on t':''}" onclick="cmSetTest('${c.id}',true)">Test / demo</button></div>
       <div class="card" style="padding:14px 16px"><h2>BILLING</h2>
-        <div class="row">Monthly price<span style="display:flex;gap:6px"><select class="in" style="max-width:80px" onchange="saveClient('${c.id}',{currency:this.value})"><option ${c.currency==='IDR'?'selected':''}>IDR</option><option ${c.currency==='USD'?'selected':''}>USD</option></select><input class="in" inputmode="numeric" value="${Number(c.price).toLocaleString('en-US')}" oninput="var d=this.value.replace(/[^0-9]/g,'');this.value=d?Number(d).toLocaleString('en-US'):''" onchange="saveClient('${c.id}',{price:this.value.replace(/[^0-9.]/g,'')})"></span></div>
+        <div class="row">Monthly price<span style="display:flex;gap:6px"><select class="in" style="max-width:80px" onchange="saveClient('${c.id}',{currency:this.value})"><option ${c.currency==='IDR'?'selected':''}>IDR</option><option ${c.currency==='USD'?'selected':''}>USD</option></select><input class="in" style="width:120px" inputmode="numeric" value="${Number(c.price).toLocaleString('en-US')}" oninput="var d=this.value.replace(/[^0-9]/g,'');this.value=d?Number(d).toLocaleString('en-US'):''" onchange="saveClient('${c.id}',{price:this.value.replace(/[^0-9.]/g,'')})"></span></div>
         <div class="row">Venues<div class="stepper"><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)-1}})">−</button><b>${c.venues_paid||1}</b><button onclick="saveClient('${c.id}',{venues_paid:${(c.venues_paid||1)+1}})">+</button></div></div>
         <div class="row">Paid until<input class="in" type="date" style="max-width:170px" value="${c.paid_until||''}" onchange="saveClient('${c.id}',{paid_until:this.value})"></div>
         <div class="row">Status<select class="in" style="max-width:170px" onchange="saveClient('${c.id}',{status:this.value})">${['active','trial','paused'].map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div>
@@ -1030,9 +1031,9 @@ function renderHealth(){
       ${D.notify.length ? D.notify.slice(0,40).map(e=>{ const c=clientById(e.company_id)||{name:'?'}; return `<div class="mini" style="align-items:flex-start"><span class="muted" style="min-width:92px">${new Date(e.created_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><span style="min-width:0"><b>${esc(c.name)}</b> · ${esc(e.message||'')}</span></div>`; }).join('') : '<div class="empty">No notifications sent yet.</div>'}
     </div>
     <div class="card" style="margin-top:16px"><h2>STORAGE (FILES)</h2>
-      ${live.map(c=>{ const p=Math.min(100,Math.round(c.storage_bytes/STORAGE_LIMIT*100)); return `<div class="mini">${avatar(c,26)}<span style="min-width:120px">${esc(c.name)}</span>
+      ${live.map(c=>{ const p=Math.min(100,Math.round(c.storage_bytes/STORAGE_LIMIT*100)); return `<div class="mini">${avatar(c,26)}<span style="min-width:0;flex:0 1 150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</span>
         <div style="flex:1;height:8px;background:#F1F5F9;border-radius:99px;overflow:hidden"><div style="height:100%;width:${Math.max(p,1)}%;background:${p>85?'var(--red)':p>60?'var(--gold)':'var(--teal)'}"></div></div>
-        <span class="muted" style="min-width:110px;text-align:right">${bytes(c.storage_bytes)}</span></div>`; }).join('') || '<div class="empty">No clients yet.</div>'}
+        <span class="muted" style="min-width:64px;text-align:right;white-space:nowrap">${bytes(c.storage_bytes)}</span></div>`; }).join('') || '<div class="empty">No clients yet.</div>'}
     </div>`;
 }
 // ---------- ENQUIRIES (from "Enquire" on Mavis Plus items) ----------

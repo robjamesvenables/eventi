@@ -421,7 +421,7 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
   var bali = function(){ var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour12: false, weekday: 'short', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date()).forEach(function(x){ p[x.type] = x.value; });
     return { hm: (p.hour === '24' ? '00' : p.hour) + ':' + p.minute, wd: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday) }; };
   var mins = function(t){ var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
-  var nice = function(t){ var m = mins(t); if (m == null) return ''; var h = Math.floor(m / 60) % 24, mi = m % 60; return ((h % 12) || 12) + (mi ? ':' + (mi < 10 ? '0' : '') + mi : '') + (h < 12 ? 'am' : 'pm'); };
+  var nice = function(t){ var m = mins(t); if (m == null) return ''; var h = Math.floor(m / 60) % 24, mi = m % 60; if (m % 1440 === 0) return 'midnight'; return ((h % 12) || 12) + (mi ? ':' + (mi < 10 ? '0' : '') + mi : '') + (h < 12 ? 'am' : 'pm'); };
   var openNow = function(x, hm){ var o = mins(x.opens), c = mins(x.closes), n = mins(hm); if (o == null || c == null) return null; return c > o ? (n >= o && n < c) : (n >= o || n < c); };
   var hours = function(x){ return x.opens && x.closes ? nice(x.opens) + ' – ' + nice(x.closes) : ''; };
   var waLink = function(num, text){ return 'https://wa.me/' + String(num || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(text); };
@@ -446,16 +446,17 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
     // An event / activity card (What's on, and inside a place's page)
     var todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());
     var evDate = function(iso){ var t = new Date(iso + 'T12:00:00Z'); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getUTCDay()] + ' ' + t.getUTCDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()]; };
+    var evDay = function(e){ if (!e.end || e.end === e.date) return evDate(e.date); var a = evDate(e.date).split(' '), b = evDate(e.end).split(' '); return a[1] + (a[2] === b[2] ? '' : ' ' + a[2]) + ' – ' + b[1] + ' ' + b[2]; };   // 24 – 25 Dec
     // Event card (Robbie 16 Dec): big photo with a dark banner on it (title, time · place, price), like the members app; then the line, notes and Book
     var evHtml = function(e){ var meta = [e.time, e.where].filter(Boolean).join(' · ');
       var price = e.price ? '<i>' + esc(e.price) + '</i>' : '', tx = '<b>' + esc(e.title) + '</b>' + (meta ? '<p class="evm">' + esc(meta) + '</p>' : '');
       var rest = (e.note && !(e.noteUntil && todayIso > e.noteUntil) ? '<p class="evn">' + esc(e.note) + '</p>' : '') +
-        (e.ask && d.wa ? '<a class="btn wa" href="' + esc(waLink(d.wa, 'Hi! I\'d like to book ' + e.title + (e.date ? ' on ' + evDate(e.date) : '') + ' at ' + d.brand + '.')) + '" target="_blank" rel="noopener">' + svg(IC.wa, 16) + esc(e.ask) + '</a>' : '') +
+        (e.ask && d.wa ? '<a class="btn wa" href="' + esc(waLink(d.wa, 'Hi! I\'d like to book ' + e.title + (e.date ? ' on ' + evDay(e) : '') + ' at ' + d.brand + '.')) + '" target="_blank" rel="noopener">' + svg(IC.wa, 16) + esc(e.ask) + '</a>' : '') +
         (e.book ? '<p class="evk">' + svg(IC.phone, 14) + '<span>' + esc(e.book) + '</span></p>' : '');
       if (!e.img) return '<div class="ev"><div class="evb">' + tx + (e.line ? '<span>' + esc(e.line) + '</span>' : '') + price + rest + '</div></div>';
-      return '<div class="ev evp"><div class="evi" style="background-image:url(\'' + esc(e.img) + '\')' + (/^[a-z0-9% ]{1,20}$/i.test(e.pos || '') ? ';background-position:' + e.pos : '') + '">' + (e.date ? '<em>' + esc(e.date === todayIso ? 'Today' : evDate(e.date)) + '</em>' : '') +
+      return '<div class="ev evp"><div class="evi" style="background-image:url(\'' + esc(e.img) + '\')' + (/^[a-z0-9% ]{1,20}$/i.test(e.pos || '') ? ';background-position:' + e.pos : '') + '">' + (e.date ? '<em>' + esc(e.date <= todayIso && todayIso <= (e.end || e.date) ? 'Today' : evDay(e)) + '</em>' : '') +
         '<div class="evo">' + tx + price + '</div></div>' + ((e.line || rest) ? '<div class="evb">' + (e.line ? '<span>' + esc(e.line) + '</span>' : '') + rest + '</div>' : '') + '</div>'; };
-    var evs = (d.events || []).map(function(e, i){ return { e: e, i: i }; }).filter(function(x){ return !x.e.date || x.e.date >= todayIso; });
+    var evs = (d.events || []).map(function(e, i){ return { e: e, i: i }; }).filter(function(){ return true; });   // no expiry (Robbie 16 Dec): an event stays until the hotel asks us to take it down
     if (!d.nokey) h += '<div class="key"><span class="ic">' + svg(IC.key, 20) + '</span><div><b>Got a member keyring?</b><span>Scan it to open your card and perks</span></div><button id="scan">Scan</button></div>';
     // Photo tiles: one tap to a place, a section or WhatsApp
     if ((d.tiles || []).length) h += '<div class="pt">' + d.tiles.map(function(x, i){ return '<button class="ptt" data-go="' + esc(x.go || '') + '" style="background-image:url(\'' + esc(x.img) + '\')"><span>' + svg(IC[x.ic] || IC.chev, 22) + '<b>' + esc(x.label) + '</b></span></button>'; }).join('') + '</div>';
@@ -767,7 +768,8 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
       if (!(wxOld && Date.now() - (wxOld.t || 0) < 6 * 3600e3 && wxDraw(wxOld.w)) && wxEl) wxEl.innerHTML = '<div class="wa wa0"></div>';   // keeps the space until the live reading lands
       fetch('https://api.open-meteo.com/v1/forecast?latitude=' + d.geo.lat + '&longitude=' + d.geo.lon + '&current=temperature_2m,weather_code,is_day&daily=sunset&timezone=' + encodeURIComponent(TZ) + '&forecast_days=1')
         .then(function(r){ return r.json(); }).then(function(w){ if (wxDraw(w)) { try { localStorage.setItem(wxKey, JSON.stringify({ t: Date.now(), w: w })); } catch (e) {} } else { var e2 = document.getElementById('wx'); if (e2 && e2.querySelector('.wa0')) e2.innerHTML = ''; } })
-        .catch(function(){ var e2 = document.getElementById('wx'); if (e2 && e2.querySelector('.wa0')) e2.innerHTML = ''; }); }
+        .catch(function(){ var e2 = document.getElementById('wx'); if (e2 && e2.querySelector('.wa0')) e2.innerHTML = ''; });
+      setTimeout(function(){ var e2 = document.getElementById('wx'); if (e2 && e2.querySelector('.wa0')) e2.innerHTML = ''; }, 8000); }   // no answer from the weather in 8s: no empty box left behind (16 Dec)
   }).catch(function(){ root.innerHTML = '<div class="msg">Couldn\'t load the guide. Check your connection and try again.</div>'; });
 
   // ── Scan a member keyring ──

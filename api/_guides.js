@@ -103,9 +103,9 @@ G.surabaya = {
   ],
   events: [
     { img: s2('fireworks'), title: 'Fireworks Party & BBQ Dinner', line: 'Count down to midnight with DJ Katty Butterfly', date: '2026-12-31', time: '8pm – 1am', where: '28th Sky Beach Club', price: 'IDR 999,000++ per person', ask: 'Book on WhatsApp' },
-    { img: s2('takehome'), pos: 'center top', title: 'Christmas Dinner & Brunch', line: 'Christmas Eve dinner, Christmas Day brunch and dinner', date: '2026-12-24', time: '6 – 9pm', where: 'Grand Restaurant', price: 'IDR 588,000++ per person', note: 'Early bird 30% off until 10 December', noteUntil: '2026-12-10', ask: 'Book on WhatsApp' },
+    { img: s2('takehome'), pos: 'center top', title: 'Christmas Dinner & Brunch', line: 'Christmas Eve dinner, Christmas Day brunch and dinner', date: '2026-12-24', time: '6 – 9pm', where: 'Grand Restaurant', price: 'IDR 588,000++ per person', ask: 'Book on WhatsApp' },
     { img: s2('cocktail-centre'), pos: 'center top', title: 'Christmas Dinner at the Sky Beach Club', line: 'Indoors on the 27th level', date: '2026-12-25', time: 'From 6pm', where: '28th Sky Beach Club', price: 'From IDR 488,000++ per person', ask: 'Book on WhatsApp' },
-    { img: s2('nye-table'), title: "The New Year's Table", line: 'Buffet, seafood, carvery and the countdown', date: '2026-12-31', time: '7pm – midnight', where: 'Grand Restaurant', price: 'IDR 628,000++ per person', note: '20% off when you book by 30 November', noteUntil: '2026-11-30', ask: 'Book on WhatsApp' },
+    { img: s2('nye-table'), title: "The New Year's Table", line: 'Buffet, seafood, carvery and the countdown', date: '2026-12-31', time: '7pm – midnight', where: 'Grand Restaurant', price: 'IDR 628,000++ per person', ask: 'Book on WhatsApp' },
     { img: s2('gift-lunch'), pos: 'center 65%', title: 'Christmas Gift Exchange Lunch', line: 'A festive lunch with a gift exchange', where: 'Grand Restaurant', price: 'IDR 488,000++ per person · buy 1 get 1 free', ask: 'Book on WhatsApp' }
   ],
   plan: { label: 'Plan an event with us', wa: '',

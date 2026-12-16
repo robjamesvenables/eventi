@@ -94,12 +94,12 @@ G.surabaya = {
   floors: [
     { lv: '28', title: '28th Sky Beach Club', line: 'Infinity pool · sunbeds · sunset bar' },
     { lv: '27', title: 'The 27th Sky Lounge & Bistro', line: 'Sky dining over the city' },
-    { lv: '8', title: 'The Spa · Sauna & steam · Gym', line: 'Treatments, steam room, sauna, jacuzzi, fitness' },
+    { lv: '8', title: 'The Spa · Sauna & steam · Gym', line: 'Spa, sauna, steam, jacuzzi, gym' },
     { lv: '7', title: 'Beauty Salon', line: 'Irwan Team Hair Design' },
     { lv: '6', title: 'Grand & Iconic Ballrooms', line: 'Weddings and celebrations' },
     { lv: '2–5', title: 'Boardrooms', line: 'Meetings and private events' },
     { lv: '1', title: 'Grand Restaurant', line: 'Breakfast and international buffet' },
-    { lv: 'G', title: 'Lobby · The Lounge · Kids Club', line: 'Coffee, afternoon tea · walk to Trans Icon Mall' }
+    { lv: 'G', title: 'Lobby · The Lounge · Kids Club', line: 'Coffee and afternoon tea' }
   ],
   events: [
     { img: s2('fireworks'), title: 'Fireworks Party & BBQ Dinner', line: 'Count down to midnight with DJ Katty Butterfly', date: '2026-12-31', time: '8pm – 1am', where: '28th Sky Beach Club', price: 'IDR 999,000++ per person', ask: 'Book on WhatsApp' },

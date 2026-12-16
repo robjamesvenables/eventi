@@ -111,11 +111,11 @@ G.surabaya = {
   plan: { label: 'Plan an event with us', wa: '',
     hero: { img: s2('wedding-aisle'), tag: 'Weddings', title: 'Your wedding at The Trans', line: 'From intimate ceremonies to the Grand Ballroom', btn: 'Talk to our wedding team', what: 'a wedding', sheet: 'Plan your wedding' },
     kinds: [
-      { img: s3('boardroom'), title: 'Corporate & meetings', line: 'Boardrooms on levels 2 to 5', what: 'a corporate event', sheet: 'Plan your corporate event' },
-      { img: s3('iconic-ballroom'), title: 'Celebrations', line: 'The Iconic Ballroom, skyline views', what: 'a celebration', sheet: 'Plan your celebration' },
+      { img: s3('boardroom'), title: 'Corporate & meetings', line: 'Levels 2 to 5', what: 'a corporate event', sheet: 'Plan your corporate event' },
+      { img: s3('iconic-ballroom'), title: 'Celebrations', line: 'The Iconic Ballroom', what: 'a celebration', sheet: 'Plan your celebration' },
       { img: s3('ballroom-wedding'), title: 'Gala dinner', line: 'The Grand Ballroom', what: 'a gala dinner', sheet: 'Plan your gala dinner' },
-      { img: '/demo-guest/p-sby-skylounge.jpg', title: 'Birthday dinner', line: 'At the 27th Sky Lounge', what: 'a birthday dinner', sheet: 'Plan your birthday dinner' },
-      { img: s3('kids'), title: "Kids' party", line: 'Games, cake and the Kids Club', what: "a kids' party", sheet: "Plan your kids' party" },
+      { img: '/demo-guest/p-sby-skylounge.jpg', title: 'Birthday dinner', line: '27th Sky Lounge', what: 'a birthday dinner', sheet: 'Plan your birthday dinner' },
+      { img: s3('kids'), title: "Kids' party", line: 'Games and cake', what: "a kids' party", sheet: "Plan your kids' party" },
       { title: 'Your own idea', line: 'We\'ll make it happen', what: 'an event', sheet: 'Plan your event' }
     ],
     guests: ['Under 20', '20 – 50', '50 – 100', '100 – 300', '300+'] },

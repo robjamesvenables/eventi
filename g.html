@@ -289,6 +289,7 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
 .fl div{min-width:0}.fl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* floor rows always one line (Robbie 16 Dec) */
 .evp .evb>span{color:#1C1C1E;font-weight:700}   /* event line bold and dark, easier to read */
 .offers{scroll-padding:0 16px}   /* first offer keeps its gap from the screen edge (Robbie 16 Dec) */
+.wx .wa0{height:76px}   /* weather space held while it loads */
 </style></head><body>
 <div id="root"><div class="msg">Loading…</div></div>
 <div class="dt" id="dt"></div>
@@ -741,13 +742,19 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
       rain: '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 15H7.5a4.5 4.5 0 0 1-.4-9 5.5 5.5 0 0 1 10.6 1.2A3.9 3.9 0 0 1 17.5 15z" fill="#E2E8F0" stroke="#E2E8F0" stroke-width="1.2"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5" stroke="#60A5FA" stroke-width="2"/></svg>',
       storm: '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 14H7.5a4.5 4.5 0 0 1-.4-9 5.5 5.5 0 0 1 10.6 1.2A3.9 3.9 0 0 1 17.5 14z" fill="#CBD5E1" stroke="#CBD5E1" stroke-width="1.2"/><path d="M13 15l-3 4h3l-2 3.5" stroke="#FBBF24" stroke-width="2"/></svg>',
       set: '<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke-linecap="round"><path d="M6.5 17a5.5 5.5 0 0 1 11 0z" fill="#F97316" stroke="#F97316" stroke-width="1"/><path d="M12 6.5v2.5M5.3 9.3l1.6 1.6M18.7 9.3l-1.6 1.6M2.5 14h2M19.5 14h2" stroke="#FDBA74" stroke-width="2"/><path d="M2 20h20" stroke="#FDBA74" stroke-width="2"/></svg>' };
-    if (d.geo) fetch('https://api.open-meteo.com/v1/forecast?latitude=' + d.geo.lat + '&longitude=' + d.geo.lon + '&current=temperature_2m,weather_code,is_day&daily=sunset&timezone=' + encodeURIComponent(TZ) + '&forecast_days=1')
-      .then(function(r){ return r.json(); }).then(function(w){ var c = w.current || {}, k = +c.weather_code, day = c.is_day !== 0, out = '';
-        if (c.temperature_2m == null) return;
-        var wx = k >= 95 ? ['storm', 'Storms'] : k >= 80 ? ['rain', 'Showers'] : k >= 51 ? ['rain', 'Rain'] : k >= 45 ? ['fog', 'Foggy'] : k >= 3 ? ['cloud', 'Cloudy'] : k >= 1 ? [day ? 'part' : 'partn', 'Partly cloudy'] : [day ? 'sun' : 'moon', day ? 'Sunny' : 'Clear'];
+    // Weather shows straight away (Robbie 16 Dec): the last reading saved on this phone draws at once, the live one replaces it a moment later; first visit keeps the space so nothing jumps
+    var wxDraw = function(w){ var c = w.current || {}, k = +c.weather_code, day = c.is_day !== 0, out = '';
+        if (c.temperature_2m == null) return false;
+        var wx = k >= 95 ? ['storm'] : k >= 51 ? ['rain'] : k >= 45 ? ['fog'] : k >= 3 ? ['cloud'] : k >= 1 ? [day ? 'part' : 'partn'] : [day ? 'sun' : 'moon'];
         out += '<div>' + WXI[wx[0]] + '<div><b>' + Math.round(c.temperature_2m) + '°</b><small>Right now</small></div></div>';   // no weather words - 'Rain' felt negative (Robbie 16 Dec); the icon still shows the weather
         var ss = w.daily && w.daily.sunset && w.daily.sunset[0]; if (ss) out += '<i></i><div class="ws">' + WXI.set + '<div><b>' + nice(ss.slice(11, 16)) + '</b><small>Sunset</small></div></div>';
-        var el = document.getElementById('wx'); if (el) el.innerHTML = '<div class="wa">' + out + '</div>'; }).catch(function(){});
+        var el = document.getElementById('wx'); if (el) el.innerHTML = '<div class="wa">' + out + '</div>'; return true; };
+    if (d.geo) { var wxKey = 'mvwx:' + slug, wxEl = document.getElementById('wx'), wxOld = null;
+      try { wxOld = JSON.parse(localStorage.getItem(wxKey) || 'null'); } catch (e) {}
+      if (!(wxOld && Date.now() - (wxOld.t || 0) < 6 * 3600e3 && wxDraw(wxOld.w)) && wxEl) wxEl.innerHTML = '<div class="wa wa0"></div>';   // keeps the space until the live reading lands
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + d.geo.lat + '&longitude=' + d.geo.lon + '&current=temperature_2m,weather_code,is_day&daily=sunset&timezone=' + encodeURIComponent(TZ) + '&forecast_days=1')
+        .then(function(r){ return r.json(); }).then(function(w){ if (wxDraw(w)) { try { localStorage.setItem(wxKey, JSON.stringify({ t: Date.now(), w: w })); } catch (e) {} } else { var e2 = document.getElementById('wx'); if (e2 && e2.querySelector('.wa0')) e2.innerHTML = ''; } })
+        .catch(function(){ var e2 = document.getElementById('wx'); if (e2 && e2.querySelector('.wa0')) e2.innerHTML = ''; }); }
   }).catch(function(){ root.innerHTML = '<div class="msg">Couldn\'t load the guide. Check your connection and try again.</div>'; });
 
   // ── Scan a member keyring ──

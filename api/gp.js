@@ -324,10 +324,12 @@ async function iosv(req, res) {   // a guest's iPhone is newer than the steps co
 }
 async function applecheck(req, res) {   // weekly (Vercel cron, Mondays): the newest iOS on Apple's own security releases page
   const w = await appleGet(); let top = 0;
-  try { const r = await fetch('https://support.apple.com/en-us/100100', { headers: { 'User-Agent': 'Mozilla/5.0 Mavis-HQ' } }); const t = await r.text();
-    (t.match(/iOS (\d{2})(?:\.\d+)*/g) || []).forEach(x => { const n = parseInt(x.slice(4), 10); if (n > top && n < 60) top = n; }); } catch (e) {}
+  let st = 0, len = 0;
+  try { const r = await fetch('https://support.apple.com/en-us/100100', { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15', 'Accept': 'text/html', 'Accept-Language': 'en-US,en;q=0.9' } });
+    st = r.status; const t = await r.text(); len = t.length; const re = /iOS(?:\s|&nbsp;|&#160;|\u00a0)+(\d{2})(?:\.\d+)*/g; let m;
+    while ((m = re.exec(t))) { const n = parseInt(m[1], 10); if (n > top && n < 60) top = n; } } catch (e) {}
   w.checked = new Date().toISOString(); w.checkOk = top > 0; if (top) w.apple = { v: top, at: w.checked };
-  await appleSet(w); return L.send(res, 200, { ok: true, newest: top || null, known: IOS_KNOWN });
+  await appleSet(w); return L.send(res, 200, { ok: true, newest: top || null, known: IOS_KNOWN, page: st, size: len });
 }
 module.exports = async (req, res) => {
   try {

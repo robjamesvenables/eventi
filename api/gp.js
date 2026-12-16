@@ -322,7 +322,8 @@ module.exports = async (req, res) => {
       const pro = g.member ? require('./_prospects').get(g.member) : null;
       const acts = (g.noToday ? [] : (pro && pro.acts) || []).map(x => ({ title: x.title, line: x.line || '', every: x.every, start: x.start || '', end: x.end || '', venue: x.venue || '' }));
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300');
-      return L.send(res, 200, Object.assign({ ok: true, acts }, g, { member: undefined }));
+      const rm = g.rooms && pro && (pro.ourRooms || []).length ? { rooms: pro.ourRooms.map(r => ({ name: r.name, line: r.line || '', img: r.img, imgs: r.imgs || [], benefits: r.benefits || [], details: r.details || [] })), roomsTitle: pro.roomsTitle || 'Rooms & Suites', stay: pro.stay || '' } : { rooms: undefined };   // Rooms & Suites from the members app, so both always match
+      return L.send(res, 200, Object.assign({ ok: true, acts }, g, rm, { member: undefined }));
     }   // demo keyrings: guest page with the venue's own link preview
     if (a === 'demo') {   // the Mavis demo company dressed as a sales prospect (only demo content that is already public on its sample keyring)
       const sd = require('./_prospects').seed(String((req.query && req.query.as) || '').replace(/[^a-z]/g, ''), String((req.query && req.query.d) || '').replace(/[^0-9-]/g, '').slice(0, 10) || new Date().toISOString().slice(0, 10));

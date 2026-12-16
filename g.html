@@ -339,8 +339,10 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
       '</div>' +
       '<div class="mvg-arr ' + at + '"><span class="mvg-here">Tap ' + here + '</span><svg width="56" height="92" viewBox="0 0 56 92"><path d="M28 4v74M8 58l20 24 20-24" fill="none" stroke="#FF6B00" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
     var de = document.documentElement, ov0 = de.style.overflow;
-    var close = function(){ o.remove(); de.classList.remove('mvg-on'); de.style.overflow = ov0; };
-    o.querySelector('.mvg-x').onclick = close;
+    var close = function(){ if (!o.parentNode) return; o.remove(); de.classList.remove('mvg-on'); de.style.overflow = ov0; window.removeEventListener('popstate', close); };
+    try { history.pushState({ mvg: 1 }, ''); } catch (e) {}   // phone back button closes the picture guide, never leaves the guide (16 Dec)
+    window.addEventListener('popstate', close);
+    o.querySelector('.mvg-x').onclick = function(){ close(); try { if (history.state && history.state.mvg) history.back(); } catch (e) {} };
     try { window.scrollTo(0, 0); } catch (e) {}   // back to the top so Safari shows its full bottom bar (it hides the buttons while scrolling)
     de.classList.add('mvg-on'); de.style.overflow = 'hidden';   // page can't scroll (bar stays big) and the WhatsApp button is hidden so nothing sits between the arrow and Safari's button
     document.body.appendChild(o);
@@ -579,6 +581,7 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
         var VAPID = 'BGfKLEwZ6ZDqoozMUz2jqNJonJni6l-sA2FU8yHkUAm5FnnwHb44ZGBlEolJXr4QSZospqPa1_z-N2dMjTtKCJc';
         var b64u = function(x){ var p = '='.repeat((4 - x.length % 4) % 4), b = atob((x + p).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
         var pk = 'mvgpush:' + slug, pushOn = false; try { pushOn = localStorage.getItem(pk) === '1' && canPush && Notification.permission === 'granted'; } catch (e) {}
+        if (!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone)) return;   // alerts only once the guide is saved to the phone (Robbie 16 Dec): save first, then alerts
         var ft = root.querySelector('.foot'); if (!ft || document.getElementById('mvalert')) return;
         var al = document.createElement('button'); al.type = 'button'; al.id = 'mvalert'; al.className = 'svrow' + (pushOn ? ' done' : '');
         al.innerHTML = '<i>' + svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>', 18) + '</i><span><b>Phone alerts</b><small>' + (pushOn ? 'On. Your phone buzzes when something\'s on' : 'Your phone buzzes when something\'s on') + '</small></span><em>' + (pushOn ? 'Turn off' : 'Turn on') + '</em>';

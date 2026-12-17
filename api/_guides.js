@@ -134,8 +134,8 @@ G.surabaya = {
   ],
   offersTitle: 'Stay & Leisure Offers',   // Robbie 17 Dec
   offers: [
-    { img: '/demo-guest/p-sby-holiday.jpg?v=3', title: 'Holiday at Trans', line: "Family stay with breakfast, Sky Beach Club and kids' activities", price: 'From IDR 1,888,000++ / night',
-      page: { img: '/demo-guest/p-sby-holiday-wide.jpg', line: 'Per room, per night. Book and stay 19 Dec 2026 – 16 Jan 2027.',
+    { img: '/demo-guest/p-sby-holiday-fam.jpg', title: 'Holiday at Trans', line: "Family stay with breakfast, Sky Beach Club and kids' activities", price: 'From IDR 1,888,000++ / night',
+      page: { img: '/demo-guest/p-sby-holiday-fam-wide.jpg', line: 'Per room, per night. Book and stay 19 Dec 2026 – 16 Jan 2027.',
         incl: ['Buffet breakfast for 2 adults + 2 kids at Grand Restaurant', 'Sky Beach Club: pool, a free coconut and truffle fries', '20-minute head and shoulder massage for 2', 'Festive kids activities: bouncy castle, arcade games, magic clown, animal mask making'],
         details: [['20% off', ['With Allo Paylater, Bank Mega Credit Card and Mega Syariah Card']], ['Good to know', ['Terms and conditions apply']]] } },   // from their poster (17 Dec)   // poster 17 Dec: booking & stay 19 Dec 2026 - 16 Jan 2027 (New Year Stay waits: 1 or 2 nights?)
     { img: '/demo-guest/p-sby-newyear.jpg', title: 'New Year Stay', line: "2 nights with New Year's Eve dinner and breakfast for 2", price: 'IDR 4,128,000++ / 2 nights',

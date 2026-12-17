@@ -169,6 +169,7 @@ P.transsby = {
       { name: 'Executive Room', line: 'Elevated comfort with corner views and enhanced natural light', photos: ph('executive', 8), benefits: [ADP, VIEW], details: det({}) },
       { name: 'Club Premier Room', line: 'Where elevated comfort meets exclusive privileges', photos: ph('clubpremier', 10), benefits: [ADP, CLUB], details: det({}) },
       { name: 'Executive Club Room', line: 'Enhanced space and views with exclusive Club privileges', photos: ph('execclub', 10), benefits: [ADP, VIEW, CLUB], details: det({}) },
+      { name: 'Celebrity Suite', line: 'A statement of luxury with space, privacy, and prestige', photos: ph('celebrity', 9), benefits: [ADP, VIEW, CLUB], details: det({ connect: 1 }) },   // added to their website Dec 2026 (Robbie 17 Dec)
       { name: 'Presidential Suite', line: 'An iconic expression of luxury at its finest', photos: ['presidential'], benefits: [ADP, VIEW, 'Club Lounge access'], details: det({ connect: 1 }) }
     ].map(r => Object.assign(r, { img: '/demo-guest/p-sbyr-' + r.photos[0] + '.jpg', imgs: r.photos.map(n => ({ img: '/demo-guest/p-sbyr-' + n + '.jpg', th: '/demo-guest/p-sbyr-t-' + n + '.jpg' })) }));
   })(),

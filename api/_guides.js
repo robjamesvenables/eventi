@@ -132,7 +132,9 @@ G.surabaya = {
     { know: ['By Irwan Team Hair Design', 'Please book ahead'], find: { where: 'Level 6', how: 'Take the lift from the lobby to level 6' }, name: 'Beauty Salon', img: s3('salon'), opens: '10:00', closes: '22:00', title: 'Beauty Salon', line: "With Irwan Team Hair Design, Jakarta's pioneering salon", ask: 'Book an appointment' },
     { know: ['Free for hotel guests'], find: { where: 'Level 6', how: 'Take the lift from the lobby to level 6' }, name: 'Kids Club', img: s3('kids'), opens: '08:00', closes: '20:00', title: 'Kids Club', line: 'Creativity and adventure in every moment' }
   ],
+  offersTitle: 'Stay & Leisure Offers',   // Robbie 17 Dec
   offers: [
+    { img: '/demo-guest/p-sby-holiday.jpg', title: 'Holiday at Trans', price: 'From IDR 1,888,000++ / night' },   // poster 17 Dec: booking & stay 19 Dec 2026 - 16 Jan 2027 (New Year Stay waits: 1 or 2 nights?)
     { img: s2('hampers'), title: 'Festive hampers', line: 'Cookies, chocolates and coffee in a Trans gift box' }   /* '20% off until 10 December' ended (16 Dec) */,
     { img: s2('takehome'), title: 'A Feast to Take Home', line: 'Christmas dishes for your own table', price: 'From IDR 388,000++' }
   ],

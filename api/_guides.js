@@ -107,7 +107,7 @@ G.surabaya = {
     { img: s2('takehome'), pos: 'center top', title: 'Christmas Dinner & Brunch', line: 'Christmas Eve dinner, Christmas Day brunch and dinner', date: '2026-12-24', time: '6 – 9pm', where: 'Grand Restaurant', price: 'IDR 588,000++ per person', ask: 'Book on WhatsApp' },
     { img: s2('cocktail-centre'), pos: 'center top', title: 'Christmas Dinner at the Sky Beach Club', line: 'Indoors on the 27th level', date: '2026-12-25', time: 'From 6pm', where: 'Sky Beach Club - 27th level', price: 'From IDR 488,000++ per person', ask: 'Book on WhatsApp' },
     { img: s2('nye-table'), title: "The New Year's Table", line: 'Buffet, seafood, carvery and the countdown', date: '2026-12-31', time: '7pm – midnight', where: 'Grand Restaurant', price: 'IDR 628,000++ per person', ask: 'Book on WhatsApp' },
-    { img: s2('gift-lunch'), pos: 'center 65%', title: 'Christmas Gift Exchange Lunch', line: 'A festive lunch with a gift exchange', where: 'Grand Restaurant', price: 'IDR 488,000++ per person · buy 1 get 1 free', ask: 'Book on WhatsApp' }
+    { img: '/demo-guest/p-sby2-gift-lunch2.jpg', fit: 'top', title: 'Christmas Gift Exchange Lunch', line: 'A festive lunch with a gift exchange', where: 'Grand Restaurant', price: 'IDR 488,000++ per person · buy 1 get 1 free', ask: 'Book on WhatsApp' }
   ],
   plan: { label: 'Plan an event with us', wa: '',
     hero: { img: '/demo-guest/p-sby-wedding.jpg', tag: 'Weddings', title: 'Your wedding at The Trans', line: 'From intimate ceremonies to the Grand Ballroom', btn: 'Talk to our wedding team', what: 'a wedding', sheet: 'Plan your wedding' },

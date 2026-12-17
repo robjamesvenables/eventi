@@ -91,15 +91,15 @@ G.surabaya = {
     { label: "What's on", ic: 'cal', img: s2('fireworks'), go: '#whatson' }, { label: 'Snow World', ic: 'snow', img: s3('snowworld'), go: '#nearby' }, { label: 'Ask us', ic: 'chat', img: s3('lounge-stair'), go: 'wa' }
   ],
   // floors: the lift panel (demo levels)
-  floors: [
-    { lv: '28', title: '28th Sky Beach Club', line: 'Infinity pool · sunbeds · sunset bar' },
-    { lv: '27', title: 'The 27th Sky Lounge & Bistro', line: 'Sky dining over the city' },
-    { lv: '8', title: 'The Spa · Sauna & steam · Gym', line: 'Spa, sauna, steam, jacuzzi, gym' },
-    { lv: '7', title: 'Beauty Salon', line: 'Irwan Team Hair Design' },
-    { lv: '6', title: 'Grand & Iconic Ballrooms', line: 'Weddings and celebrations' },
-    { lv: '2–5', title: 'Boardrooms', line: 'Meetings and private events' },
-    { lv: '1', title: 'Grand Restaurant', line: 'Breakfast and international buffet' },
-    { lv: 'G', title: 'Lobby · The Lounge · Kids Club', line: 'Coffee and afternoon tea' }
+  floors: [   // Trans wording, as given (Robbie 17 Dec)
+    { lv: '28', title: 'Sky Beach Club - 28th level', line: 'Infinity Pool · Sunbeds · Sunset Bar' },
+    { lv: '27', title: 'Sky Beach Club - 27th level', line: 'Sky dining over the city' },
+    { lv: '6', title: 'The Wellness', line: 'The Spa · Beauty Salon · Kids\u00a0Club\nFitness & Movement Zone · Wet\u00a0Relaxation\u00a0Area' },
+    { lv: '5', title: 'Boardrooms', line: 'Meetings and Private Events' },
+    { lv: '3', title: 'Grand Ballroom', line: 'Weddings and Gala Dinners' },
+    { lv: '2', title: 'Iconic Ballroom & Boardrooms', line: 'Private Celebrations and Exclusive Gatherings' },
+    { lv: '1', title: 'Grand Restaurant', line: 'Breakfast and International Buffet' },
+    { lv: 'G', title: 'The Lounge', line: 'Coffee, Light Bites and Refreshments' }
   ],
   events: [
     { img: s2('fireworks'), title: 'Fireworks Party & BBQ Dinner', line: 'Count down to midnight with DJ Katty Butterfly', date: '2026-12-31', time: '8pm – 1am', where: '28th Sky Beach Club', price: 'IDR 999,000++ per person', ask: 'Book on WhatsApp' },
@@ -111,7 +111,7 @@ G.surabaya = {
   plan: { label: 'Plan an event with us', wa: '',
     hero: { img: s2('wedding-aisle'), tag: 'Weddings', title: 'Your wedding at The Trans', line: 'From intimate ceremonies to the Grand Ballroom', btn: 'Talk to our wedding team', what: 'a wedding', sheet: 'Plan your wedding' },
     kinds: [
-      { img: s3('boardroom'), title: 'Corporate & meetings', line: 'Levels 2 to 5', what: 'a corporate event', sheet: 'Plan your corporate event' },
+      { img: s3('boardroom'), title: 'Corporate & meetings', line: 'Levels 2 and 5', what: 'a corporate event', sheet: 'Plan your corporate event' },
       { img: s3('iconic-ballroom'), title: 'Celebrations', line: 'The Iconic Ballroom', what: 'a celebration', sheet: 'Plan your celebration' },
       { img: s3('ballroom-wedding'), title: 'Gala dinner', line: 'The Grand Ballroom', what: 'a gala dinner', sheet: 'Plan your gala dinner' },
       { img: '/demo-guest/p-sby-skylounge.jpg', title: 'Birthday dinner', line: '27th Sky Lounge', what: 'a birthday dinner', sheet: 'Plan your birthday dinner' },
@@ -125,11 +125,11 @@ G.surabaya = {
     { find: { where: 'Level 27', how: 'Take the lift from the lobby to level 27' }, name: 'Sky Lounge', img: '/demo-guest/p-sby-skylounge.jpg', opens: '12:00', closes: '00:00', title: 'The 27th Sky Lounge & Bistro', line: 'Crafted cuisine and refined conversations above the Surabaya skyline', ask: 'Book a table' },
     { photos: [s2('grand-resto'), s2('resto-window'), s2('breakfast'), s2('indo-dishes'), s2('chinese-fish'), s2('xmas-grand')], know: ['Breakfast buffet daily, 6–10am', 'Kids 6 and under eat breakfast free'], find: { where: 'Level 1', how: 'Take the lift from the lobby to level 1' }, name: 'Grand Restaurant', img: s3('grand-chandelier'), title: 'Grand Restaurant', line: 'International and Asian cuisine, inspired by the seasons', ask: 'Book a table' },
     { photos: [s3('lounge-bar'), s3('lounge-stair'), s2('hightea'), s2('tea-close'), s2('coffee'), '/demo-guest/p-sby-lounge.jpg'], find: { where: 'Ground floor', how: 'By the lobby' }, name: 'The Lounge', img: s3('lounge'), title: 'The Lounge', line: 'Artisanal coffee, light bites and curated refreshments at the heart of the hotel' },
-    { know: ['Please book ahead', "Couple's treatment room", 'Aromatherapy, scrubs, facials, reflexology and nails'], find: { where: 'Level 8', how: 'Take the lift from the lobby to level 8' }, name: 'Spa', img: s3('spa'), opens: '10:00', closes: '22:00', title: 'The Spa', line: "Rejuvenating treatments to relax, unwind and restore balance", link: { label: 'See treatments', url: 'https://online.fliphtml5.com/TLHSurabaya/The-SPA-Booklet/' }, ask: 'Book a treatment' },
-    { know: ['Steam room, sauna and jacuzzi'], find: { where: 'Level 8', how: 'Take the lift from the lobby to level 8' }, name: 'Sauna & steam', img: s3('wet'), opens: '06:00', closes: '22:00', title: 'Wet Relaxation Areas', line: 'Slow down, release tension and reset your senses' },
-    { know: ['Technogym equipment', 'Views over the city'], find: { where: 'Level 8', how: 'Take the lift from the lobby to level 8' }, name: 'Gym', img: s3('gym'), opens: '06:00', closes: '22:00', title: 'Fitness & Movement Zone', line: 'Strength training, Pilates, yoga and mobility, with views over the city' },
-    { know: ['By Irwan Team Hair Design', 'Please book ahead'], find: { where: 'Level 7', how: 'Take the lift from the lobby to level 7' }, name: 'Beauty Salon', img: s3('salon'), opens: '10:00', closes: '22:00', title: 'Beauty Salon', line: "With Irwan Team Hair Design, Jakarta's pioneering salon", ask: 'Book an appointment' },
-    { know: ['Free for hotel guests'], find: { where: 'Ground floor', how: 'By the lobby' }, name: 'Kids Club', img: s3('kids'), opens: '08:00', closes: '20:00', title: 'Kids Club', line: 'Creativity and adventure in every moment' }
+    { know: ['Please book ahead', "Couple's treatment room", 'Aromatherapy, scrubs, facials, reflexology and nails'], find: { where: 'Level 6', how: 'Take the lift from the lobby to level 6' }, name: 'Spa', img: s3('spa'), opens: '10:00', closes: '22:00', title: 'The Spa', line: "Rejuvenating treatments to relax, unwind and restore balance", link: { label: 'See treatments', url: 'https://online.fliphtml5.com/TLHSurabaya/The-SPA-Booklet/' }, ask: 'Book a treatment' },
+    { know: ['Steam room, sauna and jacuzzi'], find: { where: 'Level 6', how: 'Take the lift from the lobby to level 6' }, name: 'Sauna & steam', img: s3('wet'), opens: '06:00', closes: '22:00', title: 'Wet Relaxation Areas', line: 'Slow down, release tension and reset your senses' },
+    { know: ['Technogym equipment', 'Views over the city'], find: { where: 'Level 6', how: 'Take the lift from the lobby to level 6' }, name: 'Gym', img: s3('gym'), opens: '06:00', closes: '22:00', title: 'Fitness & Movement Zone', line: 'Strength training, Pilates, yoga and mobility, with views over the city' },
+    { know: ['By Irwan Team Hair Design', 'Please book ahead'], find: { where: 'Level 6', how: 'Take the lift from the lobby to level 6' }, name: 'Beauty Salon', img: s3('salon'), opens: '10:00', closes: '22:00', title: 'Beauty Salon', line: "With Irwan Team Hair Design, Jakarta's pioneering salon", ask: 'Book an appointment' },
+    { know: ['Free for hotel guests'], find: { where: 'Level 6', how: 'Take the lift from the lobby to level 6' }, name: 'Kids Club', img: s3('kids'), opens: '08:00', closes: '20:00', title: 'Kids Club', line: 'Creativity and adventure in every moment' }
   ],
   offers: [
     { img: s2('hampers'), title: 'Festive hampers', line: 'Cookies, chocolates and coffee in a Trans gift box' }   /* '20% off until 10 December' ended (16 Dec) */,

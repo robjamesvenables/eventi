@@ -88,7 +88,7 @@ G.surabaya = {
     { label: 'Sky Beach Club - 28th Level', ic: 'umb', img: s2('pool-day'), go: 'open:0' }, { label: 'Sky Beach Club - 27th Level', ic: 'wine', img: '/demo-guest/p-sby-skylounge.jpg', go: 'open:1' }, { label: 'Grand Restaurant', ic: 'food', img: s3('grand-chandelier'), go: 'open:2' },
     { label: 'The Lounge', ic: 'cup', img: s3('lounge2'), go: 'open:3' }, { label: 'The Spa', ic: 'leaf', img: s3('spa'), go: 'open:4' }, { label: 'Wet Relaxation Area', ic: 'steam', img: s3('wet'), go: 'open:5' },
     { label: 'Fitness & Movement Zone', ic: 'gym', img: s3('gym'), go: 'open:6' }, { label: 'Beauty Salon', ic: 'scis', img: s3('salon'), go: 'open:7' }, { label: 'Kids Club', ic: 'smile', img: s3('kids'), go: 'open:8' },
-    { label: 'Festive Highlights', ic: 'cal', img: s2('fireworks'), go: '#whatson' }, { label: 'Snow World', ic: 'snow', img: s3('snowworld'), go: '#nearby' }, { label: 'Ask us', ic: 'chat', img: s3('lounge-stair'), go: 'wa' }
+    { label: 'Festive Highlights', ic: 'cal', img: s2('fireworks'), go: '#whatson' }, { label: 'Snow World', ic: 'snow', img: s3('snowworld'), go: '#nearby' }, { label: 'Ask us', ic: 'bub', go: 'wa' }
   ],
   // floors: the lift panel (demo levels)
   floors: [   // Trans wording, as given (Robbie 17 Dec)

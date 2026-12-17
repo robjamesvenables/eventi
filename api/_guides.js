@@ -90,6 +90,7 @@ G.surabaya = {
     { label: 'Fitness & Movement Zone', ic: 'gym', img: s3('gym'), go: 'open:6' }, { label: 'Beauty Salon', ic: 'scis', img: s3('salon'), go: 'open:7' }, { label: 'Kids Club', ic: 'smile', img: s3('kids'), go: 'open:8' },
     { label: 'Festive Highlights', ic: 'cal', img: s2('fireworks'), go: '#whatson' }, { label: 'Snow World', ic: 'snow', img: s3('snowworld'), go: '#nearby' }, { label: 'Ask us', ic: 'bub', go: 'wa' }
   ],
+  teaser: { tag: 'Coming 2027', title: 'Trans Members', line: 'Membership with perks across the hotel.', btn: 'Be the first to know', img: '/demo-guest/p-sby-mark.png' },   // Robbie 17 Dec: no data taken, just save + alerts
   // floors: the lift panel (demo levels)
   floors: [   // Trans wording, as given (Robbie 17 Dec)
     { lv: '28', title: 'Sky Beach Club - 28th level', line: 'Infinity Pool · Sunbeds · Sunset Bar' },

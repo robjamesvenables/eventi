@@ -302,6 +302,8 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
 @media (max-width:340px){.fl span{white-space:normal}}   /* smallest phones (320px): floor lines wrap instead of being cut with ... (16 Dec) */
 /* Rooms & Suites (16 Dec) */
 .rmb{display:flex;gap:10px;margin-top:14px}.rmb .btn{flex:1;margin-top:0;padding:13px;font-size:14.5px}.rbk{background:#1C1C1E;color:#fff}
+.rml.one{grid-template-columns:1fr}.rml.one li{font-size:14.5px;font-weight:600;color:#1C1C1E}   /* offer page: one column, bold like the main page (Robbie 17 Dec) */
+.opr{margin:8px 0 0}.opr i{display:inline-block;font-style:normal;background:#C9A96E;color:#1C1C1E;font-weight:800;font-size:15px;padding:6px 12px;border-radius:10px}.ln.ob{color:#1C1C1E;font-weight:600}
 .rml{list-style:none;margin:0;padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.rml li{position:relative;padding-left:12px;font-size:13.5px;line-height:1.35;color:#3A3A3C}.rml li:before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:#C9A96E}
 @media (max-width:340px){.rml{grid-template-columns:1fr}}
 /* Rooms & Suites cards: white, like the members app (16 Dec) */
@@ -530,7 +532,8 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
     if (today.length) h += '<div class="lab">Today at ' + esc((d.short || d.brand.replace(/ Resort.*| Hotel.*/, ''))) + '</div><div class="sched">' + today.map(function(a){
       return '<div class="r"><time>' + esc(nice(a.start)) + '</time><div><b>' + esc(a.title) + '</b><span>' + esc([a.line, a.venue].filter(Boolean).join(' · ')) + '</span></div></div>'; }).join('') + '</div>';
 
-    if ((d.offers || []).length) h += '<div class="lab">' + esc(d.offersTitle || 'Leisure offers') + '</div><div class="offers">' + d.offers.map(function(x){ var u = ask(x.title);
+    if ((d.offers || []).length) h += '<div class="lab">' + esc(d.offersTitle || 'Leisure offers') + '</div><div class="offers">' + d.offers.map(function(x, i){ var u = ask(x.title);
+      if (x.page) return '<a class="of" href="#" data-of="' + i + '"><img src="' + esc(x.img) + '" alt="" loading="lazy"><div><b>' + esc(x.title) + '</b>' + (x.line ? '<span>' + esc(x.line) + '</span>' : '') + (x.price ? '<i>' + esc(x.price) + '</i>' : '') + '</div><span class="mv-more">See more' + svg('<path d="m9 18 6-6-6-6"/>', 14) + '</span></a>';   // offer with its own page (Robbie 17 Dec)
       return '<a class="of"' + (u ? ' href="' + esc(u) + '" target="_blank" rel="noopener"' : '') + '><img src="' + esc(x.img) + '" alt="" loading="lazy"><div><b>' + esc(x.title) + '</b>' + (x.line ? '<span>' + esc(x.line) + '</span>' : '') + (x.price ? '<i>' + esc(x.price) + '</i>' : '') + '</div>' + (u ? '<span class="mv-more">Ask us' + svg('<path d="m9 18 6-6-6-6"/>', 14) + '</span>' : '') + '</a>'; }).join('') + '</div>';
     // Rooms & Suites (Robbie 16 Dec): the same rooms as the members app; tap opens the room page (photos, details, Book / Enquire)
     if ((d.rooms || []).length) h += '<div class="lab">' + esc(d.roomsTitle || 'Rooms & Suites') + '</div><div class="grr">' + d.rooms.map(function(r, i){   // white cards like the members app, so rooms stand out from the dark offers (Robbie 16 Dec)
@@ -809,18 +812,20 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
       if ((c.know || []).length) o += '<div class="pl">GOOD TO KNOW</div><div class="pcd">' + c.know.slice(0, 3).map(function(t){ return '<div class="pkr"><i>' + svg('<path d="M20 6 9 17l-5-5"/>', 15) + '</i><span>' + esc(t) + '</span></div>'; }).join('') + '</div>';
       if (c.find && c.find.where) o += '<div class="pl">FIND US</div><div class="pcd"><div class="pkr pf"><i>' + svg('<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>', 17) + '</i><div><b>' + esc(c.find.where) + '</b>' + (c.find.how ? '<span>' + esc(c.find.how) + '</span>' : '') + '</div></div></div>';
       return o; };
-    var showRoom = function(i){ var r = (d.rooms || [])[i]; if (!r) return; var ims = (r.imgs || []).map(function(x){ return x.img; }).filter(function(u){ return /^\/[\w\/.-]+\.(jpe?g|png|webp)$/i.test(u); });
-      var o = '<h3>' + esc(r.name) + '</h3>' + (r.line ? '<p class="ln">' + esc(r.line) + '</p>' : '') +
-        '<div class="rmb">' + (d.stay ? '<a class="btn rbk" href="' + esc(d.stay) + '" target="_blank" rel="noopener">Book</a>' : '') + (d.wa ? '<a class="btn wa" href="' + esc(waLink(d.wa, 'Hi! I\'d like to ask about the ' + r.name + ' at ' + d.brand + '.')) + '" target="_blank" rel="noopener">' + svg(IC.wa, 16) + 'Enquire</a>' : '') + '</div>';
+    var showRoom = function(i, rr){ var r = rr || (d.rooms || [])[i]; if (!r) return; var ims = (r.imgs || []).map(function(x){ return x.img; }).filter(function(u){ return /^\/[\w\/.-]+\.(jpe?g|png|webp)$/i.test(u); });
+      var o = '<h3>' + esc(r.name) + '</h3>' + (r.price ? '<p class="opr"><i>' + esc(r.price) + '</i></p>' : '') + (r.line ? '<p class="ln' + (r.offer ? ' ob' : '') + '">' + esc(r.line) + '</p>' : '') +
+        '<div class="rmb">' + (d.stay ? '<a class="btn rbk" href="' + esc(d.stay) + '" target="_blank" rel="noopener">Book</a>' : '') + (d.wa ? '<a class="btn wa" href="' + esc(waLink(d.wa, r.offer ? 'Hi! I\'d like to know more about ' + r.name + ' at ' + d.brand + '.' : 'Hi! I\'d like to ask about the ' + r.name + ' at ' + d.brand + '.')) + '" target="_blank" rel="noopener">' + svg(IC.wa, 16) + (r.offer ? 'Ask us' : 'Enquire') + '</a>' : '') + '</div>';
       if (ims.length > 1) o += '<div class="pl">PHOTOS</div><div class="pst">' + ims.map(function(u){ return '<img src="' + esc(u) + '" alt="" loading="lazy">'; }).join('') + '</div>';
-      if ((r.benefits || []).length) o += '<div class="pl">HIGHLIGHTS</div><div class="pcd">' + r.benefits.map(function(t){ return '<div class="pkr"><i>' + svg('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', 15) + '</i><span>' + esc(t) + '</span></div>'; }).join('') + '</div>';
-      (r.details || []).forEach(function(g){ o += '<div class="pl">' + esc(String(g[0]).toUpperCase()) + '</div><div class="pcd"><ul class="rml">' + (g[1] || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; });
+      if ((r.benefits || []).length) o += '<div class="pl">' + (r.offer ? 'WHAT\'S INCLUDED' : 'HIGHLIGHTS') + '</div><div class="pcd">' + r.benefits.map(function(t){ return '<div class="pkr"><i>' + svg('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>', 15) + '</i><span>' + esc(t) + '</span></div>'; }).join('') + '</div>';
+      (r.details || []).forEach(function(g){ o += '<div class="pl">' + esc(String(g[0]).toUpperCase()) + '</div><div class="pcd"><ul class="rml' + (r.offer ? ' one' : '') + '">' + (g[1] || []).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; });
       dt.innerHTML = '<div class="dh" style="background-image:url(\'' + esc(r.img) + '\')"><button class="dx" aria-label="Back">' + svg('<path d="m15 18-6-6 6-6"/>', 20) + '</button></div><div class="in">' + o + '</div><div class="foot">Powered by Mavis</div>';
       dt.scrollTop = 0; dt.classList.add('on'); document.body.style.overflow = 'hidden';
       dt.querySelector('.dx').onclick = function(){ history.back(); };
       [].forEach.call(dt.querySelectorAll('.pst img'), function(im){ im.onclick = function(){ dt.querySelector('.dh').style.backgroundImage = 'url(\'' + im.getAttribute('src') + '\')'; dt.scrollTo({ top: 0, behavior: 'smooth' }); }; });
       arrows(dt, '.pst'); };
     root.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-rm]'); if (!t) return; e.preventDefault(); try { history.pushState({ dt: 1 }, ''); } catch (x) {} showRoom(+t.getAttribute('data-rm')); });
+    root.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('[data-of]'); if (!t) return; e.preventDefault(); var x = (d.offers || [])[+t.getAttribute('data-of')]; if (!x || !x.page) return;   // an offer's own page (Robbie 17 Dec)
+      try { history.pushState({ dt: 1 }, ''); } catch (y) {} showRoom(0, { offer: true, name: x.title, price: x.price, line: x.page.line || '', img: x.page.img || x.img, imgs: [], benefits: x.page.incl || [], details: x.page.details || [] }); });
     var hidePlace = function(){ dt.classList.remove('on'); document.body.style.overflow = ''; };
     // The phone's back button closes the place page (not the whole guide)
     window.addEventListener('popstate', function(){ hidePlace(); });

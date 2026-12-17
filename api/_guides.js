@@ -134,7 +134,7 @@ G.surabaya = {
   ],
   offersTitle: 'Stay & Leisure Offers',   // Robbie 17 Dec
   offers: [
-    { img: '/demo-guest/p-sby-holiday.jpg?v=2', title: 'Holiday at Trans', price: 'From IDR 1,888,000++ / night' },   // poster 17 Dec: booking & stay 19 Dec 2026 - 16 Jan 2027 (New Year Stay waits: 1 or 2 nights?)
+    { img: '/demo-guest/p-sby-holiday.jpg?v=3', title: 'Holiday at Trans', price: 'From IDR 1,888,000++ / night' },   // poster 17 Dec: booking & stay 19 Dec 2026 - 16 Jan 2027 (New Year Stay waits: 1 or 2 nights?)
     { img: s2('hampers'), title: 'Festive hampers', line: 'Cookies, chocolates and coffee in a Trans gift box' }   /* '20% off until 10 December' ended (16 Dec) */,
     { img: s2('takehome'), title: 'A Feast to Take Home', line: 'Christmas dishes for your own table', price: 'From IDR 388,000++' }
   ],

@@ -110,7 +110,7 @@ G.surabaya = {
     { img: '/demo-guest/p-sby2-gift-lunch2.jpg', fit: 'top', title: 'Christmas Gift Exchange Lunch', line: 'A festive lunch with a gift exchange', where: 'Grand Restaurant', price: 'IDR 488,000++ per person · buy 1 get 1 free', ask: 'Book on WhatsApp' }
   ],
   plan: { label: 'Plan an event with us', wa: '',
-    hero: { img: '/demo-guest/p-sby-wedding.jpg', tag: 'Weddings', title: 'Your wedding at The Trans', line: 'From intimate ceremonies to the Grand Ballroom', btn: 'Talk to our wedding team', what: 'a wedding', sheet: 'Plan your wedding' },
+    hero: { img: '/demo-guest/p-sby-wedding2.jpg', tag: 'Weddings', title: 'Your wedding at The Trans', line: 'From intimate ceremonies to the Grand Ballroom', btn: 'Talk to our wedding team', what: 'a wedding', sheet: 'Plan your wedding' },
     kinds: [
       { img: s3('boardroom'), title: 'Corporate & meetings', line: 'Levels 2 and 5', what: 'a corporate event', sheet: 'Plan your corporate event' },
       { img: s3('iconic-ballroom'), title: 'Celebrations', line: 'The Iconic Ballroom', what: 'a celebration', sheet: 'Plan your celebration' },

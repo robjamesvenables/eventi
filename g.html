@@ -76,7 +76,7 @@ h1{font-size:28px;line-height:1.08;font-weight:900;margin-top:20px;letter-spacin
 .gbook .b1{background:var(--acc,#C9A96E);color:#1C1C1E}.gbook .b2{background:var(--top,#1C1C1E);color:#fff}
 body:has(.gbook){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (min-width:1000px){.gbook{left:calc(50% - 214px);right:calc(50% - 214px)}}
-html.mvg-on .gbook{display:none!important}
+html.mvg-on .gbook{display:none!important}html.mts-on .gbook,html.mts-on .fwa{display:none!important}   /* Members pop-up open: Book/Contact bar hides (Robbie 17 Dec) */
 .fwa{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28)}
 .foot{padding-bottom:84px}
 @media (min-width:1000px){#dk-bg,.dk-l,.dk-r{display:block}#dk-bg{position:fixed}.fwa{right:calc(50% - 214px)}}
@@ -328,7 +328,7 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
 .mt p{margin:0 0 12px;font-size:13.5px;color:#cfcfd3;line-height:1.35}
 .mt span{display:inline-block;background:#C9A96E;color:#1C1C1E;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:12px}
 .mt img{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:96px;opacity:.95}
-#mts{position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+#mts{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;overscroll-behavior:contain;touch-action:none;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 #mts .s{background:#fff;width:100%;max-width:432px;border-radius:24px 24px 0 0;padding:12px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;animation:mtsUp .25s ease-out}
 @keyframes mtsUp{from{transform:translateY(100%)}to{transform:none}}
 #mts img{width:72px;margin:6px auto 8px;display:block}
@@ -700,9 +700,10 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
         var o = document.createElement('div'); o.id = 'mts'; o.setAttribute('role', 'dialog');
         o.innerHTML = '<div class="s">' + (d.teaser.img ? '<img src="' + esc(d.teaser.img) + '" alt="">' : '') + '<small>' + esc((d.teaser.title + ' · ' + d.teaser.tag).toUpperCase()) + '</small><h3>Be the first to know</h3><p>' + esc(txt[0]) + '</p>' +
           '<button type="button" class="b">' + esc(txt[1]) + '</button>' + (mode === 'done' ? '' : '<button type="button" class="n">Not now</button>') + '</div>';
-        document.body.appendChild(o);
+        document.body.appendChild(o); var de = document.documentElement, bd = document.body, sy = window.scrollY, ov0 = de.style.overflow, bs0 = bd.style.cssText;
+        de.classList.add('mts-on'); de.style.overflow = 'hidden'; bd.style.position = 'fixed'; bd.style.top = (-sy) + 'px'; bd.style.left = '0'; bd.style.right = '0';   // page can't scroll behind it - the pop-up stays at the bottom (Robbie 17 Dec)
         var gone = false, next = null, pushed = false;
-        var close = function(){ if (gone) return; gone = true; o.remove(); if (next) { var f = next; next = null; setTimeout(f, 60); } };
+        var close = function(){ if (gone) return; gone = true; o.remove(); de.classList.remove('mts-on'); de.style.overflow = ov0; bd.style.cssText = bs0; window.scrollTo(0, sy); if (next) { var f = next; next = null; setTimeout(f, 60); } };
         var shut = function(fn){ next = fn || null; if (pushed && history.state && history.state.mts) history.back(); else close(); };   // back first, then the next step (so its own back-button handling isn't undone)
         try { history.pushState({ mts: 1 }, ''); pushed = true; } catch (e) {}   // phone back button closes it, never leaves the guide
         window.addEventListener('popstate', function pp(){ window.removeEventListener('popstate', pp); close(); });

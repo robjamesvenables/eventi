@@ -138,6 +138,10 @@ G.surabaya = {
       page: { img: '/demo-guest/p-sby-holiday-wide.jpg', line: 'Per room, per night. Book and stay 19 Dec 2026 – 16 Jan 2027.',
         incl: ['Buffet breakfast for 2 adults + 2 kids at Grand Restaurant', 'Sky Beach Club: pool, a free coconut and truffle fries', '20-minute head and shoulder massage for 2', 'Festive kids activities: bouncy castle, arcade games, magic clown, animal mask making'],
         details: [['20% off', ['With Allo Paylater, Bank Mega Credit Card and Mega Syariah Card']], ['Good to know', ['Terms and conditions apply']]] } },   // from their poster (17 Dec)   // poster 17 Dec: booking & stay 19 Dec 2026 - 16 Jan 2027 (New Year Stay waits: 1 or 2 nights?)
+    { img: '/demo-guest/p-sby-newyear.jpg', title: 'New Year Stay', line: "2 nights with New Year's Eve dinner and breakfast for 2", price: 'IDR 4,128,000++ / 2 nights',
+      page: { img: '/demo-guest/p-sby-newyear-wide.jpg', line: 'Celebrate the arrival of 2027 with a stay and an evening of dining at Grand Restaurant. Price per room, for 2 nights.',
+        incl: ['2 nights in a Premier Room', "New Year's Eve dinner at Grand Restaurant for 2 adults", 'Breakfast at Grand Restaurant for 2 adults', 'Festive amenities in your room', 'Fun family activities and access to the Kids Club', 'Fitness centre, powered by Technogym', 'Sky Beach Club: infinity pool and a free sun lounger'],
+        details: [['20% off', ['With Allo Paylater']], ['Good to know', ['Terms and conditions apply']]] } },   // Alex 17 Dec (2 nights confirmed; no dates shown)
     { img: s2('hampers'), title: 'Festive hampers', line: 'Cookies, chocolates and coffee in a Trans gift box' }   /* '20% off until 10 December' ended (16 Dec) */,
     { img: s2('takehome'), title: 'A Feast to Take Home', line: 'Christmas dishes for your own table', price: 'From IDR 388,000++' }
   ],

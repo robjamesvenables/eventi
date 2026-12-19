@@ -1134,7 +1134,13 @@ const HQ_DEFAULT = [
   {t:'Chope bookings API', u:'https://drive.google.com/file/d/1n-XAiVpzGB6awR2Q4sBYOMYvjojVSfXU/view', g:"Boy'N'Cow Group", s:'work', api:1},
   {t:'Metricool API', u:'https://app.metricool.com/resources/apidocs/index.html', g:"Boy'N'Cow Group", s:'work', api:1},
   {t:"Boy'N'Cow Trello", u:'https://trello.com/b/eSWo4G4X/boyncow-group', g:"Boy'N'Cow Group", s:'work', bnc2:1},
-  {t:'3-month plan', u:'https://claude.ai/artifact/Ub9Fk2FAFoM9sp8venNkS4', g:"Boy'N'Cow Group", s:'work', bnc2:1}
+  {t:'3-month plan', u:'https://claude.ai/artifact/Ub9Fk2FAFoM9sp8venNkS4', g:"Boy'N'Cow Group", s:'work', bnc2:1},
+  {t:'Mavis files (QR codes, keyrings, designs)', u:'https://drive.google.com/drive/folders/1Kdky3jbDrB5qzmuXIAFHzLN-j4Hx0_s3', g:'Files', s:'backup', bk:1},
+  {t:'Mavis app code (Teams, HQ, guides, membership)', u:'https://github.com/robjamesvenables/eventi', g:'Code', s:'backup', bk:1},
+  {t:'Mavis website + demos code', u:'https://github.com/robjamesvenables/eventi-website', g:'Code', s:'backup', bk:1},
+  {t:'Supabase (all the data)', u:'https://supabase.com/dashboard/projects', g:'Data & hosting', s:'backup', bk:1},
+  {t:'Vercel (hosting)', u:'https://vercel.com/dashboard', g:'Data & hosting', s:'backup', bk:1},
+  {t:'Trello (all boards)', u:'https://trello.com/', g:'Data & hosting', s:'backup', bk:1}
 ].map((l,i)=>Object.assign({id:'d'+i, s:'links'}, l));
 let HQL = null, hqEdit = false, hqQ = '', HQLIVE = null, hqNoteT = null;
 function hqLinks(){ const v = D.settings && D.settings.hq_links; if(!Array.isArray(v)) return HQ_DEFAULT;
@@ -1150,6 +1156,8 @@ function hqLinks(){ const v = D.settings && D.settings.hq_links; if(!Array.isArr
   }
   const B2 = HQ_DEFAULT.filter(d => d.bnc2);   // 14 Dec: Boy'N'Cow Trello board + 3-month plan, added once
   if(!B2.some(d => v.some(l => l.u === d.u))){ B2.forEach(d => v.push(Object.assign({}, d, { id: 't' + d.id }))); hqSave({ hq_links: v }, true); }
+  const BK = HQ_DEFAULT.filter(d => d.bk);   // 19 Dec: Backup links, added once
+  if(!BK.some(d => v.some(l => l.u === d.u))){ BK.forEach(d => v.push(Object.assign({}, d, { id: 'k' + d.id }))); hqSave({ hq_links: v }, true); }
   const API = HQ_DEFAULT.filter(d => d.api);   // 14 Dec: Boy'N'Cow API docs, added once
   if(!API.some(d => v.some(l => l.u === d.u))){ API.forEach(d => v.push(Object.assign({}, d, { id: 'a' + d.id }))); hqSave({ hq_links: v }, true); }
   return v; }
@@ -1337,6 +1345,7 @@ function hqTilesHtml(){
     ['Clients', (n => n+' live client'+(n===1?'':'s'))(live.filter(cmLive).length)+(od.length ? ' · '+moneyShort(odSum)+' overdue' : ''), TI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>'), '', od.length||'', "go('clients')"],
     ['Enquiries', nq ? nq+' new' : 'No new ones', TI('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'), '', nq||'', "go('enquiries')"],
     ['Notes', notes ? notes.split('\n').filter(Boolean).slice(0,2).join(' · ').slice(0,90) : 'Tap and talk', TI('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'), '', '', 'hqNotesPop()'],
+    ['Backup', 'Files, code and data · safe copies', TI('<path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'), '', '', "hqSecPop('backup')"],
     ['Website visits', HQLIVE && HQLIVE.visits ? (()=>{ const t=new Date(); t.setHours(0,0,0,0); return HQLIVE.visits.filter(v=>new Date(v.created_at).getTime()>=t.getTime()-6*86400000).length+' this week'; })() : 'Last 7 days', TI('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), '', '', 'hqVisitsPop()']
   ];
   return calT + wkT + attT + T.map(t => `<button class="hq-t ${t[3]}" onclick="${t[5]}">${t[4]==='ok'?'<span class="hq-tok"></span>':t[4]==='down'?'<span class="hq-tbd">!</span>':t[4]?`<span class="hq-tbd">${t[4]}</span>`:''}<span class="hq-tic">${t[2]}</span><span class="hq-ttx"><b>${t[0]}</b><small>${esc(t[1])}</small></span></button>`).join('');
@@ -1407,11 +1416,11 @@ function hqPopDraw(){
   const grp = (g, gi, mk) => { const L = g.L.filter(f); if(!L.length && q) return ''; const td = Array.isArray(T[g.n]) ? T[g.n] : [];
     return `<div class="hq-grp"><div class="hq-sub">${esc(g.n.toUpperCase())}</div><div><div class="hq-tiles">${L.map(hqTile).join('')}</div>
     </div></div>`; };
-  const SEC = { apps:'Mavis apps', work:'Working on' };
+  const SEC = { apps:'Mavis apps', work:'Working on', backup:'Backup' };
   const one = s => hqGroups(s).map((g, i) => grp(g, i, false)).join('');
   const links = hqMkt ? '' : hqSec ? one(hqSec) : one('links') + ['apps','work'].map(k => { const h = one(k); return h ? `<div class="hq-mkh">${SEC[k].toUpperCase()}</div>${h}` : ''; }).join(''),
     mkt = hqSec ? '' : hqGroups('mkt').map((g, i) => grp(g, i, true)).join('');
-  $('hq-pop').innerHTML = `<div class="hq-ph"><h3>${hqMkt ? 'Marketing Intelligence' : hqSec === 'apps' ? 'Mavis apps' : hqSec === 'work' ? 'Working on' : 'All links'}</h3><button class="hq-close" onclick="closeModal()" aria-label="Close">×</button></div>
+  $('hq-pop').innerHTML = `<div class="hq-ph"><h3>${hqMkt ? 'Marketing Intelligence' : hqSec === 'apps' ? 'Mavis apps' : hqSec === 'work' ? 'Working on' : hqSec === 'backup' ? 'Backup' : 'All links'}</h3><button class="hq-close" onclick="closeModal()" aria-label="Close">×</button></div>
     ${hqMkt ? `<a class="hq-mibig" href="https://getmavis.vercel.app/marketing/" target="_blank" rel="noopener"><span>${TI('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>')}</span><div><b>Open Marketing Intelligence</b><small>Drop this week's screenshots and build the report</small></div></a>` : ''}
     <div class="hq-pbar"><input class="in" id="hq-pq" placeholder="Find a link…" value="${esc(hqPQ)}" oninput="hqPQ=this.value;hqPopDraw();const i=$('hq-pq');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
       <button class="btn teal" onclick="hqLinkEdit('')">+ Add link</button><button class="btn${hqEdit?' navy':''}" onclick="hqEdit=!hqEdit;hqPopDraw()">${hqEdit?'Done':'Edit'}</button></div>

@@ -2,6 +2,7 @@
 // "Got a keyring?" on the guide scans the guest's member keyring; this phone then opens their member page (/k/CODE) from the same QR.
 // One entry per venue with the guest option switched on (hotels yes, restaurants and bars members-only by default).
 const tr = n => '/demo-guest/p-trans-' + n + '.jpg';
+// off: the day it comes down by itself (Surabaya time, from Alex 19 Dec). No off = stays up.
 const G = {};
 G.trans = {
   brand: 'The Trans Resort Bali', logo: '/demo-guest/p-trans-logo.png', icon: '/demo-guest/p-trans-icon',   // icon: the hotel's own tab / home-screen / link-preview icon (-192.png and -512.png)
@@ -103,11 +104,11 @@ G.surabaya = {
     { lv: 'G', title: 'The Lounge', line: 'Coffee, Light Bites and Refreshments' }
   ],
   events: [
-    { img: s2('fireworks'), title: 'Fireworks Party & BBQ Dinner', line: 'Count down to midnight with DJ Katty Butterfly', date: '2026-12-31', time: '8pm – 1am', where: 'Sky Beach Club - 28th level', price: 'IDR 999,000++ per person', ask: 'Book on WhatsApp', wa: '6281118888065' },
-    { img: s2('takehome'), pos: 'center top', title: 'Christmas Dinner & Brunch', line: 'Christmas Eve dinner, Christmas Day brunch and dinner', date: '2026-12-24', time: '6 – 9pm', where: 'Grand Restaurant', price: 'IDR 588,000++ per person', ask: 'Book on WhatsApp', wa: '6281130116021' },
-    { img: s2('cocktail-centre'), pos: 'center top', title: 'Christmas Dinner at the Sky Beach Club', line: 'Indoors on the 27th level', date: '2026-12-25', time: 'From 6pm', where: 'Sky Beach Club - 27th level', price: 'From IDR 488,000++ per person', ask: 'Book on WhatsApp', wa: '6281118888065' },
-    { img: s2('nye-table'), title: "The New Year's Table", line: 'Buffet, seafood, carvery and the countdown', date: '2026-12-31', time: '7pm – midnight', where: 'Grand Restaurant', price: 'IDR 628,000++ per person', ask: 'Book on WhatsApp', wa: '6281130116021' },
-    { img: '/demo-guest/p-sby2-gift-lunch2.jpg', fit: 'top', title: 'Christmas Gift Exchange Lunch', line: 'A festive lunch with a gift exchange', where: 'Grand Restaurant', price: 'IDR 488,000++ per person · buy 1 get 1 free', ask: 'Book on WhatsApp', wa: '6281130116021' }
+    { img: s2('fireworks'), off: '2027-01-01', title: 'Fireworks Party & BBQ Dinner', line: 'Count down to midnight with DJ Katty Butterfly', date: '2026-12-31', time: '8pm – 1am', where: 'Sky Beach Club - 28th level', price: 'IDR 999,000++ per person', ask: 'Book on WhatsApp', wa: '6281118888065' },
+    { img: s2('takehome'), pos: 'center top', off: '2026-12-26', title: 'Christmas Dinner & Brunch', line: 'Christmas Eve dinner, Christmas Day brunch and dinner', date: '2026-12-24', time: '6 – 9pm', where: 'Grand Restaurant', price: 'IDR 588,000++ per person', ask: 'Book on WhatsApp', wa: '6281130116021' },
+    { img: s2('cocktail-centre'), pos: 'center top', off: '2026-12-26', title: 'Christmas Dinner at the Sky Beach Club', line: 'Indoors on the 27th level', date: '2026-12-25', time: 'From 6pm', where: 'Sky Beach Club - 27th level', price: 'From IDR 488,000++ per person', ask: 'Book on WhatsApp', wa: '6281118888065' },
+    { img: s2('nye-table'), off: '2027-01-01', title: "The New Year's Table", line: 'Buffet, seafood, carvery and the countdown', date: '2026-12-31', time: '7pm – midnight', where: 'Grand Restaurant', price: 'IDR 628,000++ per person', ask: 'Book on WhatsApp', wa: '6281130116021' },
+    { img: '/demo-guest/p-sby2-gift-lunch2.jpg', fit: 'top', off: '2027-01-01', title: 'Christmas Gift Exchange Lunch', line: 'A festive lunch with a gift exchange', where: 'Grand Restaurant', price: 'IDR 488,000++ per person · buy 1 get 1 free', ask: 'Book on WhatsApp', wa: '6281130116021' }
   ],
   plan: { label: 'Plan an event with us', wa: '',
     hero: { img: '/demo-guest/p-sby-wedding2.jpg', tag: 'Weddings', title: 'Your wedding at The Trans', line: 'From intimate ceremonies to the Grand Ballroom', btn: 'Talk to our wedding team', what: 'a wedding', sheet: 'Plan your wedding' },
@@ -134,11 +135,11 @@ G.surabaya = {
   ],
   offersTitle: 'Stay & Leisure Offers',   // Robbie 17 Dec
   offers: [
-    { img: '/demo-guest/p-sby-holiday-fam.jpg', title: 'Holiday at Trans', line: "Family stay with breakfast, Sky Beach Club and kids' activities", price: 'From IDR 1,888,000++ / night',
+    { img: '/demo-guest/p-sby-holiday-fam.jpg', off: '2027-01-17', title: 'Holiday at Trans', line: "Family stay with breakfast, Sky Beach Club and kids' activities", price: 'From IDR 1,888,000++ / night',
       page: { img: '/demo-guest/p-sby-holiday-fam-wide.jpg', line: 'Per room, per night. Book and stay 19 Dec 2026 – 16 Jan 2027.',
         incl: ['Buffet breakfast for 2 adults + 2 kids at Grand Restaurant', 'Sky Beach Club: pool, a free coconut and truffle fries', '20-minute head and shoulder massage for 2', 'Festive kids activities: bouncy castle, arcade games, magic clown, animal mask making'],
         details: [['20% off', ['With Allo Paylater, Bank Mega Credit Card and Mega Syariah Card']], ['Good to know', ['Terms and conditions apply']]] } },   // from their poster (17 Dec)   // poster 17 Dec: booking & stay 19 Dec 2026 - 16 Jan 2027 (New Year Stay waits: 1 or 2 nights?)
-    { img: '/demo-guest/p-sby-newyear.jpg', title: 'New Year Stay', line: "2 nights with New Year's Eve dinner and breakfast for 2", price: 'IDR 4,128,000++ / 2 nights',
+    { img: '/demo-guest/p-sby-newyear.jpg', off: '2027-01-03', title: 'New Year Stay', line: "2 nights with New Year's Eve dinner and breakfast for 2", price: 'IDR 4,128,000++ / 2 nights',
       page: { img: '/demo-guest/p-sby-newyear-wide.jpg', line: 'Celebrate the arrival of 2027 with a stay and an evening of dining at Grand Restaurant. Price per room, for 2 nights.',
         incl: ['2 nights in a Premier Room', "New Year's Eve dinner at Grand Restaurant for 2 adults", 'Breakfast at Grand Restaurant for 2 adults', 'Festive amenities in your room', 'Fun family activities and access to the Kids Club', 'Fitness centre, powered by Technogym', 'Sky Beach Club: infinity pool and a free sun lounger'],
         details: [['20% off', ['With Allo Paylater']], ['Good to know', ['Terms and conditions apply']]] } },   // Alex 17 Dec (2 nights confirmed; no dates shown)

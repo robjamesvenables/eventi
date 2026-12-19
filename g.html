@@ -509,7 +509,8 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
       if (!e.img) return '<div class="ev"><div class="evb">' + tx + (e.line ? '<span>' + esc(e.line) + '</span>' : '') + price + rest + '</div></div>';
       return '<div class="ev evp"><div class="evi" style="background-image:url(\'' + esc(e.img) + '\')' + (e.fit === 'top' ? ';background-size:100% auto;background-position:center top;background-color:#2a1d16' : /^[a-z0-9% ]{1,20}$/i.test(e.pos || '') ? ';background-position:' + e.pos : '') + '">' +   /* fit:'top' = whole photo width, nothing cut at the sides (Robbie 17 Dec) */ (e.date ? '<em>' + esc(e.date <= todayIso && todayIso <= (e.end || e.date) ? 'Today' : evDay(e)) + '</em>' : '') +
         '<div class="evo">' + tx + price + '</div></div>' + ((e.line || rest) ? '<div class="evb">' + (e.line ? '<span>' + esc(e.line) + '</span>' : '') + rest + '</div>' : '') + '</div>'; };
-    var evs = (d.events || []).map(function(e, i){ return { e: e, i: i }; }).filter(function(){ return true; });   // no expiry (Robbie 16 Dec): an event stays until the hotel asks us to take it down
+    function gone(x){ return !!(x && x.off && new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10) >= x.off); }   // Surabaya day (UTC+7)
+    var evs = (d.events || []).map(function(e, i){ return { e: e, i: i }; }).filter(function(x){ return !gone(x.e); });   // events and offers with an 'off' date come down by themselves that morning (Alex 19 Dec)
     if (!d.nokey) h += '<div class="key"><span class="ic">' + svg(IC.key, 20) + '</span><div><b>Got a member keyring?</b><span>Scan it to open your card and perks</span></div><button id="scan">Scan</button></div>';
     // Photo tiles: one tap to a place, a section or WhatsApp
     if ((d.tiles || []).length) h += '<div class="pt">' + d.tiles.map(function(x, i){ return '<button class="ptt" data-go="' + esc(x.go || '') + '" style="' + (x.img ? 'background-image:url(\'' + esc(x.img) + '\')' : x.logo ? 'background:url(\'' + esc(x.logo) + '\') 50% 34%/40% auto no-repeat,linear-gradient(160deg,#2a2622,#141210)' : 'background-image:linear-gradient(160deg,#3a3530,#1f1d1b)') + '"><span>' + svg(IC[x.ic] || IC.chev, 22) + '<b>' + esc(x.label) + '</b></span></button>'; }).join('') + '</div>';
@@ -538,7 +539,7 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
     if (today.length) h += '<div class="lab">Today at ' + esc((d.short || d.brand.replace(/ Resort.*| Hotel.*/, ''))) + '</div><div class="sched">' + today.map(function(a){
       return '<div class="r"><time>' + esc(nice(a.start)) + '</time><div><b>' + esc(a.title) + '</b><span>' + esc([a.line, a.venue].filter(Boolean).join(' · ')) + '</span></div></div>'; }).join('') + '</div>';
 
-    if ((d.offers || []).length) h += '<div class="lab">' + esc(d.offersTitle || 'Leisure offers') + '</div><div class="offers">' + d.offers.map(function(x, i){ var u = ask(x.title);
+    if ((d.offers || []).some(function(x){ return !gone(x); })) h += '<div class="lab">' + esc(d.offersTitle || 'Leisure offers') + '</div><div class="offers">' + d.offers.map(function(x, i){ if (gone(x)) return ''; var u = ask(x.title);
       if (x.page) return '<a class="of" href="#" data-of="' + i + '"><img src="' + esc(x.img) + '" alt="" loading="lazy"><div><b>' + esc(x.title) + '</b>' + (x.line ? '<span>' + esc(x.line) + '</span>' : '') + (x.price ? '<i>' + esc(x.price) + '</i>' : '') + '</div><span class="mv-more">See more' + svg('<path d="m9 18 6-6-6-6"/>', 14) + '</span></a>';   // offer with its own page (Robbie 17 Dec)
       return '<a class="of"' + (u ? ' href="' + esc(u) + '" target="_blank" rel="noopener"' : '') + '><img src="' + esc(x.img) + '" alt="" loading="lazy"><div><b>' + esc(x.title) + '</b>' + (x.line ? '<span>' + esc(x.line) + '</span>' : '') + (x.price ? '<i>' + esc(x.price) + '</i>' : '') + '</div>' + (u ? '<span class="mv-more">Ask us' + svg('<path d="m9 18 6-6-6-6"/>', 14) + '</span>' : '') + '</a>'; }).join('') + '</div>';
     // Rooms & Suites (Robbie 16 Dec): the same rooms as the members app; tap opens the room page (photos, details, Book / Enquire)
@@ -546,7 +547,7 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
       return '<a class="grc" href="#" data-rm="' + i + '"><img src="' + esc(r.img) + '" alt="" loading="lazy"><div><b>' + esc(r.name) + '</b>' + (r.line ? '<p>' + esc(r.line) + '</p>' : '') + '<span>See more →</span></div></a>'; }).join('') + '</div>';
 
     // What's inside a place: used by the cards below and by each tile's own page
-    var inside = function(c){ var o = openNow(c, now.hm), m = c.mem, of = c.offer != null ? (d.offers || [])[c.offer] : null;
+    var inside = function(c){ var o = openNow(c, now.hm), m = c.mem, of = c.offer != null ? (d.offers || [])[c.offer] : null; if (of && gone(of)) of = null;
       return '<h3>' + esc(c.title) + (o === true ? '<span class="st">Open now</span>' : o === false ? '<span class="st off">Closed now</span>' : '') + '</h3>' + (hours(c) ? '<p class="hrs">' + esc(hours(c)) + '</p>' : '') + (c.line ? '<p class="ln">' + esc(c.line) + '</p>' : '') +
         ((c.chips || []).length ? '<div class="chips">' + c.chips.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
         (m ? '<div class="mem"><small>' + esc(m.label) + '</small><b>' + esc(m.price) + (m.unit ? ' <i>' + esc(m.unit) + '</i>' : '') + '</b><ul>' + (m.items || []).map(function(it){

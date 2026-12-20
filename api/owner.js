@@ -86,6 +86,7 @@ module.exports = async (req, res) => {
           staff: active.length, by_role: byRole,
           active_today: people.filter(p => (p.last_seen || p.last_login) && new Date(p.last_seen || p.last_login) >= today).length,
           last_active: seen[0] || null,
+          guide: (() => { try { return require('./_guides').byCompany(c.id) || ''; } catch (e) { return ''; } })(),   // guide-only clients (Trans): staff don't log in, Rob runs it
           storage_bytes: files.filter(f => f.company_id === c.id).reduce((s, f) => s + (Number(f.size_bytes) || 0), 0),
           superadmins: people.filter(p => p.role === 'superadmin').map(p => ({ id: p.id, name: (p.first_name + ' ' + (p.last_name || '')).trim(), username: p.username, email: p.email, active: p.active !== false, has_login: !!p.user_id, last_active: p.last_seen || p.last_login || null })),
           is_mine: c.id === home,

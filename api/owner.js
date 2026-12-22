@@ -101,6 +101,13 @@ module.exports = async (req, res) => {
         if (k.startsWith('gpush:')) { const l = Array.isArray(v) ? v : []; g.phones = l.length; g.recent = l.filter(x => Date.now() - new Date(x.at).getTime() < 15 * 60000).length; } else g.log = Array.isArray(v) ? v.slice(0, 20) : [];
         delete safeSettings[k]; });
       ['surabaya'].forEach(slug => { if (!galerts[slug] && G.get(slug)) galerts[slug] = { slug, brand: G.get(slug).brand, phones: 0, recent: 0, log: [] }; });
+      // How many phones opened each guide (once per phone per day, counted by the guide itself) - today and this week in the hotel's time (WIB, UTC+7)
+      await Promise.all(Object.values(galerts).map(async g => {
+        const rows = await L.db('page_visits?select=created_at&page=eq.' + encodeURIComponent('/g/' + g.slug) + '&order=created_at.desc&limit=100000').catch(() => []);
+        const wib = t => new Date(new Date(t).getTime() + 7 * 3600000).toISOString().slice(0, 10), today = wib(Date.now()), wk = wib(Date.now() - 6 * 86400000);
+        const ds = (rows || []).map(r => wib(r.created_at));
+        g.opens = { today: ds.filter(d => d === today).length, week: ds.filter(d => d >= wk).length, total: ds.length, first: ds.length ? ds[ds.length - 1] : '' };
+      }));
       return L.send(res, 200, { ok: true, clients, invoices, errors, enquiries, settings: safeSettings, galerts: Object.values(galerts), me: { name: me.first_name, in: me.company_id !== home ? me.company_id : null } });
     }
 
@@ -313,7 +320,7 @@ module.exports = async (req, res) => {
       const [cal, sites, visits] = await Promise.all([
         st.hq_cal ? HQ.calendar(st.hq_cal).catch(e => ({ error: 'Calendar could not load' })) : null,
         HQ.sites((Array.isArray(st.hq_links) ? st.hq_links : (Array.isArray(b.sites) ? b.sites : [])).filter(l => l && l.w && typeof l.u === 'string').map(l => ({ t: String(l.t || '').slice(0, 60), u: l.u.slice(0, 300) }))),
-        L.db('page_visits?select=page,country,city,device,created_at&created_at=gte.' + encodeURIComponent(since) + '&or=(city.is.null,city.neq.Council%20Bluffs)&order=created_at.desc&limit=10000').catch(() => null)
+        L.db('page_visits?select=page,country,city,device,created_at&created_at=gte.' + encodeURIComponent(since) + '&page=not.like.' + encodeURIComponent('/g/*') + '&or=(city.is.null,city.neq.Council%20Bluffs)&order=created_at.desc&limit=10000').catch(() => null)
       ]);
       return L.send(res, 200, { ok: true, cal, sites, visits });
     }

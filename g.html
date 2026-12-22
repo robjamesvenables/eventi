@@ -482,6 +482,8 @@ body .svrow b{font-size:16px}body .svrow small{font-size:14px}.svrow em{font-siz
   fetch('/api/gp?a=guide&g=' + encodeURIComponent(slug)).then(function(r){ return r.json(); }).then(function(d){
     if (d && d.tz) TZ = d.tz;
     if (!d || !d.ok) { root.innerHTML = '<div class="msg">This guide isn\'t available.</div>'; return; }
+    // Count this phone once a day for Mavis HQ (how many guests opened the guide) - nothing personal is sent
+    try { var gvk = 'gv_' + slug, gvd = new Date().toISOString().slice(0, 10); if (localStorage.getItem(gvk) !== gvd) { localStorage.setItem(gvk, gvd); fetch('/api/gp?a=gview&g=' + encodeURIComponent(slug), { method: 'POST', keepalive: true }).catch(function(){}); } } catch (e) {}
     var rs = document.documentElement.style, th = d.theme || {};
     if (th.top) rs.setProperty('--top', th.top); if (th.acc) rs.setProperty('--acc', th.acc); if (th.pg) rs.setProperty('--pg', th.pg);
     document.title = d.brand + ' · Hotel Guide';

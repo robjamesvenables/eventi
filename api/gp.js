@@ -355,6 +355,15 @@ module.exports = async (req, res) => {
     if (a === 'applecheck') return await applecheck(req, res);
     if (a === 'gcode') return await gcode(req, res);
     if (a === 'gstat') return await gstat(req, res);
+    if (a === 'gview') {   // the guest guide was opened on a phone - once per phone per day (the phone remembers), for Mavis HQ. No names, no IP: page, country, city, device
+      const slug = String((req.query && req.query.g) || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30), h = req.headers || {}, ua = String(h['user-agent'] || '');
+      res.setHeader('Cache-Control', 'no-store');
+      if (!slug || !require('./_guides').get(slug) || /bot|crawl|spider|preview|facebookexternalhit|WhatsApp|Slack|Telegram|HeadlessChrome|Playwright/i.test(ua)) { res.status(204).end(); return; }
+      let city = String(h['x-vercel-ip-city'] || ''); try { city = decodeURIComponent(city); } catch (e) {}
+      const dev = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|iPhone|Android/i.test(ua) ? 'phone' : 'computer';
+      await L.db('page_visits', { method: 'POST', body: [{ page: '/g/' + slug, country: String(h['x-vercel-ip-country'] || '').slice(0, 4), city: city.slice(0, 60), device: dev }], headers: { Prefer: 'return=minimal' } }).catch(() => {});
+      res.status(204).end(); return;
+    }
     if (a === 'gis') return await gis(req, res);
     if (a === 'img') return await photo(req, res);
     if (a === 'hit') return await hit(req, res);

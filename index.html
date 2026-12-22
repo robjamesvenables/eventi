@@ -2954,6 +2954,21 @@ div.mki-row{cursor:default}.mki-row.done{opacity:.6}
 #ms-flow .mf-st{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 12px;max-width:300px}
 #ms-flow .mf-st b{aspect-ratio:1;border-radius:50%;border:2.5px dashed #CBD5E1;display:grid;place-items:center;font-size:14px;color:#CBD5E1;font-weight:900}
 #ms-flow .mf-st b.on{background:#C69A3B;border:0;color:#fff}#ms-flow .mf-st b.new{background:#10B981;border:0;color:#fff;box-shadow:0 0 0 4px #A7F3D0}#ms-flow .mf-st b.gift{border-style:solid;border-color:#C69A3B;font-size:16px}
+/* One-screen check-in (visit-only venues, Robbie 22 Dec): the next circle pulses - tap it to count the visit */
+.mf-st .mf-tap{aspect-ratio:1;border-radius:50%;border:0;background:#10B981;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 10px/1 Inter,sans-serif;letter-spacing:.5px;cursor:pointer;padding:0;animation:mfTap 1.3s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.mf-st .mf-tap span{font-size:16px;margin-bottom:2px}
+.mf-st .mf-tap:disabled{opacity:.6;animation:none}
+@keyframes mfTap{0%,100%{box-shadow:0 0 0 4px #A7F3D0,0 0 0 4px rgba(16,185,129,.25)}50%{box-shadow:0 0 0 6px #A7F3D0,0 0 0 13px rgba(16,185,129,0)}}
+#ms-flow .mf-st b.tdy,.mf-st b.tdy{background:#10B981;border:0;color:#fff}
+.mf-hint{background:#ECFDF5;color:#047857;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:800}
+.mf-tdy{background:#F1F5F9;color:#475569;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:800}
+.mf-anyway{display:block;margin:8px 0 0;background:none;border:0;padding:4px 0;font:700 13px Inter,sans-serif;color:#64748B;text-decoration:underline;cursor:pointer}
+.mf-tapw{display:block;width:100%;height:56px;border:0;border-radius:16px;background:#10B981;color:#fff;font:900 18px Inter,sans-serif;cursor:pointer;animation:mfTap 1.3s ease-in-out infinite}
+.mf-one .mf-lk{color:#9A7B45;font-size:12px;padding:12px 0 2px;text-align:left;opacity:1}
+.mf-one .mf-li.mf-lv{justify-content:space-between}
+.mf-one .mf-li.mf-lv small{color:#64748B;font-weight:600;font-size:13px;white-space:nowrap}
+#ms-flow .mf-one .mf-li{padding:10px 0}#ms-flow .mf-one .mf-li>span b{font-size:16px;line-height:1.3}
+.mf-one .mf-li:last-child{border-bottom:0}
 #ms-flow.w .mf-go.mf-save{background:#10B981}#ms-flow.w .mf-skip{color:#475569}
 #ms-flow .mf-undo{display:block;width:calc(100% - 32px);max-width:428px;margin:0 auto 10px;height:54px;border-radius:18px;border:2.5px solid rgba(255,255,255,.85);background:transparent;color:#fff;font:800 17px Inter,sans-serif;cursor:pointer}
 #ms-flow .mf-q{width:84px;height:84px;border-radius:50%;background:#FCD34D;color:#0F1E2E;display:grid;place-items:center;font-size:48px;font-weight:900}
@@ -23869,15 +23884,19 @@ window.msFlow = async function(id, r){
   }
   let steps = pend ? (money ? (mode === 'check' ? ['in','gets'] : ['in','gets','bill','check','done']) : mode === 'check' ? ['in','gets'] : ['in','gets','done']) : ['in','gets'];
   if(r && r.fresh) steps = steps.filter(k => k !== 'in' && !(r.seen && k === 'gets'));
-  if(window.appGuide && !cardOn && !money && pend) steps = ['gets'];   // hotel app, no visit card: Check perks = one screen, their name + what they get, Done (Robbie 15 Dec)   // just signed up: no Welcome; perks were already on the sign-up screen (Robbie 23 Nov)
+  if(window.appGuide && !cardOn && !money && pend) steps = ['gets'];
+  // Visit-only venues with a visit card (Lilates, a coffee shop): ONE screen - name, card, perks, last visits; the cashier taps the next circle (Robbie 22 Dec).
+  // Bill venues and the hotel app keep their screens. Just signed up: visit 1 is already saved, so straight to "counted".
+  const one = pend && cardOn && !money && !window.appGuide;
+  if(one) steps = r && r.autoSaved ? ['done'] : ['one'];   // hotel app, no visit card: Check perks = one screen, their name + what they get, Done (Robbie 15 Dec)   // just signed up: no Welcome; perks were already on the sign-up screen (Robbie 23 Nov)
   let o = document.getElementById('ms-flow');
   if(!o){ o = document.createElement('div'); o.id = 'ms-flow'; document.body.appendChild(o); }
   const ic = { x:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
     tick: c => `<svg width="62%" height="62%" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>` };
   let ask = false, rwq = '', at = 0, amt = '', rq = '', given = false, saved = (r && r.autoSaved) || null, busy = false, undone = false;
   const close = () => { o.style.display = 'none'; mvBackDone('msflow'); msRender(); if(typeof fdRender === 'function' && document.getElementById('fd-res')) fdRender(); };
-  const modeTag = () => pend && cardOn && mode ? `<em class="mf-md">${mode === 'check' ? '🔍 CHECK CARD' : '💳 PAYING'}</em>` : '';
-  const top = (lab, noMd) => `<div class="mf-top"><span class="mf-pl">${e(lab)}${noMd ? '' : modeTag()}</span><div class="mf-dots">${steps.map((_, i) => `<b class="${i <= at ? 'on' : ''}"></b>`).join('')}</div><button class="mf-x" data-a="x" title="Close">${ic.x}</button></div>`;
+  const modeTag = () => pend && cardOn && mode && !one ? `<em class="mf-md">${mode === 'check' ? '🔍 CHECK CARD' : '💳 PAYING'}</em>` : '';
+  const top = (lab, noMd) => `<div class="mf-top"><span class="mf-pl">${e(lab)}${noMd ? '' : modeTag()}</span><div class="mf-dots">${one ? '' : steps.map((_, i) => `<b class="${i <= at ? 'on' : ''}"></b>`).join('')}</div><button class="mf-x" data-a="x" title="Close">${ic.x}</button></div>`;
   const rwBox = () => {
     const rw = msRewardReady(m), txt = ((msPage() || {}).reward || {}).text || 'Their reward';
     if(given) return `<div class="mf-k mf-lab">🎁 REWARD</div><div class="mf-rw dn"><i class="mf-rwi">${ic.tick('#fff')}</i><span><b>${e(txt)}</b><small>Given ✓</small></span><button class="mf-un" data-a="ungive">Undo</button></div>`;
@@ -23910,7 +23929,40 @@ window.msFlow = async function(id, r){
   let draw = () => {
     if(rq){ o.className = 'w'; o.innerHTML = top(first) + msRqHtml(m, rq) + `<button class="mf-go" data-a="rqBack">Back</button>`; msRqDraw(rq); return; }
     const k = steps[at]; let cls = 'g', h = '', foot = '';
-    if(k === 'in'){
+    if(k === 'one'){
+      const c = msCardState(m), list = (MS.visits[m.id] || []).slice(), rwr = msRewardReady(m) && !given;
+      const todayV = list.find(x => x.venue === msVenue() && x.visit_date === msToday());
+      const hm = v => { const d = v && v.created_at ? new Date(v.created_at) : null; return d && !isNaN(d) ? String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : ''; };
+      const canTap = !todayV && !rwr;
+      const nx = c.n + 1, lw = t => t.charAt(0).toLowerCase() + t.slice(1);
+      let dots = '';
+      if(c.t <= 20){
+        dots = `<div class="mf-st" style="${stCols(c.t)}">` + Array.from({ length:c.t }, (_, i) => {
+          const no = i + 1, gift = no === c.t;
+          if(no <= c.n) return todayV && no === c.n ? '<b class="tdy">✓</b>' : '<b class="on">✓</b>';
+          if(no === nx && canTap) return `<button type="button" class="mf-tap" data-a="tap" aria-label="Count visit ${no}"><span>${gift ? '🎁' : no}</span>TAP</button>`;
+          return gift ? '<b class="gift">🎁</b>' : `<b>${no}</b>`;
+        }).join('') + '</div>';
+      } else dots = `<p style="margin:8px 0">${Math.min(c.n, c.t)} of ${c.t} visits</p>${canTap ? `<button type="button" class="mf-tapw" data-a="tap">✓ Count visit ${nx}</button>` : ''}`;
+      const hint = todayV ? `<div class="mf-tdy">✓ Already counted today${hm(todayV) ? ' · ' + hm(todayV) : ''}</div>`
+        : rwr ? `<div class="mf-tdy">Give the reward first, then count today's visit</div><button type="button" class="mf-anyway" data-a="tap">Not giving it today? Count the visit anyway</button>`
+        : c.t <= 20 ? `<div class="mf-hint">👆 Tap ${nx === c.t ? '🎁' : nx} to count today's visit</div>` : '';
+      const left = c.t - c.n, msg = c.n >= c.t ? `Card full - ${e(lw(c.text))} is ready` : `${left} more visit${left === 1 ? '' : 's'} to ${e(lw(c.text))}`;
+      const fmt = v => { const d = new Date(v.visit_date + 'T00:00:00'); return isNaN(d) ? e(v.visit_date || '') : d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' }); };
+      const last = list.sort((x, y) => String(y.visit_date + (y.created_at || '')).localeCompare(String(x.visit_date + (x.created_at || '')))).slice(0, 5);
+      const n = nVis();
+      h = top(venue, true) + `<div class="mf-mid mf-one">
+        <div class="mf-big" style="font-size:clamp(34px,10vw,46px)">${e(m.name || first)}</div>
+        <div class="mf-pill">MEMBER · ${n ? n + ' VISIT' + (n === 1 ? '' : 'S') : 'FIRST VISIT'}</div>
+        ${bd ? `<div class="mf-pill">🎂 BIRTHDAY ${bd === 'today' ? 'TODAY' : e(String(bd).toUpperCase())}</div>` : ''}
+        ${rwBox()}
+        <div class="mf-stc"><div class="mf-k" style="color:#9A7B45">${e(first.toUpperCase())}'S CARD</div>${dots}${hint}<p style="margin-top:9px">${msg}</p></div>
+        ${perks.length || roomPerk ? `<div class="mf-list"><div class="mf-k mf-lk">PERKS</div>${perks.map(p => `<div class="mf-li"><i>${perkIc(p)}</i><span><b>${e(p)}</b></span></div>`).join('')}${roomPerk ? `<div class="mf-li"><i>${msIcSvg('bed', 20)}</i><span><b>Rooms: ${e(roomPerk)}</b></span></div>` : ''}</div>` : ''}
+        ${deals.length ? `<div class="mf-list"><div class="mf-k mf-lk">ON NOW!</div>${deals.map(x => `<div class="mf-li"><b class="mf-now">NOW</b><span><b>${e(x.t)}</b>${x.w ? `<small>${e(x.w)}</small>` : ''}</span><em>${e(x.b)}</em></div>`).join('')}</div>` : ''}
+        ${last.length ? `<div class="mf-list"><div class="mf-k mf-lk">LAST VISITS</div>${last.map(v => `<div class="mf-li mf-lv"><span><b>${fmt(v)}</b></span><small>${[hm(v), e(v.venue || '')].filter(Boolean).join(' · ')}</small></div>`).join('')}</div>` : ''}
+        <div class="mf-links"><button data-a="prof">Full profile</button><button data-a="rq">Resend their QR</button></div></div>`;
+      foot = '';
+    } else if(k === 'in'){
       const again = !pend && r && r.already, n = nVis(), rw = msRewardReady(m);
       cls = again ? 'gr' : 'g';
       const pill = pend ? (n ? `MEMBER · ${n} VISIT${n === 1 ? '' : 'S'} SO FAR` : 'MEMBER · FIRST VISIT') : again ? 'ALREADY CHECKED IN TODAY' : `MEMBER · ${n <= 1 ? 'FIRST VISIT' : nth(n).toUpperCase() + ' VISIT'}`;
@@ -23955,13 +24007,13 @@ window.msFlow = async function(id, r){
       cls = 'g';
       const c = msCardState(m), over = c && c.n > c.t, full = c && c.n >= c.t && !over, added = saved && saved.kind === 'added', already = saved && saved.kind === 'already';
       // over = the reward from an earlier visit still isn't given: this visit still counts (it carries over), never "visit 10" again (Robbie QA 27 Nov)
-      const head = added ? 'Bill added' : already ? 'Already counted' : full ? 'Card full!' : 'Visit counted';
+      const head = added ? 'Bill added' : already ? 'Already counted' : full ? 'Card full!' : one && c && c.n <= c.t ? `Visit ${c.n} counted` : 'Visit counted';
       const sub = added ? `Added to ${e(first)}'s visit today` : already ? `${e(first)}'s visit here today was already counted. Nothing added.` : full ? `That was visit ${c.t}` : over ? `🎁 ${e(first)}'s reward is still waiting - give it next visit` : c ? `${e(first)} is on ${c.n} of ${c.t}` : `${e(first)} has ${nVis()} visit${nVis() === 1 ? '' : 's'}`;
       h = top(first) + `<div class="mf-mid">${full && !added && !already ? '<div style="font-size:84px;line-height:1">🎁</div>' : `<div class="mf-tick" style="width:clamp(96px,28vw,120px);height:clamp(96px,28vw,120px)">${ic.tick('#10B981')}</div>`}
         <div class="mf-big" style="font-size:clamp(30px,9vw,40px)">${head}</div><div class="mf-sub" style="margin-top:-6px">${sub}</div>
         ${added || already ? '' : card()}
         ${money && amt ? `<div class="mf-sub" style="font-size:15px">Bill ${msRpFull(added ? saved.v.spend : amt)} saved</div>` : ''}</div>`;
-      foot = `<button class="mf-go" data-a="x">Done ✓</button>`;
+      foot = `<button class="mf-go" data-a="x">Done ✓</button>` + (one && saved && saved.kind === 'new' ? '<button class="mf-skip" data-a="undo1">Wrong person? Undo</button>' : '');
     }
     o.className = cls;
     o.innerHTML = h + foot + (rwq && rwq !== 'seen' ? rwqBox() : ask ? askBox() : '');
@@ -23991,6 +24043,16 @@ window.msFlow = async function(id, r){
       busy = true; const v = (MS.visits[m.id] || []).find(x => x.venue === venue && x.visit_date === msToday());
       const ok = await msBillUndo(m.id, v ? { kind:'new', v } : null); busy = false; if(!ok) return;
       toast('Undone - nothing counted'); return close();
+    }
+    if(a === 'tap'){   // one-screen venues: the tap on the next circle IS the visit (Undo on the next screen)
+      busy = true; b.disabled = true;
+      const res = await msBillSave(m.id, null); busy = false;
+      if(!res){ b.disabled = false; return; }
+      saved = res; mode = 'pay'; steps = ['one', 'done']; at = 1; msRender(); return draw();
+    }
+    if(a === 'undo1'){
+      busy = true; const ok = await msBillUndo(m.id, saved); busy = false; if(!ok) return;
+      saved = null; steps = ['one']; at = 0; msRender(); toast('Undone - nothing counted'); return draw();
     }
     if(a === 'count'){ ask = true; return draw(); }   // ask first - nothing counted by a reflex tap (Robbie 24 Nov)
     if(a === 'askNo'){ ask = false; return draw(); }
@@ -24144,7 +24206,7 @@ function fdRender(){
     search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
     scan:'<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/>' };
   const ic = (k, c, n) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
-  const cardOn = msCardOn();
+  const cardOn = msCardOn(), oneTap = cardOn && !msHasSpend() && !window.appGuide, paying = cardOn && !oneTap;   // one-screen venues: one Scan, no Paying / Check card (Robbie 22 Dec)
   if(FD.view === 'search'){   // Search: the keyring won't scan - find them, then Paying or Check card on their row
     el.innerHTML = `<div class="fd-wrap fd-srch"><div class="fd-sbar"><button type="button" class="fd-back" onclick="fdSearch(false)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button><b>Search a member</b></div>
       <div class="fd-seg">${['phone','code','surname'].map(k => `<button type="button" class="${FD.by === k ? 'on' : ''}" onclick="fdBy('${k}')">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>
@@ -24152,7 +24214,7 @@ function fdRender(){
       <div id="fd-res"></div></div>`;
   } else {
     // Front desk (Robbie 24 Nov): big gold Paying, then Check card · New member · Search. No reward card = Scan · New member · Search.
-    const scan = k => `msSetMode('${k}');msScanOpen({ title:'${k === 'pay' ? 'Paying' : window.appGuide && !cardOn ? 'Check perks' : cardOn ? 'Check card' : 'Scan a member'}', hint:'${window.appGuide ? 'Scan the QR on their phone' : 'Scan their keyring, card or app'}', no4:true })`;
+    const scan = k => `msSetMode('${k}');msScanOpen({ title:'${oneTap ? 'Scan a member' : k === 'pay' ? 'Paying' : window.appGuide && !cardOn ? 'Check perks' : cardOn ? 'Check card' : 'Scan a member'}', hint:'${window.appGuide ? 'Scan the QR on their phone' : 'Scan their keyring, card or app'}', no4:true })`;
     // Hotels with their own app (Trans, Robbie 12 Dec): every guest starts in the app, so joining comes first - 4 equal boxes
     const sv = (d, c) => `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
     const sm = t => `<small class="fd-sm">${t}</small>`;
@@ -24169,9 +24231,9 @@ function fdRender(){
         <button class="fd-s s" type="button" onclick="fdSearch(true)">${sv('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', '#0F1E2E')}<b>Search</b>${sm('Find a member')}</button>
       </div>` : '';
     el.innerHTML = `<div class="fd-wrap">${fdVenueBar()}
-      ${grid3 || grid4 || `<button class="fd-pay" type="button" onclick="${scan(cardOn ? 'pay' : 'check')}">${ic(cardOn ? 'card' : 'scan', '#1d1405', 54)}<span><b>${cardOn ? 'Paying' : 'Scan'}</b><small>${cardOn ? 'Scan · counts a visit' : 'Keyring, card or app'}</small></span></button>
-      <div class="fd-row3" style="grid-template-columns:repeat(${cardOn ? 3 : 2},minmax(0,1fr))">
-        ${cardOn ? `<button class="fd-s c" type="button" onclick="${scan('check')}">${ic('gift', '#fff', 30)}<b>Check card</b></button>` : ''}
+      ${grid3 || grid4 || `<button class="fd-pay" type="button" onclick="${scan(cardOn ? 'pay' : 'check')}">${ic(paying ? 'card' : 'scan', '#1d1405', 54)}<span><b>${paying ? 'Paying' : 'Scan'}</b><small>${paying ? 'Scan · counts a visit' : 'Keyring, card or app'}</small></span></button>
+      <div class="fd-row3" style="grid-template-columns:repeat(${paying ? 3 : 2},minmax(0,1fr))">
+        ${paying ? `<button class="fd-s c" type="button" onclick="${scan('check')}">${ic('gift', '#fff', 30)}<b>Check card</b></button>` : ''}
         <button class="fd-s n" type="button" onclick="msSetMode(null);mcNew()">${ic('badge', '#fff', 30)}<b>New member</b>${window.appGuide ? '<small style="display:block;font-weight:700;font-size:12px;opacity:.85;margin-top:-4px">Scan their app</small>' : ''}</button>
         <button class="fd-s s" type="button" onclick="fdSearch(true)">${ic('search', '#0F1E2E', 30)}<b>Search</b></button>
       </div>`}
@@ -24187,7 +24249,7 @@ function fdResults(){
   if(l === null){ box.innerHTML = ''; return; }
   if(!MS.loaded){ box.innerHTML = '<div class="fd-hint">Loading members…</div>'; return; }
   if(!l.length){ box.innerHTML = `<div class="fd-bad">No member found. Try ${FD.by === 'phone' ? 'their code or surname' : FD.by === 'code' ? 'their phone or surname' : 'their phone or code'}.</div>`; return; }
-  const two = msCardOn();
+  const two = msCardOn() && (msHasSpend() || !!window.appGuide);   // one-screen venues: one tap on the row (Robbie 22 Dec)
   box.innerHTML = `<div class="fd-list">${l.map(m => two
       ? `<div class="fd-li fd-m2"><div class="fd-m2t">${msFace(m.name, 40)}<span class="fd-mn"><b>${e(m.name)}</b><small>${e(fdMask(m.phone))} · ${(MS.visits[m.id] || []).length} visits</small></span></div><div class="fd-m2b"><button type="button" class="p" onclick="fdOpen('${m.id}','pay')">Paying</button><button type="button" class="c" onclick="fdOpen('${m.id}','check')">Check card</button></div></div>`
       : `<button type="button" class="fd-li fd-m" onclick="fdOpen('${m.id}','check')">${msFace(m.name, 40)}<span class="fd-mn"><b>${e(m.name)}</b><small>${e(fdMask(m.phone))}</small></span><span class="fd-tier">Member</span></button>`).join('')}</div>

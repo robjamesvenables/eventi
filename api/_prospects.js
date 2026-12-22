@@ -499,9 +499,9 @@ P.lilates = {
       ],
       gallery: ['space', 'group', 'personal', 'cadillac', 'lila', 'team', 'mat', 'stretch', 'renon', 'renon2', 'renon3', 'pererenan'].map((n, i) => ({ id: 'lg' + i, img: li(n) })),   // same look at every studio - shared by all
       places: {
-        'lilates kerobokan': { ig: 'lilatesofficial', img: li('space'), area: 'Kerobokan, Canggu', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-kerobokan.jpg' }] }] },
-        'lilates pererenan': { addr: true, ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-pererenan.jpg' }] }] },
-        'lilates renon': { addr: true, ig: 'lilatesrenon', img: li('renon'), area: 'Renon, Denpasar', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price-renon.jpg' }] }] },
+        'lilates kerobokan': { ig: 'lilatesofficial', img: li('space'), area: 'Kerobokan, Canggu', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price2-kerobokan.jpg' }] }] },
+        'lilates pererenan': { addr: true, ig: 'lilatesofficial', img: li('pererenan'), area: 'Pererenan', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price2-pererenan.jpg' }] }] },
+        'lilates renon': { addr: true, ig: 'lilatesrenon', img: li('renon'), area: 'Renon, Denpasar', menus: [{ name: 'Prices', pages: [{ img: '/demo-guest/p-lil-price2-renon.jpg' }] }] },
         'lilates studio sumbing': { img: li('sumbing'), area: 'Semarang · Central Java', addr: true, ig: 'lilatesofficial' },
         'lilates semarang thamrin': { img: li('renon3'), area: 'Semarang · Central Java', addr: true, ig: 'lilatesofficial' },
         'lilates semarang puri': { img: li('renon2'), area: 'Semarang · Central Java', addr: true, ig: 'lilatesofficial' },

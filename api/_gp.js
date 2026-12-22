@@ -200,7 +200,8 @@ function build(c, ctx){
   const insideOn = c.insideOn === false ? false : c.insideOn === true ? true : null;   // Inside row switched off in the back office (null = not chosen yet)
   const pickTitle = str(c.pickTitle, 26).trim();   // 'Explore ' + up to 18 letters
   const oh = c.others && typeof c.others === 'object' ? c.others : {}, othersTitle = str(oh.title, 40).trim(), othersBold = oh.bold === true;   // heading and stand-out box for Our other venues   // their own heading over Our places (empty = standard)
-  return { order, slides, deals, events, gallery, places, placesTitle, insideOn, pickTitle, othersTitle, othersBold, theme, gift, others, motion: true,   // highlights always show on the main page now - each one also on the places it's ticked for (Robbie 25 Nov)
+  const pickLook = c.pickLook === 'centre' ? 'centre' : '';   // 'Pick your' tiles: name centred over a dimmed photo (Lilates, 22 Dec)
+  return { order, slides, deals, events, gallery, places, placesTitle, insideOn, pickTitle, pickLook, othersTitle, othersBold, theme, gift, others, motion: true,   // highlights always show on the main page now - each one also on the places it's ticked for (Robbie 25 Nov)
     oneHome: c.oneHome !== false, film, filmStart, filmTall: !!film && filmTall && !(tp.kind === 'yt'), video, videoPoster, videoTall };
 }
 

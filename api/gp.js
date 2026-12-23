@@ -364,6 +364,16 @@ module.exports = async (req, res) => {
       await L.db('page_visits', { method: 'POST', body: [{ page: '/g/' + slug, country: String(h['x-vercel-ip-country'] || '').slice(0, 4), city: city.slice(0, 60), device: dev }], headers: { Prefer: 'return=minimal' } }).catch(() => {});
       res.status(204).end(); return;
     }
+    if (a === 'kview') {   // a sales demo members app was opened (e.g. Lilates) - for Mavis HQ. Only demo keyrings, never real members. Page, country, city, device
+      const code = String((req.query && req.query.c) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16), h = req.headers || {}, ua = String(h['user-agent'] || '');
+      res.setHeader('Cache-Control', 'no-store');
+      const pro = code && require('./_prospects').get(code);
+      if (!pro || /bot|crawl|spider|preview|facebookexternalhit|WhatsApp|Slack|Telegram|HeadlessChrome|Playwright/i.test(ua)) { res.status(204).end(); return; }
+      let city = String(h['x-vercel-ip-city'] || ''); try { city = decodeURIComponent(city); } catch (e) {}
+      const dev = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|iPhone|Android/i.test(ua) ? 'phone' : 'computer';
+      await L.db('page_visits', { method: 'POST', body: [{ page: '/k/' + code + ' · ' + String(pro.brand || '').slice(0, 40) + ' members app', country: String(h['x-vercel-ip-country'] || '').slice(0, 4), city: city.slice(0, 60), device: dev }], headers: { Prefer: 'return=minimal' } }).catch(() => {});
+      res.status(204).end(); return;
+    }
     if (a === 'gis') return await gis(req, res);
     if (a === 'img') return await photo(req, res);
     if (a === 'hit') return await hit(req, res);

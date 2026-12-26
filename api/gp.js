@@ -371,7 +371,7 @@ module.exports = async (req, res) => {
       if (!pro || /bot|crawl|spider|preview|facebookexternalhit|WhatsApp|Slack|Telegram|HeadlessChrome|Playwright/i.test(ua)) { res.status(204).end(); return; }
       let city = String(h['x-vercel-ip-city'] || ''); try { city = decodeURIComponent(city); } catch (e) {}
       const dev = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|iPhone|Android/i.test(ua) ? 'phone' : 'computer';
-      await L.db('page_visits', { method: 'POST', body: [{ page: '/k/' + code + ' · ' + String(pro.brand || '').slice(0, 40) + ' members app', country: String(h['x-vercel-ip-country'] || '').slice(0, 4), city: city.slice(0, 60), device: dev }], headers: { Prefer: 'return=minimal' } }).catch(() => {});
+      await L.db('page_visits', { method: 'POST', body: [{ page: '/k/' + code + ' · ' + String(pro.brand || '').slice(0, 40) + ' members app' + (function(){ let w = ''; try { w = (new URL(String(h.referer || ''))).searchParams.get('for') || ''; } catch (e) {} w = w.replace(/[^A-Za-z0-9 _-]/g, '').trim().slice(0, 24); return w ? ' · for ' + w.charAt(0).toUpperCase() + w.slice(1) : ''; })(), country: String(h['x-vercel-ip-country'] || '').slice(0, 4), city: city.slice(0, 60), device: dev }], headers: { Prefer: 'return=minimal' } }).catch(() => {});
       res.status(204).end(); return;
     }
     if (a === 'gis') return await gis(req, res);

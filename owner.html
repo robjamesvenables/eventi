@@ -1304,7 +1304,7 @@ function hqPgName(p){ return HQ_PG[p] || (/^\/k\/[A-Z0-9]+\/$/.test(p) ? 'Member
 function hqAgo(t){ const m = Math.round((Date.now() - t.getTime())/60000); if(m < 1) return 'just now'; if(m < 60) return m + ' min ago'; const h = Math.round(m/60); if(h < 24) return h + (h===1?' hour':' hours') + ' ago'; return t.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'}) + ' ' + t.toLocaleTimeString('en-GB',{hour:'2-digit', minute:'2-digit'}); }
 function hqPath(p){ let x = String(p||'').split(' · ')[0].trim(); if(!x) return '/'; if(!x.endsWith('/') && !/\.[a-z]+$/.test(x)) x += '/'; return x; }
 function hqVisitsHtml(){
-  if(!HQLIVE) return hqLoading; const A = HQLIVE.visits; if(!A) return '<div class="empty">Visits could not load.</div>';
+  if(!HQLIVE) return hqLoading; const A = (HQLIVE.visits||null) && HQLIVE.visits.filter(v => !/^(test|\/zz-)/.test(String(v.page||''))); if(!A) return '<div class="empty">Visits could not load.</div>';
   const t0 = new Date(); t0.setHours(0,0,0,0); const wk = t0.getTime() - 6*86400000, pw = wk - 7*86400000;
   const V = A.filter(v => new Date(v.created_at).getTime() >= wk), P = A.filter(v => { const t = new Date(v.created_at).getTime(); return t >= pw && t < wk; });
   if(!V.length) return '<div class="empty">' + (HQLIVE.visits_from ? 'No visits since you reset on ' + new Date(HQLIVE.visits_from).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) + '.' : 'No visits in the last 7 days.') + '</div>';

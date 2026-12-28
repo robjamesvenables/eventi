@@ -410,7 +410,7 @@ P.sundari = {
         { id: 'us0', venue: 'Sundari Wellness', img: su('bath'), title: 'Flower bath ritual', line: 'Warm water, petals, nowhere to be', btn: 'wa' },
         { id: 'us1', venue: 'Sundari Wellness', img: su('cave'), title: 'Your quiet place', line: 'Open every day, 9am to 10pm', btn: 'wa' },
         { id: 'us2', venue: 'Sundari Wellness', img: su('massage'), title: 'Balinese massage', line: 'The one everyone comes back for', btn: 'wa' },
-        { id: 'us3', venue: 'Sundari Wellness', img: su('couples'), title: 'Side by side', line: 'Couples rooms, two therapists', btn: 'wa' },
+        { id: 'us3', venue: 'Sundari Wellness', img: su('couples2'), title: 'Side by side', line: 'Couples rooms, two therapists', btn: 'wa' },
         { id: 'us4', venue: 'Sundari Wellness', img: su('pods'), title: 'Start with your feet', line: 'Foot ritual in our woven pods', btn: 'wa' },
         { id: 'us5', venue: 'Sundari Wellness', img: su('shop'), title: 'Take Sundari home', line: 'Oils, robes and singing bowls in our shop' },
         { id: 'us6', img: '/demo-guest/p-suenyo-aerial.jpg', title: 'Suenyo Eco Retreat', line: 'Bamboo villas in the jungle, by the Yeh Poh River', venue: 'Suenyo Eco Retreat', btn: 'wa' },
@@ -437,7 +437,7 @@ P.sundari = {
           details: 'Join a Balinese full moon blessing by the Yeh Poh River, followed by a shared dinner.', notes: 'Members get first pick of places.' },
         { id: 'une1', venue: 'Villa Navaho', img: '/demo-guest/p-navaho-chef.jpg', title: 'Chef’s rooftop dinner', line: 'Balinese feast under the stars', date: addDays(today, 12), time: '19:00', time2: '22:00', btn: 'wa',
           details: 'A private Balinese dinner cooked by our chef and served on the roof.' },
-        { id: 'ue1', venue: 'Sundari Wellness', img: su('couples'), title: 'Couples ritual week', line: 'Two therapists, one room, together', date: addDays(today, 6), time: '10:00', time2: '20:00', btn: 'wa', hl: true,
+        { id: 'ue1', venue: 'Sundari Wellness', img: su('couples2'), title: 'Couples ritual week', line: 'Two therapists, one room, together', date: addDays(today, 6), time: '10:00', time2: '20:00', btn: 'wa', hl: true,
           details: 'Book a room for two and enjoy the same ritual side by side. Members book first.' }
       ],
       gallery: ['ig-massage', 'ig-pod', 'ig-bath', 'ig-stone-facial', 'ig-oil', 'ig-sauna', 'ig-wand', 'ig-scrub', 'ig-leg', 'ig-green', 'bath', 'cave', 'corridor', 'massage', 'pods', 'couples', 'reception', 'shop', 'room', 'daybed', 'lounge2', 'pedi', 'basins', 'couple', 'jade', 'feet', 'hands2', 'scrub', 'hero', 'lounge', 'balinese', 'bamboo', 'kaya', 'reflex', 'facial', 'hands'].map((n, i) => ({ id: 'ug' + i, img: su(n), venue: 'Sundari Wellness' }))

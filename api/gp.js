@@ -368,6 +368,16 @@ module.exports = async (req, res) => {
       res.setHeader('Set-Cookie', 'mavis_me=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
       res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.status(200).end('Done - visits from this browser will not send you alerts.'); return;
     }
+    if (a === 'walert') {   // the demo website counter (getmavis.vercel.app/api/hit) asks for a Telegram alert - so the bot key only lives in this project
+      const q = req.query || {}, T = process.env.TG_ALERT_TOKEN || '';
+      const clean = v => String(v || '').replace(/[^\p{L}\p{N} .,·\/_()-]/gu, '').slice(0, 110);
+      const page = clean(q.p); if (!T || !page) { res.status(204).end(); return; }
+      const t = new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 16);
+      const text = '\u{1F440} ' + page + '\n' + [clean(q.city), clean(q.cc).slice(0, 4)].filter(Boolean).join(', ') + ' \u00B7 ' + clean(q.d).slice(0, 10) + ' \u00B7 ' + t;
+      const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 2500);
+      try { await fetch('https://api.telegram.org/bot' + T + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: process.env.TG_ALERT_CHAT || '8361135939', text: text, disable_web_page_preview: true }), signal: ac.signal }); } catch (e) {}
+      clearTimeout(tm); res.status(204).end(); return;
+    }
     if (a === 'kview') {   // a sales demo members app was opened (e.g. Lilates) - for Mavis HQ. Only demo keyrings, never real members. Page, country, city, device
       const code = String((req.query && req.query.c) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16), h = req.headers || {}, ua = String(h['user-agent'] || '');
       res.setHeader('Cache-Control', 'no-store');

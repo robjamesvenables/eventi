@@ -364,6 +364,10 @@ module.exports = async (req, res) => {
       await L.db('page_visits', { method: 'POST', body: [{ page: '/g/' + slug, country: String(h['x-vercel-ip-country'] || '').slice(0, 4), city: city.slice(0, 60), device: dev }], headers: { Prefer: 'return=minimal' } }).catch(() => {});
       res.status(204).end(); return;
     }
+    if (a === 'me') {   // mark this phone/laptop as Rob's: no Telegram alerts for my own visits
+      res.setHeader('Set-Cookie', 'mavis_me=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8'); res.status(200).end('Done - visits from this browser will not send you alerts.'); return;
+    }
     if (a === 'kview') {   // a sales demo members app was opened (e.g. Lilates) - for Mavis HQ. Only demo keyrings, never real members. Page, country, city, device
       const code = String((req.query && req.query.c) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16), h = req.headers || {}, ua = String(h['user-agent'] || '');
       res.setHeader('Cache-Control', 'no-store');
@@ -373,6 +377,15 @@ module.exports = async (req, res) => {
       let city = String(h['x-vercel-ip-city'] || ''); try { city = decodeURIComponent(city); } catch (e) {}
       const dev = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|iPhone|Android/i.test(ua) ? 'phone' : 'computer';
       await L.db('page_visits', { method: 'POST', body: [{ page: '/k/' + code + ' · ' + String(pro.brand || '').slice(0, 40) + ' members app' + (function(){ let w = ''; try { w = (new URL(String(h.referer || ''))).searchParams.get('for') || ''; } catch (e) {} w = w.replace(/[^A-Za-z0-9 _-]/g, '').trim().slice(0, 24); return w ? ' · for ' + w.charAt(0).toUpperCase() + w.slice(1) : ''; })(), country: String(h['x-vercel-ip-country'] || '').slice(0, 4), city: city.slice(0, 60), device: dev }], headers: { Prefer: 'return=minimal' } }).catch(() => {});
+      await (async function(){   // Telegram alert to Rob's phone (bot key in Vercel as TG_ALERT_TOKEN), skipped for Rob's own browsers
+        const T = process.env.TG_ALERT_TOKEN || ''; if (!T || /(^|;\s*)mavis_me=1/.test(String(h.cookie || ''))) return;
+        let w = ''; try { w = (new URL(String(h.referer || ''))).searchParams.get('for') || ''; } catch (e) {} w = w.replace(/[^A-Za-z0-9 _-]/g, '').trim().slice(0, 24);
+        const t = new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 16);
+        const text = '\u{1F440} ' + String(pro.brand || code) + ' members app' + (w ? ' \u00B7 for ' + w.charAt(0).toUpperCase() + w.slice(1) : '') + '\n' + [city, String(h['x-vercel-ip-country'] || '')].filter(Boolean).join(', ') + ' \u00B7 ' + dev + ' \u00B7 ' + t;
+        const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 2500);
+        try { await fetch('https://api.telegram.org/bot' + T + '/sendMessage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: process.env.TG_ALERT_CHAT || '8361135939', text: text, disable_web_page_preview: true }), signal: ac.signal }); } catch (e) {}
+        clearTimeout(tm);
+      })();
       res.status(204).end(); return;
     }
     if (a === 'gis') return await gis(req, res);

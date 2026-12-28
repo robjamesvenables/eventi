@@ -368,7 +368,7 @@ module.exports = async (req, res) => {
       const code = String((req.query && req.query.c) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16), h = req.headers || {}, ua = String(h['user-agent'] || '');
       res.setHeader('Cache-Control', 'no-store');
       const pro = code && require('./_prospects').get(code);
-      const NOTRACK = ['S4DK7R'];   // tracking switched off for now (Sundari / Damien, 28 Dec) - remove to switch back on
+      const NOTRACK = [];   // add a keyring code here to switch its tracking off
       if (!pro || NOTRACK.includes(code) || /bot|crawl|spider|preview|facebookexternalhit|WhatsApp|Slack|Telegram|HeadlessChrome|Playwright/i.test(ua)) { res.status(204).end(); return; }
       let city = String(h['x-vercel-ip-city'] || ''); try { city = decodeURIComponent(city); } catch (e) {}
       const dev = /iPad|Tablet/i.test(ua) ? 'tablet' : /Mobi|iPhone|Android/i.test(ua) ? 'phone' : 'computer';
